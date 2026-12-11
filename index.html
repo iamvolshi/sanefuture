@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>SANE Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#f1e8d5;
+    --paper:#f7f1e2;
+    --paper-2:#fbf7ec;
+    --ink:#211b15;
+    --ink-2:#3d362c;
+    --muted:#5d5547;
+    --faint:#7c7261;
+    --rule:#c9b995;
+    --rule-soft:#ddd0b2;
+    --oxblood:#5e2129;
+    --oxblood-2:#722b35;
+    --gold:#a8842c;
+    --gold-rule:#b8944a;
+    --forest:#274739;
+    --midnight:#26364a;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --bar-h:128px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--parchment);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:#e3d3a8}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  button,input{font:inherit}
+  button{min-height:42px;cursor:pointer}
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+  .label{
+    font-size:.68rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* letterhead */
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand-sane{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.22em}
+  .brand-tech{font-family:var(--serif);font-weight:600;font-size:.64rem;letter-spacing:.42em;color:var(--muted)}
+  .head-dom{margin-left:auto;font-family:var(--mono);font-size:.86rem;color:var(--faint)}
+
+  /* first screen: the sentence leads, a small plate proves it */
+  .hero{padding:68px 0 60px;border-bottom:1px solid var(--rule)}
+  .hero .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(36px,5vw,56px);align-items:center;
+  }
+  .hero-copy{padding:16px 0}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;color:var(--ink);
+    font-size:clamp(2.7rem,5.2vw,4.1rem);line-height:1.16;
+    margin:0 0 30px;max-width:17ch;
+  }
+  .hero .sub{color:var(--ink-2);margin:0;max-width:58ch;font-size:1.08rem;font-weight:500;line-height:1.72}
+  figure.graph{
+    justify-self:end;margin:0;width:336px;max-width:100%;
+    padding:22px 24px 20px;background:var(--paper-2);
+    border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft);
+  }
+  .graph-head{
+    text-align:center;padding-bottom:14px;margin-bottom:18px;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .graph-head h2{margin:0;color:var(--ink-2)}
+  .graph-head p{
+    color:var(--muted);font-size:.88rem;line-height:1.45;
+    margin:7px auto 0;max-width:30ch;
+  }
+  .chart{
+    display:flex;align-items:flex-end;justify-content:center;
+    gap:clamp(34px,10vw,64px);border-bottom:2px solid var(--ink-2);padding:0 8px;
+  }
+  .bar-col{width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  .bar-value{text-align:center;margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .bar-value .big{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1;display:block;white-space:nowrap}
+  .bar{width:72px}
+  .bar.dense{height:var(--bar-h);background:var(--ink-2)}
+  .bar.sane{height:calc(var(--bar-h) * 0.03214);background:var(--oxblood);box-shadow:0 -2px 0 var(--gold-rule)}
+  .bar-names{display:flex;justify-content:center;gap:clamp(34px,10vw,64px);padding:10px 8px 0}
+  .bar-names .name{width:92px;text-align:center}
+  .bar-names .name .label{display:block;color:var(--ink-2)}
+  .bar-names .name span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.35}
+  .graph-result{
+    margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule-soft);
+    text-align:center;font-family:var(--serif);font-weight:700;color:var(--oxblood);
+    font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .graph-note{
+    margin:8px 0 0;text-align:center;color:var(--muted);
+    font-size:.88rem;line-height:1.45;
+  }
+
+  section{padding:52px 0;border-bottom:1px solid var(--rule)}
+  section h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 10px;
+  }
+  .sec-sub{color:var(--muted);margin:0 0 26px;max-width:68ch}
+
+  .sane-spelled{
+    margin:32px 0 0;font-size:.88rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    line-height:1.6;
+  }
+  /* selling points under the thesis: two columns, three rows */
+  .selling-points{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:1fr;align-items:center;
+    column-gap:36px;row-gap:16px;
+    margin:16px 0 0;padding-left:1.15em;
+    color:var(--muted);font-size:1rem;font-weight:400;line-height:1.5;
+  }
+  .selling-points li{padding-left:.15em;white-space:nowrap}
+  .selling-points li::marker{color:var(--faint);font-size:.82em}
+
+  /* phone visual beside the room introduction */
+  .room-intro{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(32px,5vw,56px);align-items:center;margin-bottom:28px;
+  }
+  .room-intro .sec-sub{margin-bottom:22px}
+  .room-intro .chips{margin-bottom:0}
+  .phone-figure{margin:0;width:226px;max-width:100%;justify-self:end}
+  .phone{
+    background:var(--ink-2);border:1px solid var(--ink);border-radius:34px;
+    padding:10px;box-shadow:inset 0 0 0 1px rgba(247,241,226,.16);
+  }
+  .phone-screen{
+    background:var(--paper-2);border-radius:26px;overflow:hidden;
+    padding:14px 16px 16px;color:var(--ink-2);
+  }
+  .phone-notch{
+    width:54px;height:5px;border-radius:3px;background:var(--rule);
+    margin:0 auto 14px;
+  }
+  .phone-status{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding-bottom:12px;border-bottom:1px solid var(--rule-soft);
+  }
+  .phone-model{font-family:var(--mono);font-size:.72rem;color:var(--midnight)}
+  .phone-offline{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--forest);
+    border:1px solid var(--rule);background:var(--paper);padding:3px 8px;
+  }
+  .phone-offline::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--forest);
+  }
+  .phone-brand{
+    font-family:var(--serif);font-weight:700;font-size:1.05rem;
+    letter-spacing:.24em;color:var(--ink);margin:14px 0 2px;
+  }
+  .phone-device{margin:0 0 12px;color:var(--muted);font-size:.8rem}
+  .phone-line{padding:9px 0;border-top:1px solid var(--rule-soft);font-size:.86rem;line-height:1.45}
+  .phone-line .who{
+    display:block;font-size:.6rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;margin-bottom:3px;color:var(--midnight);
+  }
+  .phone-line.machine .who{color:var(--oxblood)}
+  .phone-line .cite{font-size:.72rem}
+  .phone-record{
+    margin-top:12px;background:var(--paper);border:1px solid var(--rule);
+    padding:11px 12px;font-size:.82rem;line-height:1.45;
+  }
+  .phone-record .label{display:block;margin-bottom:5px}
+  .phone-record b{color:var(--ink);font-weight:600}
+  .phone-record .cite{display:block;margin-top:3px;font-size:.72rem}
+  .phone-caption{
+    margin:10px 0 0;text-align:center;color:var(--muted);
+    font-size:.84rem;line-height:1.45;
+  }
+
+  /* the room, compact */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{
+    background:var(--paper);border:1px solid var(--rule);color:var(--ink);
+    padding:9px 16px;font-size:.9rem;display:inline-flex;align-items:center;gap:9px;
+  }
+  .chip:hover{border-color:var(--gold-rule);color:var(--oxblood)}
+  .chip .n{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--gold);font-size:1rem}
+  .chip.done{color:var(--faint)}
+  .chip.done .n{color:var(--faint)}
+  .room{
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);
+    border:1px solid var(--rule);background:var(--paper-2);
+  }
+  .room-status{
+    grid-column:1/-1;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;
+    padding:10px 24px;border-bottom:1px solid var(--rule);background:var(--paper);
+    color:var(--muted);font-size:.86rem;
+  }
+  .room-status .status-item{display:inline-flex;align-items:center;gap:8px}
+  .room-status .dot{width:8px;height:8px;border-radius:50%;background:var(--forest);flex:none}
+  .room.is-online .room-status .dot{background:var(--gold)}
+  .connection-btn{
+    background:var(--paper-2);border:1px solid var(--rule);color:var(--ink-2);
+    padding:6px 12px;min-height:38px;font-family:var(--mono);font-size:.8rem;
+  }
+  .connection-btn:hover{border-color:var(--gold-rule);color:var(--oxblood)}
+  .room-status .status-fast{margin-left:auto}
+  .lane{padding:22px 24px;display:flex;flex-direction:column}
+  .lane-head,.record-head{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule-soft);
+  }
+  .lane-head h3,.record-head h3{margin:0}
+  .model-tag{font-family:var(--mono);font-size:.8rem;color:var(--midnight)}
+  .device-tag{font-family:var(--mono);font-size:.8rem;color:var(--forest)}
+  .switch-btn,.reset-btn{
+    margin-left:auto;background:transparent;border:1px solid var(--rule);color:var(--ink-2);
+    padding:7px 14px;font-size:.85rem;min-height:38px;
+  }
+  .switch-btn:hover,.reset-btn:hover{border-color:var(--gold-rule);color:var(--oxblood)}
+  .msgs{flex:1;display:flex;flex-direction:column;overflow-y:auto;max-height:300px;padding-right:6px}
+  .msg{padding:12px 2px 14px;border-bottom:1px solid var(--rule-soft);font-size:.97rem;white-space:pre-wrap;word-break:break-word;color:var(--ink-2)}
+  .msg:first-child{padding-top:2px}
+  .msg .who{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    margin-bottom:5px;color:var(--muted);
+  }
+  .msg.user{color:var(--ink)}
+  .msg.user .who{color:var(--midnight)}
+  .msg.machine .who{color:var(--oxblood)}
+  .grade{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;border:1px solid var(--rule);padding:2px 7px;background:var(--paper)}
+  .grade.ok{color:var(--forest)}
+  .grade.no{color:var(--oxblood)}
+  .cite{color:var(--faint);font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;text-transform:none}
+  .composer{display:flex;gap:10px;margin-top:16px}
+  .composer input{
+    flex:1;min-width:0;min-height:48px;background:var(--paper);
+    border:1px solid var(--rule);color:var(--ink);padding:11px 15px;font-size:1rem;border-radius:0;
+  }
+  .composer input::placeholder{color:var(--faint)}
+  .composer button{
+    background:var(--oxblood);border:1px solid var(--oxblood);color:#f7f1e2;
+    font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:11px 22px;
+  }
+  .composer button:hover{background:var(--oxblood-2)}
+  .record{
+    border-left:1px solid var(--rule);background:var(--paper);
+    padding:22px 24px;display:flex;flex-direction:column;
+  }
+  .record-head .count{font-family:var(--mono);font-size:.8rem;color:var(--faint)}
+  .entries{flex:1;overflow-y:auto;max-height:372px;padding-right:6px}
+  .entry{position:relative;padding:12px 0 12px 20px;border-bottom:1px solid var(--rule-soft)}
+  .entry::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:var(--rule)}
+  .entry.filed::before{background:var(--forest)}
+  .entry.lesson::before{background:var(--gold-rule)}
+  .entry.refusal::before{background:var(--oxblood)}
+  .entry.switch::before{background:var(--midnight)}
+  .entry .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+  .entry .kind{font-weight:500;color:var(--ink)}
+  .entry.filed .kind{color:var(--forest)}
+  .entry.lesson .kind{color:#7d5f16}
+  .entry.refusal .kind{color:var(--oxblood)}
+  .entry.switch .kind{color:var(--midnight)}
+  .entry .id,.entry .time,.entry .hash{color:var(--faint);text-transform:none}
+  .entry .body{margin-top:5px;font-size:.92rem;color:var(--muted)}
+  .entry .body b{color:var(--ink);font-weight:600}
+  .entry.superseded .body{text-decoration:line-through;text-decoration-color:rgba(94,33,41,.55)}
+  .badge{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--oxblood);border:1px solid var(--rule);padding:1px 6px;background:var(--paper-2);
+  }
+  .empty{color:var(--faint);font-size:.92rem;border:1px dashed var(--rule);padding:16px;background:var(--paper-2)}
+
+  /* receipts strip */
+  .distinguish{
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:1.18rem;line-height:1.45;margin:0 0 30px;max-width:62ch;
+  }
+  .receipts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2)}
+  .receipts .r{padding:22px 24px 22px 0}
+  .receipts .r + .r{border-left:1px solid var(--rule-soft);padding-left:24px}
+  .receipts .pkg{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.2}
+  .receipts .result{font-size:1.02rem;margin-top:8px}
+  .receipts .note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+  .patent{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin:18px 0 0}
+
+  /* pricing catalog: page two */
+  .pricing-head{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(32px,5vw,56px);align-items:center;margin-bottom:36px;
+  }
+  .pricing-head h2{max-width:18ch}
+  .pricing-head .sec-sub{margin-bottom:0;font-size:1.05rem;line-height:1.65}
+  .rate-plate{
+    width:300px;max-width:100%;text-align:center;
+    padding:24px 24px 20px;background:var(--paper-2);
+    border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft);
+  }
+  .rate-plate .rate{
+    font-family:var(--serif);font-weight:700;color:var(--oxblood);
+    font-size:2.6rem;line-height:1.05;margin:8px 0 4px;
+    font-variant-numeric:tabular-nums;
+  }
+  .rate-plate p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+  .catalog{width:100%;border-collapse:collapse;border-top:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2)}
+  .catalog caption{
+    text-align:left;padding:0 0 12px;color:var(--muted);font-size:.92rem;
+  }
+  .catalog th{
+    text-align:left;font-size:.68rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);padding:12px 18px 10px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .catalog td{
+    padding:18px 18px 18px 0;border-bottom:1px solid var(--rule-soft);
+    vertical-align:baseline;font-variant-numeric:tabular-nums;
+  }
+  .catalog tr:last-child td{border-bottom:0}
+  .catalog .model{font-family:var(--serif);font-weight:700;font-size:1.35rem;white-space:nowrap}
+  .catalog .price{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--oxblood);white-space:nowrap}
+  .catalog .size{color:var(--ink-2)}
+  .catalog .size span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+  .savings{margin-top:40px}
+  .savings h3,.includes h3{
+    font-family:var(--serif);font-weight:600;font-size:1.55rem;
+    line-height:1.2;margin:0 0 8px;
+  }
+  .savings .example-note{color:var(--muted);margin:0 0 22px;max-width:68ch}
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .compare .side{padding:24px 28px 24px 0}
+  .compare .side + .side{border-left:1px solid var(--rule-soft);padding-left:28px}
+  .compare .amount{
+    font-family:var(--serif);font-weight:700;font-size:1.9rem;line-height:1.15;
+    margin:10px 0 6px;font-variant-numeric:tabular-nums;
+  }
+  .compare .side.sane-side .amount{color:var(--oxblood)}
+  .compare p{margin:0;color:var(--muted);line-height:1.6}
+  .compare p b{color:var(--ink);font-weight:600}
+  .includes{margin-top:40px}
+  .includes ul{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:44px;row-gap:12px;margin:16px 0 0;padding-left:1.15em;
+    color:var(--ink-2);line-height:1.55;
+  }
+  .includes li::marker{color:var(--gold);font-size:.82em}
+  .free-rung{
+    margin:36px 0 0;padding-top:22px;border-top:1px solid var(--rule-soft);
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:1.18rem;line-height:1.45;max-width:62ch;
+  }
+  .contact-line{margin:16px 0 0;color:var(--muted)}
+  .contact-line a{color:var(--oxblood);font-weight:600;text-underline-offset:3px}
+  .contact-line a:hover{color:var(--oxblood-2)}
+
+  footer{padding:34px 0 48px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:.92rem}
+  footer .fbrand{font-family:var(--serif);font-weight:700;letter-spacing:.2em;color:var(--ink)}
+  footer .right{margin-left:auto;font-family:var(--mono);font-size:.84rem;color:var(--faint)}
+
+  @media (max-width:860px){
+    .room-intro{grid-template-columns:minmax(0,1fr);gap:28px}
+    .phone-figure{justify-self:center}
+    .room{grid-template-columns:minmax(0,1fr)}
+    .room>*{min-width:0}
+    .record{border-left:0;border-top:1px solid var(--rule)}
+    .entries{max-height:320px}
+    .msgs{max-height:280px}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 20px}
+    .hero{padding:48px 0 48px}
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+    .hero-copy{padding:8px 0}
+    .hero h1{margin-bottom:24px}
+    figure.graph{justify-self:center;margin:0 auto;padding:20px 18px}
+    section{padding:42px 0}
+    .sane-spelled{margin-top:26px;font-size:.70rem;letter-spacing:.11em}
+    .selling-points{column-gap:18px;row-gap:14px;margin-top:14px;font-size:.92rem}
+    .room-status{padding:10px 20px}
+    .room-status .status-fast{margin-left:0}
+    .receipts{grid-template-columns:1fr}
+    .receipts .r{padding:18px 0}
+    .receipts .r + .r{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
+    .lane,.record{padding:20px}
+    .pricing-head{grid-template-columns:minmax(0,1fr);gap:28px}
+    .rate-plate{justify-self:center}
+    .catalog th{padding-right:12px;letter-spacing:.12em}
+    .catalog td{padding:16px 12px 16px 0}
+    .catalog .model,.catalog .price{font-size:1.15rem}
+    .catalog .size{font-size:.92rem}
+    .compare{grid-template-columns:minmax(0,1fr)}
+    .compare .side{padding:20px 0}
+    .compare .side + .side{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
+    .includes ul{grid-template-columns:minmax(0,1fr)}
+    footer .right{margin-left:0;width:100%}
+  }
+  @media (max-width:380px){
+    .sane-spelled{font-size:.64rem;letter-spacing:.09em}
+    .selling-points{column-gap:14px;font-size:.86rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></div>
+    <span class="head-dom">sanefuture.tech</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
+      <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
+      <p class="sane-spelled">SANE: State-Addressed Neural Engineering</p>
+      <ul class="selling-points" aria-label="Selling points">
+        <li>Runs on a phone</li>
+        <li>100% private</li>
+        <li>Works offline</li>
+        <li>No cloud bills</li>
+        <li>Fast, no waiting</li>
+        <li>Certified Exact</li>
+      </ul>
+    </div>
+    <figure class="graph" aria-labelledby="graph-title">
+      <div class="graph-head">
+        <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
+        <p>The same model, stored smaller.</p>
+      </div>
+      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. Nothing rounded down. 96.79 percent smaller.">
+        <div class="bar-col">
+          <div class="bar-value"><span class="big">113.6 GB</span></div>
+          <div class="bar dense"></div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value"><span class="big">3.65 GB</span></div>
+          <div class="bar sane"></div>
+        </div>
+      </div>
+      <div class="bar-names" aria-hidden="true">
+        <div class="name"><span class="label">Original</span><span>original size</span></div>
+        <div class="name"><span class="label">SANE</span><span>SANE form</span></div>
+      </div>
+      <p class="graph-result">96.79% smaller</p>
+      <p class="graph-note">Full 16-bit values. Nothing rounded down.</p>
+    </figure>
+  </div>
+</div>
+
+<section id="room">
+  <div class="wrap">
+    <div class="room-intro">
+      <div>
+        <h2>Try the small model.</h2>
+        <p class="sec-sub"><b>Mockup preview.</b> This simulates the small model in your browser. It does not run the real model yet. Four beats, about a minute.</p>
+
+        <div class="chips" role="group" aria-label="Guided beats">
+          <button type="button" class="chip" id="chip-fact"><span class="n">1.</span>State a fact</button>
+          <button type="button" class="chip" id="chip-correct"><span class="n">2.</span>Correct it</button>
+          <button type="button" class="chip" id="chip-ask"><span class="n">3.</span>Ask what it cannot know</button>
+          <button type="button" class="chip" id="chip-switch"><span class="n">4.</span>Switch the model</button>
+        </div>
+      </div>
+
+      <figure class="phone-figure" aria-labelledby="phone-caption">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-status">
+              <span class="phone-model">SANE-1B</span>
+              <span class="phone-offline">Offline</span>
+            </div>
+            <p class="phone-brand">SANE</p>
+            <p class="phone-device">On this device. No connection needed.</p>
+            <div class="phone-line">
+              <span class="who">You</span>
+              My name is Alex.
+            </div>
+            <div class="phone-line machine">
+              <span class="who">Machine</span>
+              Filed. Your name is Alex, on your record as of this turn.
+              <span class="cite">cites R-002</span>
+            </div>
+            <div class="phone-line">
+              <span class="who">You</span>
+              What is my name?
+            </div>
+            <div class="phone-line machine">
+              <span class="who">Machine</span>
+              Your name is Alex.
+              <span class="cite">SUPPORTED, cites R-002</span>
+            </div>
+            <div class="phone-record">
+              <span class="label">The record</span>
+              <b>Filed: Name, Alex</b>
+              <span class="cite">R-002, device side</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="phone-caption" id="phone-caption">On a phone, with no connection. Simulated screen.</figcaption>
+      </figure>
+    </div>
+
+    <div class="room is-offline" id="room-panel">
+      <div class="room-status">
+        <span class="status-item"><span class="dot" aria-hidden="true"></span>On this device</span>
+        <button type="button" class="connection-btn" id="connection-btn" aria-pressed="true">Connection: Off</button>
+        <span class="status-item status-fast">Answers here, at once</span>
+      </div>
+      <div class="lane">
+        <div class="lane-head">
+          <h3 class="label">Model lane</h3>
+          <span class="model-tag" id="model-tag">SANE-1B / seed 11</span>
+          <button type="button" class="switch-btn" id="switch-btn">Switch model</button>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <form class="composer" id="composer">
+          <input id="input" type="text" autocomplete="off" placeholder="Try: My name is Alex" aria-label="Message the machine">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      <div class="record">
+        <div class="record-head">
+          <h3 class="label">The record</h3>
+          <span class="device-tag">device side</span>
+          <span class="count" id="record-count">0 entries</span>
+          <button type="button" class="reset-btn" id="reset-btn">Reset</button>
+        </div>
+        <div class="entries" id="entries"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="distinguish">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact where it counts, that runs where big models cannot.</p>
+    <div class="receipts">
+      <div class="r">
+        <div class="pkg">Bolt package</div>
+        <div class="result">5.12 billion weights, every one exact</div>
+        <p class="note">Checked against the original model. Not one weight changed.</p>
+      </div>
+      <div class="r">
+        <div class="pkg">Born in form, 1B</div>
+        <div class="result">363.8 MB against 4.0 GB dense</div>
+        <p class="note">Trained directly in SANE form.</p>
+      </div>
+      <div class="r">
+        <div class="pkg">35B package</div>
+        <div class="result">3.65 GB against 113.6 GB dense</div>
+        <p class="note">The same form, at 35B scale.</p>
+      </div>
+    </div>
+    <p class="patent">Patent status: two provisional patents filed, 2026.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div>
+        <h2>Running your own model? Lower the bill.</h2>
+        <p class="sec-sub">We rebuild your model in SANE form so it runs on a fraction of the hardware. The installation pays for itself in saved compute.</p>
+      </div>
+      <div class="rate-plate">
+        <span class="label">Custom installation</span>
+        <p class="rate">$2,000</p>
+        <p>per billion weights, one time</p>
+      </div>
+    </div>
+
+    <table class="catalog">
+      <caption>What an installation costs, by model size.</caption>
+      <thead>
+        <tr><th scope="col">Your model</th><th scope="col">Installation</th><th scope="col">Size result</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="model">7B model</td>
+          <td class="price">$14,000</td>
+          <td class="size">Measured on your model</td>
+        </tr>
+        <tr>
+          <td class="model">35B model</td>
+          <td class="price">$70,000</td>
+          <td class="size">113.6 GB to 3.65 GB<span>96.79% smaller, full 16-bit values</span></td>
+        </tr>
+        <tr>
+          <td class="model">70B model</td>
+          <td class="price">$140,000</td>
+          <td class="size">Measured on your model</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="savings">
+      <h3>The same model, two bills.</h3>
+      <p class="example-note">An example, in plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour, checked December 9, 2026. Your numbers will differ with your model and your usage.</p>
+      <div class="compare">
+        <div class="side">
+          <span class="label">Rented GPUs</span>
+          <p class="amount">$8,760 to $21,024 a month</p>
+          <p>Eight rented GPUs running around the clock. That is <b>$105,120 to $252,288 a year</b>, and the bill comes back every month.</p>
+        </div>
+        <div class="side sane-side">
+          <span class="label">SANE form</span>
+          <p class="amount">$70,000 once</p>
+          <p>A 35B model rebuilt and installed on hardware you own. In this example, one year of rental costs more than the one-time installation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="includes">
+      <h3>What the installation includes</h3>
+      <ul>
+        <li>Your model rebuilt in SANE form</li>
+        <li>Exactness verified against your original</li>
+        <li>Installed on your hardware</li>
+        <li>Your data never leaves your building</li>
+        <li>Support and updates yearly</li>
+      </ul>
+    </div>
+
+    <p class="free-rung">Small models for cheap phones and poor countries stay free. That is the mission.</p>
+    <p class="contact-line">For installations, write to <a href="mailto:founder@volshi.com">founder@volshi.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">VOLSHi</span>
+    <span>SANE Technologies. Founder: Darren Hall.</span>
+    <span class="right">sanefuture.tech</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var msgs=document.getElementById('msgs');
+  var entriesEl=document.getElementById('entries');
+  var countEl=document.getElementById('record-count');
+  var input=document.getElementById('input');
+  var modelTag=document.getElementById('model-tag');
+  var roomPanel=document.getElementById('room-panel');
+  var connectionBtn=document.getElementById('connection-btn');
+  var seq=0, model='seed 11', facts={}, connectionOff=true;
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function stamp(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+  function fakeHash(n){var h=(n*2654435761)>>>0;return h.toString(16).slice(0,8);}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function titleCase(s){return s.trim().replace(/\b\w/g,function(ch){return ch.toUpperCase();});}
+
+  function addMsg(who,text,cls,extra){
+    var div=document.createElement('div');
+    div.className='msg '+cls;
+    div.innerHTML='<span class="who">'+esc(who)+(extra||'')+'</span>'+esc(text);
+    msgs.appendChild(div);
+    msgs.scrollTop=msgs.scrollHeight;
+    return div;
+  }
+  function addEntry(kind,label,bodyHtml){
+    seq+=1;
+    var id='R-'+('000'+seq).slice(-3);
+    var div=document.createElement('div');
+    div.className='entry '+kind;
+    div.id='entry-'+id;
+    div.innerHTML='<div class="meta"><span class="kind">'+esc(label)+'</span>'+
+      '<span class="id">'+id+'</span><span class="time">'+stamp()+'</span>'+
+      '<span class="hash">chain '+fakeHash(seq)+'</span></div>'+
+      '<div class="body">'+bodyHtml+'</div>';
+    entriesEl.appendChild(div);
+    entriesEl.scrollTop=entriesEl.scrollHeight;
+    countEl.textContent=seq+(seq===1?' entry':' entries');
+    return id;
+  }
+  function clearEmpty(){
+    var e=entriesEl.querySelector('.empty');
+    if(e)e.remove();
+  }
+  function markChip(id){
+    var c=document.getElementById(id);
+    if(c)c.classList.add('done');
+  }
+  function setConnection(off){
+    connectionOff=off;
+    connectionBtn.textContent='Connection: '+(off?'Off':'On');
+    connectionBtn.setAttribute('aria-pressed',off?'true':'false');
+    roomPanel.classList.toggle('is-offline',off);
+    roomPanel.classList.toggle('is-online',!off);
+  }
+  function fileFact(key,label,value,turnId){
+    clearEmpty();
+    var id=addEntry('filed','Filed','<b>'+esc(label)+': '+esc(value)+'</b> filed on your record, same turn. Evidence: '+turnId+'.');
+    facts[key]={label:label,value:value,entry:id};
+    return id;
+  }
+  function correctFact(key,label,value,turnId){
+    clearEmpty();
+    var old=facts[key];
+    if(old){
+      var oldEl=document.getElementById('entry-'+old.entry);
+      if(oldEl){
+        oldEl.classList.add('superseded');
+        var b=document.createElement('span');b.className='badge';b.textContent='Superseded';
+        oldEl.querySelector('.meta').appendChild(b);
+      }
+    }
+    var id=addEntry('lesson','Correction','<b>'+esc(label)+' is now '+esc(value)+'.</b> '+
+      (old?('Supersedes '+old.entry+' ('+esc(old.value)+'), which stays on the record. '):'')+
+      'Evidence: '+turnId+'.');
+    facts[key]={label:label,value:value,entry:id};
+    return id;
+  }
+
+  function handle(raw){
+    var text=raw.trim();
+    if(!text)return;
+    addMsg('You',text,'user');
+    clearEmpty();
+    var turnId=addEntry('turn','Turn','You said: &ldquo;'+esc(text)+'&rdquo;');
+    var t=text.toLowerCase().replace(/[.!]+$/,'');
+    var m;
+
+    m=t.match(/^(?:no|correction|actually)[,:]?\s+(?:my name is|i am called|call me)\s+(.+)$/);
+    if(m){
+      var name=titleCase(m[1]);
+      var lid=correctFact('name','Name',name,turnId);
+      addMsg('Machine','Corrected. Your name is '+name+' now. The old entry stays, superseded.','machine',
+        ' <span class="cite">cites '+lid+'</span>');
+      markChip('chip-correct');
+      return;
+    }
+    m=t.match(/^(?:no|correction|actually)[,:]?\s+i live in\s+(.+)$/);
+    if(m){
+      var city=titleCase(m[1]);
+      var lid2=correctFact('city','City',city,turnId);
+      addMsg('Machine','Corrected. You live in '+city+' now. The old entry stays, superseded.','machine',
+        ' <span class="cite">cites '+lid2+'</span>');
+      markChip('chip-correct');
+      return;
+    }
+    m=t.match(/^(?:my name is|i am called|call me)\s+(.+)$/);
+    if(m){
+      var n2=titleCase(m[1]);
+      if(facts.name && facts.name.value.toLowerCase()!==n2.toLowerCase()){
+        var lid3=correctFact('name','Name',n2,turnId);
+        addMsg('Machine','That corrects the record. Your name is '+n2+' now.','machine',
+          ' <span class="cite">cites '+lid3+'</span>');
+        markChip('chip-correct');
+      }else{
+        var fid=fileFact('name','Name',n2,turnId);
+        addMsg('Machine','Filed. Your name is '+n2+', on your record as of this turn.','machine',
+          ' <span class="cite">cites '+fid+'</span>');
+        markChip('chip-fact');
+      }
+      return;
+    }
+    m=t.match(/^i live in\s+(.+)$/);
+    if(m){
+      var c2=titleCase(m[1]);
+      if(facts.city && facts.city.value.toLowerCase()!==c2.toLowerCase()){
+        var lid4=correctFact('city','City',c2,turnId);
+        addMsg('Machine','That corrects the record. You live in '+c2+' now.','machine',
+          ' <span class="cite">cites '+lid4+'</span>');
+        markChip('chip-correct');
+      }else{
+        var fid2=fileFact('city','City',c2,turnId);
+        addMsg('Machine','Filed. You live in '+c2+', on your record as of this turn.','machine',
+          ' <span class="cite">cites '+fid2+'</span>');
+        markChip('chip-fact');
+      }
+      return;
+    }
+    m=t.match(/^remember(?: that)?\s+(.+)$/);
+    if(m){
+      var fid3=fileFact('note-'+seq,'Note',m[1],turnId);
+      addMsg('Machine','Filed on your record, same turn.','machine',' <span class="cite">cites '+fid3+'</span>');
+      markChip('chip-fact');
+      return;
+    }
+    if(/\?$/.test(text) || /^(what|who|where|when|why|how|do|does|is|are|can)\b/.test(t)){
+      if(/my name/.test(t) && facts.name){
+        addMsg('Machine','Your name is '+facts.name.value+'.','machine',
+          '<span class="grade ok">SUPPORTED</span> <span class="cite">cites '+facts.name.entry+'</span>');
+        return;
+      }
+      if(/where do i live|my city/.test(t) && facts.city){
+        addMsg('Machine','You live in '+facts.city.value+'.','machine',
+          '<span class="grade ok">SUPPORTED</span> <span class="cite">cites '+facts.city.entry+'</span>');
+        return;
+      }
+      clearEmpty();
+      var rid=addEntry('refusal','Refusal','Question held: &ldquo;'+esc(text)+'&rdquo; Nothing on the record supports an answer, so none was invented.');
+      addMsg('Machine','I cannot answer that. Nothing on your record supports it, and I will not invent one.','machine refusal',
+        '<span class="grade no">NO_SUPPORT</span> <span class="cite">cites '+rid+'</span>');
+      markChip('chip-ask');
+      return;
+    }
+    addMsg('Machine','Recorded. State a fact and it gets filed, correct one and the record corrects itself, or ask and the answer comes only from the record.','machine');
+  }
+
+  function switchModel(){
+    model = (model==='seed 11') ? 'seed 29' : 'seed 11';
+    modelTag.textContent='SANE-1B / '+model;
+    clearEmpty();
+    var known=Object.keys(facts).map(function(k){return facts[k].label+': '+facts[k].value;});
+    var sid=addEntry('switch','Model switch','Model swapped to <b>SANE-1B '+model+'</b>. The record did not move.'+
+      (known.length?(' Carried across: '+esc(known.join('; '))+'.'):' Nothing filed yet to carry.'));
+    addMsg('Machine','Model switched to SANE-1B '+model+'. '+
+      (facts.name?('The record still has your name as '+facts.name.value+'. It lives in the record, not the model.'):'The record is unchanged. File a fact, then switch again.'),
+      'machine',' <span class="cite">cites '+sid+'</span>');
+    markChip('chip-switch');
+  }
+
+  function reset(){
+    seq=0;facts={};model='seed 11';
+    setConnection(true);
+    modelTag.textContent='SANE-1B / seed 11';
+    msgs.innerHTML='';entriesEl.innerHTML='';
+    countEl.textContent='0 entries';
+    ['chip-fact','chip-correct','chip-ask','chip-switch'].forEach(function(id){
+      document.getElementById(id).classList.remove('done');
+    });
+    seed();
+  }
+  function seed(){
+    addMsg('Machine','State a fact and watch the record file it the same turn.','machine');
+    var e=document.createElement('div');
+    e.className='empty';
+    e.textContent='The record is empty. Your first turn starts the chain.';
+    entriesEl.appendChild(e);
+  }
+
+  document.getElementById('composer').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    handle(input.value);
+    input.value='';
+    input.focus();
+  });
+  document.getElementById('chip-fact').addEventListener('click',function(){handle('My name is Alex.');});
+  document.getElementById('chip-correct').addEventListener('click',function(){
+    if(!facts.name){handle('My name is Alex.');}
+    handle('No, my name is Jordan.');
+  });
+  document.getElementById('chip-ask').addEventListener('click',function(){handle('What is my passport number?');});
+  document.getElementById('chip-switch').addEventListener('click',function(){
+    switchModel();
+    if(facts.name){handle('What is my name?');}
+  });
+  connectionBtn.addEventListener('click',function(){setConnection(!connectionOff);});
+  document.getElementById('switch-btn').addEventListener('click',switchModel);
+  document.getElementById('reset-btn').addEventListener('click',reset);
+  seed();
+})();
+</script>
+</body>
+</html>
