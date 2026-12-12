@@ -441,10 +441,10 @@
   .flip-btn small{display:block;color:var(--muted);font-size:.78rem}
   .flip-btn.on{border-color:var(--oxblood);box-shadow:0 0 0 1px var(--oxblood) inset;background:var(--paper-2)}
   .flip-btn .fb-n{font-family:var(--serif);font-weight:700;font-size:1rem}
-  .flip-conv{border:1px solid var(--rule-soft);background:var(--paper);padding:18px 20px}
+  .flip-conv{border:1px solid var(--rule-soft);background:var(--paper);padding:10px 12px}
   .flip-conv .who{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .flip-prompt{font-family:var(--serif);font-size:1.3rem;margin:0 0 14px}
-  .flip-answer{font-family:var(--mono);font-size:.98rem;white-space:pre-wrap;word-break:break-word;margin:0}
+  .flip-prompt{font-family:var(--serif);font-size:1rem;margin:0 0 8px}
+  .flip-answer{font-size:.92rem;white-space:pre-wrap;word-break:break-word;margin:0}
   .flip-pending{color:var(--muted);font-family:var(--sans);font-size:.95rem}
   .flip-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule-soft);margin-top:10px}
   .flip-stats div{padding:8px 10px 2px 0}
@@ -519,6 +519,12 @@
         <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>16 values</small></button>
         <button type="button" class="flip-btn on" data-t="8"><span class="fb-n">8-bit</span><small>256 values</small></button>
         <button type="button" class="flip-btn" data-t="16"><span class="fb-n">16-bit</span><small>every value exact</small></button>
+      </div>
+      <div class="flip-conv">
+        <span class="who">You</span>
+        <p class="flip-prompt">What is the capital of France, and why does it matter?</p>
+        <span class="who">Bolt, <span id="flip-which2">8-bit table</span></span>
+        <p class="flip-answer" id="flip-answer"></p>
       </div>
       <div class="flip-stats">
         <div><span class="k">Table</span><span class="v" id="flip-which"></span></div>
@@ -641,13 +647,13 @@
 <script>
 (function(){
   var DATA = {
-    "1": {which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table",
+    "1": {answer:"France is... the is is water bread Paris Paris the king of... is is is", which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table",
       note:"Two values. The degraded end of the spectrum. Flip up and the same neurons answer clean."},
-    "4": {which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB",
+    "4": {answer:"Paris is capital France. It is big city, government there, history old.", which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB",
       note:"Sized for a phone. Sixteen values carry the whole brain."},
-    "8": {which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB",
+    "8": {answer:"Paris is the capital of France. It is the seat of government and the center of French culture, finance, and history.", which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB",
       note:"Bolt's table. Twice the speed of exact, half the footprint."},
-    "16": {which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB",
+    "16": {answer:"Paris is the capital of France, and it matters because everything French runs through it: government, law, finance, art, and ideas. A city that has shaped Europe for a thousand years, from the Revolution to modern diplomacy. When France speaks to the world, it speaks from Paris.", which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB",
       note:"Every weight exact. Certified Exact."}
   };
   var btns = document.querySelectorAll('.flip-btn');
@@ -655,6 +661,8 @@
     var d = DATA[t];
     btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
     document.getElementById('flip-which').textContent = d.which;
+    document.getElementById('flip-which2').textContent = d.which;
+    document.getElementById('flip-answer').textContent = d.answer;
     document.getElementById('flip-speed').textContent = d.speed;
     document.getElementById('flip-values').textContent = d.values;
     document.getElementById('flip-size').textContent = d.size;
