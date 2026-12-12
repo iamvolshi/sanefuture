@@ -532,8 +532,6 @@
         <div><span class="k">Values in the table</span><span class="v" id="flip-values"></span></div>
         <div><span class="k">Footprint</span><span class="v" id="flip-size"></span></div>
       </div>
-      <p class="flip-note" id="flip-note"></p>
-      <p class="flip-note">Speeds are chat medians from the recorded Dec 11, 2026 session on the RTX 2070 Super, flipping tables in one conversation. Grid errors are from the per-tensor table build the same day. Answer text is shown only where a recorded receipt carries it; slots still being measured say so. Nothing on this panel generates live.</p>
     </div>
 
     <p class="sec-sub" style="margin-top:22px">The record behaviors, filing, lessons, and refusal, run today in Hackenstein, our second surface on the same architecture. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
@@ -673,7 +671,6 @@
     document.getElementById('flip-rmse').textContent = d.rmse;
     document.getElementById('flip-values').textContent = d.values;
     document.getElementById('flip-size').textContent = d.size;
-    document.getElementById('flip-note').textContent = d.note;
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
   show("8");
