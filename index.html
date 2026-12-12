@@ -17,16 +17,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root{--ink:#111;--muted:#5a5a5a;--line:#e6e6e6;--accent:#8a1f1f}
+  :root{--ink:#211b15;--muted:#6b5f4e;--line:#ddd0b4;--accent:#5e2129;--paper:#f7f1e2;--paper-2:#fbf7ec}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
   header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
   .logo{font-weight:700;font-size:1.15rem}
   .logo span{color:var(--accent)}
   nav a{color:var(--muted);text-decoration:none;margin-left:26px;font-size:.95rem}
-  .btn{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem}
-  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn{display:inline-block;background:#211b15;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem}
+  .btn.ghost{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
   .hero{padding:72px 0 56px;max-width:760px}
   h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 22px}
   .sub{font-size:1.2rem;color:var(--muted);margin:0 0 30px;max-width:620px}
@@ -42,18 +42,18 @@
   .bars{max-width:640px}
   .bar-row{margin-bottom:18px}
   .bar-row .bl{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:6px}
-  .bar{height:26px;background:#111;border-radius:4px}
+  .bar{height:26px;background:#211b15;border-radius:4px}
   .bar.sane{background:var(--accent);min-width:8px}
-  .flip{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:680px}
+  .flip{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:18px;max-width:680px}
   .flip-head{display:flex;justify-content:space-between;margin-bottom:12px}
   .flip-head .label{font-weight:700}
   .flip-rec{color:var(--muted);font-size:.85rem}
   .flip-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .flip-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:left;font:inherit}
+  .flip-btn{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:left;font:inherit}
   .flip-btn small{display:block;color:var(--muted);font-size:.75rem}
-  .flip-btn.on{border-color:#111;box-shadow:0 0 0 1px #111 inset}
+  .flip-btn.on{border-color:#211b15;box-shadow:0 0 0 1px #211b15 inset}
   .fb-n{font-weight:700;font-size:1.05rem}
-  .flip-conv{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .flip-conv{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
   .who{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
   .flip-prompt{font-weight:600;margin:0 0 12px}
   .flip-answer{margin:0}
@@ -62,7 +62,7 @@
   .flip-stats .v{font-weight:700;font-size:1.05rem}
   .flip-note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:22px}
   .card .t{font-weight:700;margin-bottom:6px}
   .card .big{font-size:1.5rem;font-weight:700;margin-bottom:6px}
   .card p{color:var(--muted);margin:0;font-size:.95rem}
