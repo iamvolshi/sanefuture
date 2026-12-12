@@ -493,7 +493,7 @@
 <section id="flip">
   <div class="wrap">
     <h2>One model. Flip the table.</h2>
-    <p class="sec-sub"><b>Recorded session.</b> Bolt, our 2-billion-weight model, answering on a consumer graphics card (RTX 2070 Super) on Dec 11, 2026. The neurons never change. Precision is a table the machine points at: flip it mid-conversation and the same brain answers through coarser or finer values. The flip itself measured <b>0.00 seconds</b>, and the conversation was kept.</p>
+    <p class="sec-sub"><b>Recorded session.</b> Bolt, our 2B-class model (5.12 billion weights), answering on a consumer graphics card (RTX 2070 Super) on Dec 11, 2026. The neurons never change. Precision is a table the machine points at: flip it mid-conversation and the same brain answers through coarser or finer values. The flip itself measured <b>0.00 seconds</b>, and the conversation was kept.</p>
 
     <div class="flip" id="flip-panel">
       <div class="flip-head">
@@ -515,11 +515,11 @@
       <div class="flip-stats">
         <div><span class="k">Chat speed, recorded</span><span class="v" id="flip-speed"></span></div>
         <div><span class="k">Grid error (rmse)</span><span class="v" id="flip-rmse"></span></div>
-        <div><span class="k">Values per tensor</span><span class="v" id="flip-values"></span></div>
+        <div><span class="k">Values in the table</span><span class="v" id="flip-values"></span></div>
         <div><span class="k">Footprint</span><span class="v" id="flip-size"></span></div>
       </div>
       <p class="flip-note" id="flip-note"></p>
-      <p class="flip-note">Speeds are chat medians from the recorded Dec 11, 2026 session on the RTX 2070 Super, flipping tables live in one conversation. Grid errors are from the per-tensor table build the same day. Answer text is shown only where a recorded receipt carries it; slots still being measured say so. Nothing on this panel generates live.</p>
+      <p class="flip-note">Speeds are chat medians from the recorded Dec 11, 2026 session on the RTX 2070 Super, flipping tables in one conversation. Grid errors are from the per-tensor table build the same day. Answer text is shown only where a recorded receipt carries it; slots still being measured say so. Nothing on this panel generates live.</p>
     </div>
 
     <p class="sec-sub" style="margin-top:22px">The record behaviors, filing, lessons, and refusal, run today in Hackenstein, our second surface on the same architecture. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
@@ -639,7 +639,7 @@
       note:"Two values per tensor: the floor of the spectrum. The table is built and its grid error measured; the degraded answer text is pending its recorded run, so this slot says so instead of inventing one. Flip to 8-bit: same neurons, precise answer."},
     "4": {which:"4-bit table", speed:"5.79 tok/s median", rmse:"0.003834", values:"16 centers", size:"about 1.29 GB",
       answer:null,
-      note:"Recorded chat median 5.79 tok/s, with one stray token in the session. It fits a 4 GB phone; the drift at four bits is the honest price, still being measured for answer quality. Answer text pending its recorded receipt."},
+      note:"Recorded chat median 5.79 tok/s, with one stray token in the session. It is sized for a 4 GB phone, device run pending; the drift at four bits is the honest price, still being measured for answer quality. Answer text pending its recorded receipt."},
     "8": {which:"8-bit table", speed:"20.46 tok/s median", rmse:"0.000942", values:"256 centers", size:"about 2.43 GB",
       answer:null,
       note:"Bolt's table, the working default, chosen after flipping live: 20.46 tok/s against 10.16 at 16-bit. Answer text pending its recorded receipt; the speed and grid error above are the measured receipts."},
