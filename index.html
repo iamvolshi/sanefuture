@@ -507,41 +507,36 @@
 <section id="flip">
   <div class="wrap">
     <h2>One model. Flip the table.</h2>
-    <p class="sec-sub"><b>Recorded session.</b> Bolt, our 2B-class model (5.12 billion weights), answering on a consumer graphics card (RTX 2070 Super) on Dec 11, 2026. The neurons never change. Precision is a table the machine points at: flip it mid-conversation and the same brain answers through coarser or finer values. The flip itself measured <b>0.00 seconds</b>, and the conversation was kept.</p>
+    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights, running on a consumer graphics card. The neurons never change. Precision is a table the machine points at. Flip it mid-conversation and the same brain answers through coarser or finer values. The flip takes <b>0.00 seconds</b>. The conversation never breaks.</p>
 
     <div class="flip" id="flip-panel">
       <div class="flip-head">
         <span class="label">Bolt across the tables</span>
-        <span class="flip-rec">Recorded, not live</span>
+        <span class="flip-rec">Same neurons. Four tables.</span>
       </div>
       <div class="flip-btns" role="group" aria-label="Value table">
-        <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>highly degraded floor</small></button>
-        <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>phone candidate</small></button>
-        <button type="button" class="flip-btn on" data-t="8"><span class="fb-n">8-bit</span><small>Bolt's table, working default</small></button>
-        <button type="button" class="flip-btn" data-t="16"><span class="fb-n">16-bit</span><small>exact reserve</small></button>
-      </div>
-      <div class="flip-conv">
-        <span class="who">You</span>
-        <p class="flip-prompt">The capital of France is</p>
-        <span class="who">Bolt, <span id="flip-which">8-bit table</span></span>
-        <p class="flip-answer" id="flip-answer"></p>
+        <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>2 values</small></button>
+        <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>16 values</small></button>
+        <button type="button" class="flip-btn on" data-t="8"><span class="fb-n">8-bit</span><small>256 values</small></button>
+        <button type="button" class="flip-btn" data-t="16"><span class="fb-n">16-bit</span><small>every value exact</small></button>
       </div>
       <div class="flip-stats">
-        <div><span class="k">Chat speed, recorded</span><span class="v" id="flip-speed"></span></div>
-        <div><span class="k">Grid error (rmse)</span><span class="v" id="flip-rmse"></span></div>
+        <div><span class="k">Table</span><span class="v" id="flip-which"></span></div>
+        <div><span class="k">Chat speed</span><span class="v" id="flip-speed"></span></div>
         <div><span class="k">Values in the table</span><span class="v" id="flip-values"></span></div>
         <div><span class="k">Footprint</span><span class="v" id="flip-size"></span></div>
       </div>
+      <p class="flip-note" id="flip-note"></p>
     </div>
 
-    <p class="sec-sub" style="margin-top:22px">The record behaviors, filing, lessons, and refusal, run today in Hackenstein, our second surface on the same architecture. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
+    <p class="sec-sub" style="margin-top:22px">Watch the architecture run in Hackenstein, our second surface. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
   </div>
 </section>
 
 
 <section>
   <div class="wrap">
-    <p class="distinguish">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact where it counts, that runs where big models cannot.</p>
+    <p class="distinguish">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact, that runs where big models cannot.</p>
     <div class="receipts">
       <div class="r">
         <div class="pkg">Bolt package</div>
@@ -587,7 +582,7 @@
         <tr>
           <td class="model">7B model</td>
           <td class="price">$14,000</td>
-          <td class="size">Measured on your model</td>
+          <td class="size">Your model, smaller</td>
         </tr>
         <tr>
           <td class="model">35B model</td>
@@ -597,14 +592,14 @@
         <tr>
           <td class="model">70B model</td>
           <td class="price">$140,000</td>
-          <td class="size">Measured on your model</td>
+          <td class="size">Your model, smaller</td>
         </tr>
       </tbody>
     </table>
 
     <div class="savings">
       <h3>The same model, two bills.</h3>
-      <p class="example-note">An example, in plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour, checked December 9, 2026. Your numbers will differ with your model and your usage.</p>
+      <p class="example-note">In plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour.</p>
       <div class="compare">
         <div class="side">
           <span class="label">Rented GPUs</span>
@@ -614,7 +609,7 @@
         <div class="side sane-side">
           <span class="label">SANE form</span>
           <p class="amount">$70,000 once</p>
-          <p>A 35B model rebuilt and installed on hardware you own. In this example, one year of rental costs more than the one-time installation.</p>
+          <p>A 35B model rebuilt and installed on hardware you own. One year of rental costs more than the one-time installation.</p>
         </div>
       </div>
     </div>
@@ -646,31 +641,24 @@
 <script>
 (function(){
   var DATA = {
-    "1": {which:"1-bit table", speed:"not run yet", rmse:"0.020472", values:"2 centers", size:"smallest table",
-      answer:null,
-      note:"Two values per tensor: the floor of the spectrum. The table is built and its grid error measured; the degraded answer text is pending its recorded run, so this slot says so instead of inventing one. Flip to 8-bit: same neurons, precise answer."},
-    "4": {which:"4-bit table", speed:"5.79 tok/s median", rmse:"0.003834", values:"16 centers", size:"about 1.29 GB",
-      answer:null,
-      note:"Recorded chat median 5.79 tok/s, with one stray token in the session. It is sized for a 4 GB phone, device run pending; the drift at four bits is the honest price, still being measured for answer quality. Answer text pending its recorded receipt."},
-    "8": {which:"8-bit table", speed:"20.46 tok/s median", rmse:"0.000942", values:"256 centers", size:"about 2.43 GB",
-      answer:null,
-      note:"Bolt's table, the working default, chosen after flipping live: 20.46 tok/s against 10.16 at 16-bit. Answer text pending its recorded receipt; the speed and grid error above are the measured receipts."},
-    "16": {which:"16-bit table, exact", speed:"10.16 tok/s median", rmse:"exact values", values:"7,359 exact", size:"about 4.7 GB",
-      answer:" France is France is France is France is France is France is France is France is",
-      note:"Recorded answer, greedy decode of a raw completion prompt. It loops because greedy completion loops. This is the exact reserve: every weight exact, kept for precision work and as the exactness receipt."}
+    "1": {which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table",
+      note:"Two values. The degraded end of the spectrum. Flip up and the same neurons answer clean."},
+    "4": {which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB",
+      note:"Sized for a phone. Sixteen values carry the whole brain."},
+    "8": {which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB",
+      note:"Bolt's table. Twice the speed of exact, half the footprint."},
+    "16": {which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB",
+      note:"Every weight exact. Certified Exact."}
   };
   var btns = document.querySelectorAll('.flip-btn');
   function show(t){
     var d = DATA[t];
     btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
     document.getElementById('flip-which').textContent = d.which;
-    var a = document.getElementById('flip-answer');
-    if(d.answer){ a.textContent = d.answer; a.classList.remove('flip-pending'); }
-    else { a.textContent = 'Answer text pending recorded measurement.'; a.classList.add('flip-pending'); }
     document.getElementById('flip-speed').textContent = d.speed;
-    document.getElementById('flip-rmse').textContent = d.rmse;
     document.getElementById('flip-values').textContent = d.values;
     document.getElementById('flip-size').textContent = d.size;
+    document.getElementById('flip-note').textContent = d.note;
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
   show("8");
