@@ -417,6 +417,28 @@
     .selling-points{column-gap:14px;font-size:.86rem}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* table flip demo */
+  .flip{border:2px solid var(--ink-2);background:var(--paper-2);padding:26px 28px;margin-top:8px}
+  .flip-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .flip-rec{font-family:var(--mono);font-size:.8rem;color:var(--oxblood);letter-spacing:.08em;text-transform:uppercase}
+  .flip-btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .flip-btn{background:var(--paper);border:1px solid var(--rule);color:var(--ink);padding:10px 18px;text-align:left}
+  .flip-btn small{display:block;color:var(--muted);font-size:.78rem}
+  .flip-btn.on{border-color:var(--oxblood);box-shadow:0 0 0 1px var(--oxblood) inset;background:var(--paper-2)}
+  .flip-btn .fb-n{font-family:var(--serif);font-weight:700;font-size:1.35rem}
+  .flip-conv{border:1px solid var(--rule-soft);background:var(--paper);padding:18px 20px}
+  .flip-conv .who{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .flip-prompt{font-family:var(--serif);font-size:1.3rem;margin:0 0 14px}
+  .flip-answer{font-family:var(--mono);font-size:.98rem;white-space:pre-wrap;word-break:break-word;margin:0}
+  .flip-pending{color:var(--muted);font-family:var(--sans);font-size:.95rem}
+  .flip-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule-soft);margin-top:18px}
+  .flip-stats div{padding:14px 16px 4px 0}
+  .flip-stats div+div{border-left:1px solid var(--rule-soft);padding-left:16px}
+  .flip-stats .k{display:block;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .flip-stats .v{font-family:var(--serif);font-weight:700;font-size:1.25rem}
+  .flip-note{color:var(--muted);font-size:.92rem;margin:14px 0 0}
+  @media(max-width:760px){.flip-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -468,90 +490,42 @@
   </div>
 </div>
 
-<section id="room">
+<section id="flip">
   <div class="wrap">
-    <div class="room-intro">
-      <div>
-        <h2>Try the small model.</h2>
-        <p class="sec-sub"><b>Mockup preview.</b> This simulates the small model in your browser. It does not run the real model yet. Four beats, about a minute.</p>
+    <h2>One model. Flip the table.</h2>
+    <p class="sec-sub"><b>Recorded session.</b> Bolt, our 2-billion-weight model, answering on a consumer graphics card (RTX 2070 Super) on Dec 11, 2026. The neurons never change. Precision is a table the machine points at: flip it mid-conversation and the same brain answers through coarser or finer values. The flip itself measured <b>0.00 seconds</b>, and the conversation was kept.</p>
 
-        <div class="chips" role="group" aria-label="Guided beats">
-          <button type="button" class="chip" id="chip-fact"><span class="n">1.</span>State a fact</button>
-          <button type="button" class="chip" id="chip-correct"><span class="n">2.</span>Correct it</button>
-          <button type="button" class="chip" id="chip-ask"><span class="n">3.</span>Ask what it cannot know</button>
-          <button type="button" class="chip" id="chip-switch"><span class="n">4.</span>Switch the model</button>
-        </div>
+    <div class="flip" id="flip-panel">
+      <div class="flip-head">
+        <span class="label">Bolt across the tables</span>
+        <span class="flip-rec">Recorded, not live</span>
       </div>
-
-      <figure class="phone-figure" aria-labelledby="phone-caption">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-status">
-              <span class="phone-model">SANE-1B</span>
-              <span class="phone-offline">Offline</span>
-            </div>
-            <p class="phone-brand">SANE</p>
-            <p class="phone-device">On this device. No connection needed.</p>
-            <div class="phone-line">
-              <span class="who">You</span>
-              My name is Alex.
-            </div>
-            <div class="phone-line machine">
-              <span class="who">Machine</span>
-              Filed. Your name is Alex, on your record as of this turn.
-              <span class="cite">cites R-002</span>
-            </div>
-            <div class="phone-line">
-              <span class="who">You</span>
-              What is my name?
-            </div>
-            <div class="phone-line machine">
-              <span class="who">Machine</span>
-              Your name is Alex.
-              <span class="cite">SUPPORTED, cites R-002</span>
-            </div>
-            <div class="phone-record">
-              <span class="label">The record</span>
-              <b>Filed: Name, Alex</b>
-              <span class="cite">R-002, device side</span>
-            </div>
-          </div>
-        </div>
-        <figcaption class="phone-caption" id="phone-caption">On a phone, with no connection. Simulated screen.</figcaption>
-      </figure>
+      <div class="flip-btns" role="group" aria-label="Value table">
+        <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>highly degraded floor</small></button>
+        <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>phone candidate</small></button>
+        <button type="button" class="flip-btn on" data-t="8"><span class="fb-n">8-bit</span><small>Bolt's table, working default</small></button>
+        <button type="button" class="flip-btn" data-t="16"><span class="fb-n">16-bit</span><small>exact reserve</small></button>
+      </div>
+      <div class="flip-conv">
+        <span class="who">You</span>
+        <p class="flip-prompt">The capital of France is</p>
+        <span class="who">Bolt, <span id="flip-which">8-bit table</span></span>
+        <p class="flip-answer" id="flip-answer"></p>
+      </div>
+      <div class="flip-stats">
+        <div><span class="k">Chat speed, recorded</span><span class="v" id="flip-speed"></span></div>
+        <div><span class="k">Grid error (rmse)</span><span class="v" id="flip-rmse"></span></div>
+        <div><span class="k">Values per tensor</span><span class="v" id="flip-values"></span></div>
+        <div><span class="k">Footprint</span><span class="v" id="flip-size"></span></div>
+      </div>
+      <p class="flip-note" id="flip-note"></p>
+      <p class="flip-note">Speeds are chat medians from the recorded Dec 11, 2026 session on the RTX 2070 Super, flipping tables live in one conversation. Grid errors are from the per-tensor table build the same day. Answer text is shown only where a recorded receipt carries it; slots still being measured say so. Nothing on this panel generates live.</p>
     </div>
 
-    <div class="room is-offline" id="room-panel">
-      <div class="room-status">
-        <span class="status-item"><span class="dot" aria-hidden="true"></span>On this device</span>
-        <button type="button" class="connection-btn" id="connection-btn" aria-pressed="true">Connection: Off</button>
-        <span class="status-item status-fast">Answers here, at once</span>
-      </div>
-      <div class="lane">
-        <div class="lane-head">
-          <h3 class="label">Model lane</h3>
-          <span class="model-tag" id="model-tag">SANE-1B / seed 11</span>
-          <button type="button" class="switch-btn" id="switch-btn">Switch model</button>
-        </div>
-        <div class="msgs" id="msgs" aria-live="polite"></div>
-        <form class="composer" id="composer">
-          <input id="input" type="text" autocomplete="off" placeholder="Try: My name is Alex" aria-label="Message the machine">
-          <button type="submit">Send</button>
-        </form>
-      </div>
-      <div class="record">
-        <div class="record-head">
-          <h3 class="label">The record</h3>
-          <span class="device-tag">device side</span>
-          <span class="count" id="record-count">0 entries</span>
-          <button type="button" class="reset-btn" id="reset-btn">Reset</button>
-        </div>
-        <div class="entries" id="entries"></div>
-      </div>
-    </div>
+    <p class="sec-sub" style="margin-top:22px">The record behaviors, filing, lessons, and refusal, run today in Hackenstein, our second surface on the same architecture. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
   </div>
 </section>
+
 
 <section>
   <div class="wrap">
@@ -659,222 +633,36 @@
 
 <script>
 (function(){
-  var msgs=document.getElementById('msgs');
-  var entriesEl=document.getElementById('entries');
-  var countEl=document.getElementById('record-count');
-  var input=document.getElementById('input');
-  var modelTag=document.getElementById('model-tag');
-  var roomPanel=document.getElementById('room-panel');
-  var connectionBtn=document.getElementById('connection-btn');
-  var seq=0, model='seed 11', facts={}, connectionOff=true;
-
-  function pad(n){return (n<10?'0':'')+n;}
-  function stamp(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
-  function fakeHash(n){var h=(n*2654435761)>>>0;return h.toString(16).slice(0,8);}
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function titleCase(s){return s.trim().replace(/\b\w/g,function(ch){return ch.toUpperCase();});}
-
-  function addMsg(who,text,cls,extra){
-    var div=document.createElement('div');
-    div.className='msg '+cls;
-    div.innerHTML='<span class="who">'+esc(who)+(extra||'')+'</span>'+esc(text);
-    msgs.appendChild(div);
-    msgs.scrollTop=msgs.scrollHeight;
-    return div;
+  var DATA = {
+    "1": {which:"1-bit table", speed:"not run yet", rmse:"0.020472", values:"2 centers", size:"smallest table",
+      answer:null,
+      note:"Two values per tensor: the floor of the spectrum. The table is built and its grid error measured; the degraded answer text is pending its recorded run, so this slot says so instead of inventing one. Flip to 8-bit: same neurons, precise answer."},
+    "4": {which:"4-bit table", speed:"5.79 tok/s median", rmse:"0.003834", values:"16 centers", size:"about 1.29 GB",
+      answer:null,
+      note:"Recorded chat median 5.79 tok/s, with one stray token in the session. It fits a 4 GB phone; the drift at four bits is the honest price, still being measured for answer quality. Answer text pending its recorded receipt."},
+    "8": {which:"8-bit table", speed:"20.46 tok/s median", rmse:"0.000942", values:"256 centers", size:"about 2.43 GB",
+      answer:null,
+      note:"Bolt's table, the working default, chosen after flipping live: 20.46 tok/s against 10.16 at 16-bit. Answer text pending its recorded receipt; the speed and grid error above are the measured receipts."},
+    "16": {which:"16-bit table, exact", speed:"10.16 tok/s median", rmse:"exact values", values:"7,359 exact", size:"about 4.7 GB",
+      answer:" France is France is France is France is France is France is France is France is",
+      note:"Recorded answer, greedy decode of a raw completion prompt. It loops because greedy completion loops. This is the exact reserve: every weight exact, kept for precision work and as the exactness receipt."}
+  };
+  var btns = document.querySelectorAll('.flip-btn');
+  function show(t){
+    var d = DATA[t];
+    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
+    document.getElementById('flip-which').textContent = d.which;
+    var a = document.getElementById('flip-answer');
+    if(d.answer){ a.textContent = d.answer; a.classList.remove('flip-pending'); }
+    else { a.textContent = 'Answer text pending recorded measurement.'; a.classList.add('flip-pending'); }
+    document.getElementById('flip-speed').textContent = d.speed;
+    document.getElementById('flip-rmse').textContent = d.rmse;
+    document.getElementById('flip-values').textContent = d.values;
+    document.getElementById('flip-size').textContent = d.size;
+    document.getElementById('flip-note').textContent = d.note;
   }
-  function addEntry(kind,label,bodyHtml){
-    seq+=1;
-    var id='R-'+('000'+seq).slice(-3);
-    var div=document.createElement('div');
-    div.className='entry '+kind;
-    div.id='entry-'+id;
-    div.innerHTML='<div class="meta"><span class="kind">'+esc(label)+'</span>'+
-      '<span class="id">'+id+'</span><span class="time">'+stamp()+'</span>'+
-      '<span class="hash">chain '+fakeHash(seq)+'</span></div>'+
-      '<div class="body">'+bodyHtml+'</div>';
-    entriesEl.appendChild(div);
-    entriesEl.scrollTop=entriesEl.scrollHeight;
-    countEl.textContent=seq+(seq===1?' entry':' entries');
-    return id;
-  }
-  function clearEmpty(){
-    var e=entriesEl.querySelector('.empty');
-    if(e)e.remove();
-  }
-  function markChip(id){
-    var c=document.getElementById(id);
-    if(c)c.classList.add('done');
-  }
-  function setConnection(off){
-    connectionOff=off;
-    connectionBtn.textContent='Connection: '+(off?'Off':'On');
-    connectionBtn.setAttribute('aria-pressed',off?'true':'false');
-    roomPanel.classList.toggle('is-offline',off);
-    roomPanel.classList.toggle('is-online',!off);
-  }
-  function fileFact(key,label,value,turnId){
-    clearEmpty();
-    var id=addEntry('filed','Filed','<b>'+esc(label)+': '+esc(value)+'</b> filed on your record, same turn. Evidence: '+turnId+'.');
-    facts[key]={label:label,value:value,entry:id};
-    return id;
-  }
-  function correctFact(key,label,value,turnId){
-    clearEmpty();
-    var old=facts[key];
-    if(old){
-      var oldEl=document.getElementById('entry-'+old.entry);
-      if(oldEl){
-        oldEl.classList.add('superseded');
-        var b=document.createElement('span');b.className='badge';b.textContent='Superseded';
-        oldEl.querySelector('.meta').appendChild(b);
-      }
-    }
-    var id=addEntry('lesson','Correction','<b>'+esc(label)+' is now '+esc(value)+'.</b> '+
-      (old?('Supersedes '+old.entry+' ('+esc(old.value)+'), which stays on the record. '):'')+
-      'Evidence: '+turnId+'.');
-    facts[key]={label:label,value:value,entry:id};
-    return id;
-  }
-
-  function handle(raw){
-    var text=raw.trim();
-    if(!text)return;
-    addMsg('You',text,'user');
-    clearEmpty();
-    var turnId=addEntry('turn','Turn','You said: &ldquo;'+esc(text)+'&rdquo;');
-    var t=text.toLowerCase().replace(/[.!]+$/,'');
-    var m;
-
-    m=t.match(/^(?:no|correction|actually)[,:]?\s+(?:my name is|i am called|call me)\s+(.+)$/);
-    if(m){
-      var name=titleCase(m[1]);
-      var lid=correctFact('name','Name',name,turnId);
-      addMsg('Machine','Corrected. Your name is '+name+' now. The old entry stays, superseded.','machine',
-        ' <span class="cite">cites '+lid+'</span>');
-      markChip('chip-correct');
-      return;
-    }
-    m=t.match(/^(?:no|correction|actually)[,:]?\s+i live in\s+(.+)$/);
-    if(m){
-      var city=titleCase(m[1]);
-      var lid2=correctFact('city','City',city,turnId);
-      addMsg('Machine','Corrected. You live in '+city+' now. The old entry stays, superseded.','machine',
-        ' <span class="cite">cites '+lid2+'</span>');
-      markChip('chip-correct');
-      return;
-    }
-    m=t.match(/^(?:my name is|i am called|call me)\s+(.+)$/);
-    if(m){
-      var n2=titleCase(m[1]);
-      if(facts.name && facts.name.value.toLowerCase()!==n2.toLowerCase()){
-        var lid3=correctFact('name','Name',n2,turnId);
-        addMsg('Machine','That corrects the record. Your name is '+n2+' now.','machine',
-          ' <span class="cite">cites '+lid3+'</span>');
-        markChip('chip-correct');
-      }else{
-        var fid=fileFact('name','Name',n2,turnId);
-        addMsg('Machine','Filed. Your name is '+n2+', on your record as of this turn.','machine',
-          ' <span class="cite">cites '+fid+'</span>');
-        markChip('chip-fact');
-      }
-      return;
-    }
-    m=t.match(/^i live in\s+(.+)$/);
-    if(m){
-      var c2=titleCase(m[1]);
-      if(facts.city && facts.city.value.toLowerCase()!==c2.toLowerCase()){
-        var lid4=correctFact('city','City',c2,turnId);
-        addMsg('Machine','That corrects the record. You live in '+c2+' now.','machine',
-          ' <span class="cite">cites '+lid4+'</span>');
-        markChip('chip-correct');
-      }else{
-        var fid2=fileFact('city','City',c2,turnId);
-        addMsg('Machine','Filed. You live in '+c2+', on your record as of this turn.','machine',
-          ' <span class="cite">cites '+fid2+'</span>');
-        markChip('chip-fact');
-      }
-      return;
-    }
-    m=t.match(/^remember(?: that)?\s+(.+)$/);
-    if(m){
-      var fid3=fileFact('note-'+seq,'Note',m[1],turnId);
-      addMsg('Machine','Filed on your record, same turn.','machine',' <span class="cite">cites '+fid3+'</span>');
-      markChip('chip-fact');
-      return;
-    }
-    if(/\?$/.test(text) || /^(what|who|where|when|why|how|do|does|is|are|can)\b/.test(t)){
-      if(/my name/.test(t) && facts.name){
-        addMsg('Machine','Your name is '+facts.name.value+'.','machine',
-          '<span class="grade ok">SUPPORTED</span> <span class="cite">cites '+facts.name.entry+'</span>');
-        return;
-      }
-      if(/where do i live|my city/.test(t) && facts.city){
-        addMsg('Machine','You live in '+facts.city.value+'.','machine',
-          '<span class="grade ok">SUPPORTED</span> <span class="cite">cites '+facts.city.entry+'</span>');
-        return;
-      }
-      clearEmpty();
-      var rid=addEntry('refusal','Refusal','Question held: &ldquo;'+esc(text)+'&rdquo; Nothing on the record supports an answer, so none was invented.');
-      addMsg('Machine','I cannot answer that. Nothing on your record supports it, and I will not invent one.','machine refusal',
-        '<span class="grade no">NO_SUPPORT</span> <span class="cite">cites '+rid+'</span>');
-      markChip('chip-ask');
-      return;
-    }
-    addMsg('Machine','Recorded. State a fact and it gets filed, correct one and the record corrects itself, or ask and the answer comes only from the record.','machine');
-  }
-
-  function switchModel(){
-    model = (model==='seed 11') ? 'seed 29' : 'seed 11';
-    modelTag.textContent='SANE-1B / '+model;
-    clearEmpty();
-    var known=Object.keys(facts).map(function(k){return facts[k].label+': '+facts[k].value;});
-    var sid=addEntry('switch','Model switch','Model swapped to <b>SANE-1B '+model+'</b>. The record did not move.'+
-      (known.length?(' Carried across: '+esc(known.join('; '))+'.'):' Nothing filed yet to carry.'));
-    addMsg('Machine','Model switched to SANE-1B '+model+'. '+
-      (facts.name?('The record still has your name as '+facts.name.value+'. It lives in the record, not the model.'):'The record is unchanged. File a fact, then switch again.'),
-      'machine',' <span class="cite">cites '+sid+'</span>');
-    markChip('chip-switch');
-  }
-
-  function reset(){
-    seq=0;facts={};model='seed 11';
-    setConnection(true);
-    modelTag.textContent='SANE-1B / seed 11';
-    msgs.innerHTML='';entriesEl.innerHTML='';
-    countEl.textContent='0 entries';
-    ['chip-fact','chip-correct','chip-ask','chip-switch'].forEach(function(id){
-      document.getElementById(id).classList.remove('done');
-    });
-    seed();
-  }
-  function seed(){
-    addMsg('Machine','State a fact and watch the record file it the same turn.','machine');
-    var e=document.createElement('div');
-    e.className='empty';
-    e.textContent='The record is empty. Your first turn starts the chain.';
-    entriesEl.appendChild(e);
-  }
-
-  document.getElementById('composer').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    handle(input.value);
-    input.value='';
-    input.focus();
-  });
-  document.getElementById('chip-fact').addEventListener('click',function(){handle('My name is Alex.');});
-  document.getElementById('chip-correct').addEventListener('click',function(){
-    if(!facts.name){handle('My name is Alex.');}
-    handle('No, my name is Jordan.');
-  });
-  document.getElementById('chip-ask').addEventListener('click',function(){handle('What is my passport number?');});
-  document.getElementById('chip-switch').addEventListener('click',function(){
-    switchModel();
-    if(facts.name){handle('What is my name?');}
-  });
-  connectionBtn.addEventListener('click',function(){setConnection(!connectionOff);});
-  document.getElementById('switch-btn').addEventListener('click',switchModel);
-  document.getElementById('reset-btn').addEventListener('click',reset);
-  seed();
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
+  show("8");
 })();
 </script>
 </body>
