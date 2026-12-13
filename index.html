@@ -77,9 +77,20 @@
   .includes{list-style:none;padding:0;margin:0 0 24px}
   .includes li{padding:8px 0;border-bottom:1px solid var(--line);max-width:520px}
   .includes li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  .papers{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px}
+  .paper{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:26px}
+  .paper-lead{border-top:3px solid var(--accent)}
+  .paper-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .paper h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
+  .paper-lead h3{font-size:1.65rem}
+  .paper h3 a{color:var(--ink);text-decoration:none}
+  .paper h3 a:hover{color:var(--accent);text-decoration:underline}
+  .paper p{color:var(--muted);margin:0 0 18px;font-size:.98rem}
+  .paper .paper-doi{margin:0;font-size:.9rem}
+  .paper-doi a{font-weight:600;word-break:break-all}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   a{color:var(--accent)}
-  @media(max-width:760px){.stats,.cards,.savings{grid-template-columns:1fr}.flip-stats{grid-template-columns:repeat(2,1fr)}nav a{margin-left:14px}}
+  @media(max-width:760px){.stats,.cards,.savings,.papers{grid-template-columns:1fr}.flip-stats{grid-template-columns:repeat(2,1fr)}nav a{margin-left:14px}}
 </style>
 </head>
 <body>
@@ -89,6 +100,7 @@
     <nav>
       <a href="#flip">Demo</a>
       <a href="#proof">Proof</a>
+      <a href="#research">Research</a>
       <a href="#pricing">Pricing</a>
       <a class="btn" href="mailto:founder@volshi.com">Get started</a>
     </nav>
@@ -154,6 +166,24 @@
       <div class="card"><div class="t">35B package</div><div class="big">3.65 GB against 113.6 GB dense</div><p>The same form, at 35B scale.</p></div>
     </div>
     <p class="sec-sub" style="margin-top:28px">Patent status: two provisional patents filed, 2026. The Bolt package is public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a></p>
+  </section>
+  <section id="research">
+    <h2>Research</h2>
+    <p class="sec-sub">The published record behind SANE Technologies. Start with the neuron.</p>
+    <div class="papers">
+      <article class="paper paper-lead">
+        <div class="paper-kicker">Lead paper · Zenodo</div>
+        <h3><a href="https://doi.org/10.5281/zenodo.24568539">The Multi-State Neuron: The Knowledge Time Neuron</a></h3>
+        <p>The foundation paper for the Knowledge Time Neuron, the neuron at the center of the work.</p>
+        <p class="paper-doi">DOI <a href="https://doi.org/10.5281/zenodo.24568539">10.5281/zenodo.24568539</a></p>
+      </article>
+      <article class="paper">
+        <div class="paper-kicker">Paper · Zenodo</div>
+        <h3><a href="https://doi.org/10.5281/zenodo.24501204">KATIE on CoEvoBench: A Record Lets the Gain Compound</a></h3>
+        <p>KATIE put to work on CoEvoBench, where the record carries each gain into the next round.</p>
+        <p class="paper-doi">DOI <a href="https://doi.org/10.5281/zenodo.24501204">10.5281/zenodo.24501204</a></p>
+      </article>
+    </div>
   </section>
   <section id="pricing">
     <h2>Running your own model? Lower the bill.</h2>
