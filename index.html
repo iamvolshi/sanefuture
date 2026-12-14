@@ -550,7 +550,7 @@
       <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
-      <p class="hero-proof"><b>5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979)</b> in the public Bolt package. Two provisional patents filed, 2026.</p>
+      <p class="hero-proof"><b>Certified Exact means exactness plus provenance: the weights are reproduced exactly, and the package carries the record of where they came from.</b> 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979) in the public Bolt package, checked value by value against the original. It is a claim about the weights, not a promise that every answer is right. <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">Reproduce it: download the public package and check it against the original</a>. Two provisional patents filed, 2026.</p>
       <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
     <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
@@ -564,7 +564,7 @@
     <figure class="graph" aria-labelledby="graph-title">
       <div class="graph-head">
         <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
-        <p>The same model, stored smaller.</p>
+        <p>The same model, stored smaller. This chart is the 35B storage result. Bolt, the phone story, is separate and below.</p>
       </div>
       <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE sealed storage bundle, 3.65 gigabytes, storage not resident runtime. Full 16-bit values. 96.79 percent smaller, 31 times smaller.">
         <div class="bar-col">
@@ -600,7 +600,7 @@
     <div class="flip" id="flip-panel">
       <div class="flip-head">
         <span class="label">Bolt across the tables</span>
-        <span class="flip-rec">Illustrative answers · Four tables</span>
+        <span class="flip-rec">Illustrative table flip · Four tables · Illustrative, not Bolt answering</span>
       </div>
       <div class="flip-btns" role="group" aria-label="Value table">
         <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>2 values</small></button>
@@ -648,6 +648,13 @@
         <p class="note">Sealed storage bundle against the publisher checkpoint. Storage measured; resident runtime stated per deployment.</p>
       </div>
     </div>
+    <h3 style="margin-top:34px">Where it has actually run</h3>
+    <table style="width:100%;border-collapse:collapse;margin-top:12px">
+      <tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Device</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Model</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Measured</th></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Consumer graphics card (RTX 2070 Super)</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt, 5.12 billion weights</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Runs and answers locally, offline. Table speeds in the demo above were measured on that card.</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">ARM64 under qemu emulation on a desktop</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Sealed package verified and answered under emulation. That is not a phone result: real-device phone validation is the open milestone, stated plainly.</td></tr>
+    </table>
+    <p class="note">Only measured rows are listed. No invented devices, no borrowed benchmarks.</p>
     <p class="patent">Patent status: two provisional patents filed, 2026.</p>
     <p class="note">The Bolt package is public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>. The architecture running: <a href="https://youtu.be/LnaV6_eIkic">watch the demonstration</a> (2:58).</p>
   </div>
