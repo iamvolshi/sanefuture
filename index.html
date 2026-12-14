@@ -456,6 +456,28 @@
   .ruled-cols{background:linear-gradient(180deg,rgba(251,247,236,.5),transparent)}
   @media(max-width:900px){.hero{padding:44px 0 42px}figure.graph{width:min(384px,100%)}}
   @media(max-width:560px){.hero-copy{padding-bottom:14px}.selling-points{padding-bottom:14px}figure.graph{padding:22px 20px 20px}.graph-result{font-size:2rem}}
+
+  /* round 6 screenshot critique 8.2 */
+  .hero{padding:36px 0 34px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 384px;gap:48px;align-items:center}
+  .hero-copy{padding:0}
+  .eyebrow{margin:0 0 16px;padding:0;border:0;color:var(--oxblood);font-size:.78rem}
+  .hero h1{font-size:clamp(2.9rem,4.6vw,4rem);line-height:1.04;margin-bottom:18px}
+  .hero .sub{font-size:1.04rem;line-height:1.6}
+  .hero-cta{margin-top:22px}
+  .hero-cta a.secondary{border:2px solid var(--ink);background:var(--paper-2);color:var(--ink);font-weight:700;box-shadow:0 6px 16px rgba(33,27,21,.10)}
+  .selling-points{margin-top:20px;padding-bottom:0;row-gap:11px}
+  .selling-points a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold-rule);text-underline-offset:3px}
+  figure.graph{width:384px;justify-self:end;padding:22px 26px 20px}
+  :root{--bar-h:118px}
+  .bar-value .big{letter-spacing:-.025em;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+  .bar-col{position:relative}.bar-value{position:relative;z-index:2}
+  .ghost{position:absolute;bottom:0;width:82px;height:var(--bar-h);border:1.5px dashed rgba(94,33,41,.45);border-bottom:0;pointer-events:none}
+  .bar.sane{position:relative;z-index:1}
+  .graph-result{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:nowrap;white-space:nowrap;font-size:2rem}
+  .graph-result .times{font-family:var(--mono);font-size:.95rem;font-weight:500;letter-spacing:.04em;color:#e8d9b8}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px}figure.graph{justify-self:start}}
+  @media(max-width:430px){.ghost{width:64px}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -470,17 +492,17 @@
 <div class="hero">
   <div class="wrap">
     <div class="hero-copy">
+      <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
       <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
-      <p class="sane-spelled">SANE: State-Addressed Neural Engineering</p>
     <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
         <li>100% private.</li>
         <li>Works offline.</li>
         <li>No cloud bills.</li>
         <li>Fast, no waiting.</li>
-        <li>Certified Exact.</li>
+        <li><a href="#proof">Certified Exact.</a></li>
       </ul>
     </div>
     <figure class="graph" aria-labelledby="graph-title">
@@ -495,14 +517,14 @@
         </div>
         <div class="bar-col">
           <div class="bar-value"><span class="big">3.65 GB</span></div>
-          <div class="bar sane"></div>
+          <div class="ghost" aria-hidden="true"></div><div class="bar sane"></div>
         </div>
       </div>
       <div class="bar-names" aria-hidden="true">
         <div class="name"><span class="label">Original</span><span>original size</span></div>
         <div class="name"><span class="label">SANE</span><span>SANE form</span></div>
       </div>
-      <p class="graph-result"><span>96.79% smaller</span></p>
+      <p class="graph-result"><span>96.79% smaller</span><span class="times">31× smaller</span></p>
       <p class="graph-note">Full 16-bit values.</p>
     </figure>
 
