@@ -767,9 +767,14 @@
     try{
       if(!(await waitReady())){ ans.textContent="Bolt did not wake in time. Try again in a minute."; return; }
       setStatus("Bolt is answering live.");
-      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,body:JSON.stringify({prompt:prompt,max_new_tokens:192})});
+      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,body:JSON.stringify({prompt:prompt,max_new_tokens:384})});
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
-      var reader=r.body.getReader(), dec=new TextDecoder(), buf="";
+      var reader=r.body.getReader(), dec=new TextDecoder(), buf="", raw="";
+      function render(){
+        var h=raw.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        h=h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+        ans.innerHTML=h.replace(/\n/g,"<br>");
+      }
       while(true){
         var chunk=await reader.read(); if(chunk.done) break;
         buf+=dec.decode(chunk.value,{stream:true});
@@ -780,12 +785,12 @@
             if(lines[m].indexOf("event:")===0) ev=lines[m].slice(6).trim();
             if(lines[m].indexOf("data:")===0) data+=lines[m].slice(5).trim();
           }
-          if(ev==="token"&&data){ try{ ans.textContent+=JSON.parse(data).text; }catch(e){} }
+          if(ev==="token"&&data){ try{ raw+=JSON.parse(data).text; render(); }catch(e){} }
           if(ev==="error"&&data){ try{ ans.textContent=JSON.parse(data).message||"Demo error. Try again."; }catch(e){} }
           if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by Bolt, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s on the hosted judging copy. Product runs on your device."); } else { setStatus("Bolt finished. Hosted judging copy; product runs on your device."); } }catch(e){} }
         }
       }
-      if(!ans.textContent) ans.textContent="No answer came back. Try again.";
+      if(!raw) ans.textContent="No answer came back. Try again.";
     }catch(e){
       ans.textContent="Could not reach the demo. Try again in a minute.";
     }finally{ btn.disabled=false; }
