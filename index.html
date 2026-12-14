@@ -478,6 +478,61 @@
   .graph-result .times{font-family:var(--mono);font-size:.95rem;font-weight:500;letter-spacing:.04em;color:#e8d9b8}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px}figure.graph{justify-self:start}}
   @media(max-width:430px){.ghost{width:64px}}
+
+  /* round 7 final selling polish */
+  :root{--muted:#4e4636;--faint:#655b47}
+  .label{color:var(--ink-2)}
+  .graph-head p,.bar-names .name span,.graph-note,.sec-sub,.paper p,.ruled-cols a{color:var(--muted)}
+  .hero-proof{
+    margin:20px 0 0;padding-top:14px;border-top:1px solid var(--rule-soft);
+    font-family:var(--mono);font-size:.8rem;line-height:1.7;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;max-width:58ch;
+  }
+  .hero-proof b{color:var(--oxblood);font-weight:500}
+  .graph-result{
+    display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:0;
+    white-space:normal;padding:14px 6px 12px;
+  }
+  .graph-result .divider{width:1px;height:44px;background:rgba(247,241,226,.45);justify-self:center}
+  .graph-result .cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .graph-result .num{font-family:var(--serif);font-weight:700;font-size:2.15rem;line-height:1;font-variant-numeric:tabular-nums}
+  .graph-result .cap{font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#e8d9b8}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(36px,5vw,64px);align-items:start}
+  .contact-steps{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink-2)}
+  .contact-steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+  .contact-steps .n{font-family:var(--mono);font-size:.85rem;color:var(--oxblood);padding-top:4px}
+  .contact-steps strong{font-family:var(--serif);font-size:1.3rem;line-height:1.2;display:block;margin-bottom:4px}
+  .contact-steps span{color:var(--muted);line-height:1.6}
+  .contact-plate{
+    padding:28px 28px 24px;background:var(--paper-2);border:1px solid var(--rule);
+    border-top:3px solid var(--oxblood);border-radius:2px;
+    box-shadow:0 18px 45px rgba(33,27,21,.08),inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft);
+  }
+  .contact-plate .next{font-family:var(--serif);font-weight:700;font-size:1.55rem;line-height:1.25;margin:10px 0 8px}
+  .contact-plate p{color:var(--muted);line-height:1.65;margin:0 0 20px}
+  .contact-plate a.mail{
+    display:block;text-align:center;padding:16px 18px;border-radius:2px;
+    background:var(--oxblood);color:#fbf7ec;text-decoration:none;
+    font-weight:600;letter-spacing:.04em;box-shadow:0 8px 20px rgba(94,33,41,.18);
+  }
+  .contact-plate a.mail:hover{background:var(--ink)}
+  .contact-plate .fine{font-size:.86rem;margin:16px 0 0;text-align:center}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.contact-plate{max-width:420px}}
+  @media(max-height:800px) and (min-width:901px){
+    .hero{padding:26px 0 24px}
+    .eyebrow{margin-bottom:10px}
+    .hero h1{font-size:clamp(2.6rem,4vw,3.5rem);margin-bottom:14px}
+    .hero .sub{font-size:1rem;line-height:1.55}
+    .hero-proof{margin-top:14px;padding-top:10px}
+    .hero-cta{margin-top:16px}
+    .selling-points{margin-top:14px;row-gap:8px;font-size:.94rem}
+    figure.graph{padding:18px 24px 16px}
+    :root{--bar-h:96px}
+    .graph-head{margin-bottom:12px;padding-bottom:10px}
+    .graph-result{padding:10px 6px 9px}
+    .graph-result .num{font-size:1.85rem}
+    .graph-result .divider{height:36px}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -495,6 +550,7 @@
       <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
+      <p class="hero-proof"><b>5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979)</b> in the public Bolt package. Two provisional patents filed, 2026.</p>
       <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
     <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
@@ -510,7 +566,7 @@
         <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
         <p>The same model, stored smaller.</p>
       </div>
-      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller.">
+      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller, 31 times smaller.">
         <div class="bar-col">
           <div class="bar-value"><span class="big">113.6 GB</span></div>
           <div class="bar dense"></div>
@@ -524,8 +580,8 @@
         <div class="name"><span class="label">Original</span><span>original size</span></div>
         <div class="name"><span class="label">SANE</span><span>SANE form</span></div>
       </div>
-      <p class="graph-result"><span>96.79% smaller</span><span class="times">31× smaller</span></p>
-      <p class="graph-note">Full 16-bit values.</p>
+      <p class="graph-result"><span class="cell"><span class="num">96.79%</span><span class="cap">smaller</span></span><span class="divider" aria-hidden="true"></span><span class="cell"><span class="num">31×</span><span class="cap">smaller</span></span></p>
+      <p class="graph-note">Full 16-bit values. 56.8 billion weights carried.</p>
     </figure>
 
   </div>
@@ -620,14 +676,23 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact-head">
+    <div class="contact-grid">
       <div>
-        <h2>Interested?</h2>
-        <p class="sec-sub">If you want SANE on your model, your hardware, or your problem, write to us.</p>
+        <p class="label">Contact</p>
+        <h2>Put SANE on your model.</h2>
+        <p class="sec-sub">Your model, your hardware, your problem. One email starts it. Tell us three things:</p>
+        <ol class="contact-steps">
+          <li><span class="n">01</span><div><strong>The model</strong><span>Which model you run today, and how big it is.</span></div></li>
+          <li><span class="n">02</span><div><strong>Where it must run</strong><span>Phone, laptop, edge box, or your own servers.</span></div></li>
+          <li><span class="n">03</span><div><strong>What it costs you now</strong><span>Cloud bill, power, memory, or the hardware you cannot fit it on.</span></div></li>
+        </ol>
       </div>
-      <div class="rate-plate">
-        <span class="label">Contact</span>
-        <p><a class="primary" href="mailto:info@volshi.com" style="display:inline-block;padding:14px 22px;border-radius:2px;background:#5e2129;color:#fbf7ec;text-decoration:none">info@volshi.com</a></p>
+      <div class="contact-plate">
+        <span class="label">Next step</span>
+        <p class="next">Write one email. We reply with what SANE does to your footprint.</p>
+        <p>No pricing page, no sales funnel. A direct answer about your model, from the founder.</p>
+        <a class="mail" href="mailto:info@volshi.com?subject=SANE%20on%20my%20model&amp;body=Model%3A%0AWhere%20it%20must%20run%3A%0AWhat%20it%20costs%20now%3A%0A">info@volshi.com</a>
+        <p class="fine">The three lines are already in the email. Fill them in and send.</p>
       </div>
     </div>
   </div>
