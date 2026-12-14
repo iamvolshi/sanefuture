@@ -325,6 +325,69 @@
   .flip-stats .v{font-family:var(--serif);font-weight:700;font-size:1rem}
   .flip-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
   @media(max-width:760px){.flip-stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* million-dollar polish rounds */
+  body{background:linear-gradient(180deg,#f7f1e2 0,#f1e8d5 520px,#efe4cd 100%)}
+  .top{border-top:3px solid var(--oxblood);box-shadow:0 1px 0 rgba(33,27,21,.04)}
+  .top .wrap{min-height:72px}
+  .brand-sane{font-size:1.65rem}
+  .hero{padding:92px 0 84px;background:radial-gradient(720px 420px at 82% 18%,rgba(168,132,44,.14),transparent 65%)}
+  .hero .wrap{gap:clamp(48px,6vw,84px)}
+  .hero h1{font-size:clamp(3.4rem,6.4vw,5.35rem);line-height:1.02;letter-spacing:-.015em;margin-bottom:34px}
+  .hero .sub{font-size:1.16rem;line-height:1.75;max-width:54ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .hero-cta a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s,transform .18s}
+  .hero-cta a.primary{background:var(--oxblood);border-color:var(--oxblood);color:#fff}
+  .hero-cta a.secondary{color:var(--ink);background:rgba(251,247,236,.72)}
+  .hero-cta a:hover{transform:translateY(-1px);background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .sane-spelled{margin-top:38px;padding-top:20px;border-top:1px solid var(--rule-soft)}
+  .selling-points{list-style:none;padding:0;margin-top:20px;gap:10px}
+  .selling-points li{border:1px solid var(--rule-soft);background:rgba(251,247,236,.78);padding:12px 14px 12px 34px;position:relative;color:var(--ink-2);font-weight:500}
+  .selling-points li::before{content:"✓";position:absolute;left:13px;color:var(--oxblood);font-weight:700}
+  figure.graph{width:392px;padding:28px 30px 26px}
+  :root{--bar-h:158px}
+  .bar{width:82px}.bar-col,.bar-names .name{width:104px}
+  .bar-value .big{font-size:1.65rem}
+  .graph-result{font-size:2.45rem;margin-top:20px;padding-top:18px}
+  section{padding:76px 0}
+  section h2{font-size:clamp(2.1rem,4vw,3rem);letter-spacing:-.01em;margin-bottom:14px}
+  .sec-sub{font-size:1.05rem;line-height:1.7;margin-bottom:34px}
+  .flip{max-width:900px;padding:22px}
+  .flip-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  .flip-btn{padding:13px 14px;transition:border-color .18s,background .18s,transform .18s}
+  .flip-btn:hover{transform:translateY(-1px);border-color:var(--gold-rule)}
+  .flip-conv{padding:18px}
+  .flip-answer{min-height:76px;font-size:1rem;line-height:1.65}
+  .receipts{gap:0;background:rgba(251,247,236,.55)}
+  .receipts .r{padding:28px}
+  .receipts .pkg{font-size:1.4rem}
+  .paper{transition:transform .18s,box-shadow .18s,border-color .18s}
+  .paper:hover{transform:translateY(-3px);border-color:var(--gold-rule);box-shadow:0 18px 38px rgba(33,27,21,.10)}
+  .catalog tbody tr{transition:background .15s}
+  .catalog tbody tr:hover{background:rgba(251,247,236,.72)}
+  .catalog td{padding-top:22px;padding-bottom:22px}
+  footer{background:var(--ink);color:#d8cdb8;padding:42px 0}
+  footer .fbrand{color:var(--paper)} footer .right{color:#cbbfa5}
+  @media(max-width:900px){.hero{padding:64px 0}.hero .wrap{grid-template-columns:1fr}figure.graph{justify-self:start}}
+  @media(max-width:680px){.hero{padding:48px 0 56px}.hero h1{font-size:3.15rem}.selling-points{grid-template-columns:1fr 1fr}figure.graph{width:100%;justify-self:stretch}.flip-btns{grid-template-columns:1fr 1fr}section{padding:54px 0}.catalog{display:block;overflow-x:auto;white-space:nowrap}}
+  @media(max-width:430px){.selling-points{grid-template-columns:1fr}.hero-cta a{flex:1;justify-content:center}.bar{width:68px}.chart,.bar-names{gap:42px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.hero-cta a:hover,.paper:hover,.flip-btn:hover{transform:none}}
+
+  /* round 3 critical fixes */
+  footer .wrap{color:#d8cdb8}
+  .hero{padding:72px 0 68px}.hero .wrap{align-items:start}figure.graph{margin-top:8px}
+  .hero h1{font-size:clamp(3.2rem,5.6vw,4.8rem);margin-bottom:26px}
+  .hero-cta{margin-top:28px}.sane-spelled{margin-top:30px}
+  .selling-points{gap:12px 28px}.selling-points li{border:0;background:transparent;padding:0 0 0 24px}.selling-points li::before{left:0}
+  .flip{max-width:100%}.papers{max-width:100%}
+  .paper:hover{transform:none;box-shadow:0 10px 28px rgba(33,27,21,.05)}
+  .catalog tbody tr:hover{background:transparent}
+  .brand{align-items:center;text-align:center}
+  .receipts .r{padding:28px}.receipts .r + .r{padding-left:28px}
+  @media(max-width:900px){.hero-copy{max-width:700px}}
+  @media(max-width:720px){.top nav a[href="#flip"],.top nav a[href="#proof"],.top nav a[href="#pricing"]{display:none}}
+  @media(max-width:680px){.brand-sane{font-size:1.3rem}figure.graph{padding:22px 18px}.receipts .r,.receipts .r + .r{padding:22px 20px}.catalog{display:table;overflow:visible;white-space:normal}}
+  @media(max-width:430px){.bar-col,.bar-names .name{width:88px}.bar{width:64px}.chart,.bar-names{gap:34px;padding-left:0;padding-right:0}.hero-cta a{padding:12px 8px;font-size:.72rem;letter-spacing:.09em;text-align:center}.hero h1{font-size:clamp(2.55rem,12.5vw,3.15rem)}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -341,6 +404,7 @@
     <div class="hero-copy">
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
+      <div class="hero-cta"><a class="primary" href="#proof">See the proof</a><a class="secondary" href="#research">Read the research</a></div>
       <p class="sane-spelled">SANE: State-Addressed Neural Engineering</p>
       <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
