@@ -1,136 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>SANE Technologies</title>
-<meta name="description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI, 96.79% smaller, exact answers, runs on a phone.">
+<meta name="description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI: 96.79% smaller, Certified Exact, runs on a phone.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SANE Technologies">
 <meta property="og:title" content="SANE Technologies">
-<meta property="og:description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI, 96.79% smaller, exact answers, runs on a phone.">
+<meta property="og:description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI, 96.79% smaller, Certified Exact, runs on a phone.">
 <meta property="og:url" content="https://sanefuture.tech/">
 <meta property="og:image" content="https://sanefuture.tech/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="twitter:title" content="SANE Technologies">
+<meta name="twitter:description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI, 96.79% smaller, Certified Exact, runs on a phone.">
+<meta name="twitter:image" content="https://sanefuture.tech/og-card.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#211b15;--muted:#6b5f4e;--line:#ddd0b4;--accent:#5e2129;--paper:#f7f1e2;--paper-2:#fbf7ec}
+  :root{
+    --parchment:#f1e8d5;
+    --paper:#f7f1e2;
+    --paper-2:#fbf7ec;
+    --ink:#211b15;
+    --ink-2:#3d362c;
+    --muted:#5d5547;
+    --faint:#7c7261;
+    --rule:#c9b995;
+    --rule-soft:#ddd0b2;
+    --oxblood:#5e2129;
+    --oxblood-2:#722b35;
+    --gold:#a8842c;
+    --gold-rule:#b8944a;
+    --forest:#274739;
+    --midnight:#26364a;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --bar-h:128px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-  .logo{font-weight:700;font-size:1.15rem}
-  .logo span{color:var(--accent)}
-  nav a{color:var(--muted);text-decoration:none;margin-left:26px;font-size:.95rem}
-  .btn{display:inline-block;background:#211b15;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem}
-  .btn.ghost{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
-  .hero{padding:72px 0 56px;max-width:760px}
-  h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 22px}
-  .sub{font-size:1.2rem;color:var(--muted);margin:0 0 30px;max-width:620px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
-  .bullets{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0;list-style:none;font-weight:600}
-  .bullets li::before{content:"✓ ";color:var(--accent)}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding:36px 0}
-  .stat .n{font-size:2.6rem;font-weight:700;letter-spacing:-.02em}
-  .stat .l{color:var(--muted);font-size:.95rem}
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin:0 0 14px}
-  .sec-sub{color:var(--muted);font-size:1.08rem;max-width:680px;margin:0 0 28px}
-  .bars{max-width:640px}
-  .bar-row{margin-bottom:18px}
-  .bar-row .bl{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:6px}
-  .bar{height:26px;background:#211b15;border-radius:4px}
-  .bar.sane{background:var(--accent);min-width:8px}
-  .flip{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:18px;max-width:680px}
-  .flip-head{display:flex;justify-content:space-between;margin-bottom:12px}
-  .flip-head .label{font-weight:700}
-  .flip-rec{color:var(--muted);font-size:.85rem}
-  .flip-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .flip-btn{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:left;font:inherit}
-  .flip-btn small{display:block;color:var(--muted);font-size:.75rem}
-  .flip-btn.on{border-color:#211b15;box-shadow:0 0 0 1px #211b15 inset}
-  .fb-n{font-weight:700;font-size:1.05rem}
-  .flip-conv{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-  .who{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .flip-prompt{font-weight:600;margin:0 0 12px}
-  .flip-answer{margin:0}
-  .flip-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .flip-stats .k{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .flip-stats .v{font-weight:700;font-size:1.05rem}
-  .flip-note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:22px}
-  .card .t{font-weight:700;margin-bottom:6px}
-  .card .big{font-size:1.5rem;font-weight:700;margin-bottom:6px}
-  .card p{color:var(--muted);margin:0;font-size:.95rem}
-  table{width:100%;border-collapse:collapse;max-width:760px}
-  caption{text-align:left;color:var(--muted);padding-bottom:14px}
-  th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
-  th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  td.model{font-weight:700;font-size:1.1rem}
-  td.price{font-weight:700}
-  td.size span{display:block;color:var(--muted);font-size:.88rem}
-  .savings{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin-top:28px}
-  .includes{list-style:none;padding:0;margin:0 0 24px}
-  .includes li{padding:8px 0;border-bottom:1px solid var(--line);max-width:520px}
-  .includes li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--parchment);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:#e3d3a8}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  button,input{font:inherit}
+  button{min-height:42px;cursor:pointer}
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+  .label{
+    font-size:.68rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* letterhead */
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand-sane{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.22em}
+  .brand-tech{font-family:var(--serif);font-weight:600;font-size:.64rem;letter-spacing:.42em;color:var(--muted)}
+  .head-dom{margin-left:auto;font-family:var(--mono);font-size:.86rem;color:var(--faint)}
+
+  /* first screen: the sentence leads, a small plate proves it */
+  .hero{padding:68px 0 60px;border-bottom:1px solid var(--rule)}
+  .hero .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(36px,5vw,56px);align-items:center;
+  }
+  .hero-copy{padding:16px 0}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;color:var(--ink);
+    font-size:clamp(2.7rem,5.2vw,4.1rem);line-height:1.16;
+    margin:0 0 30px;max-width:17ch;
+  }
+  .hero .sub{color:var(--ink-2);margin:0;max-width:58ch;font-size:1.08rem;font-weight:500;line-height:1.72}
+  figure.graph{
+    justify-self:end;margin:0;width:336px;max-width:100%;
+    padding:22px 24px 20px;background:var(--paper-2);
+    border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft);
+  }
+  .graph-head{
+    text-align:center;padding-bottom:14px;margin-bottom:18px;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .graph-head h2{margin:0;color:var(--ink-2)}
+  .graph-head p{
+    color:var(--muted);font-size:.88rem;line-height:1.45;
+    margin:7px auto 0;max-width:30ch;
+  }
+  .chart{
+    display:flex;align-items:flex-end;justify-content:center;
+    gap:clamp(34px,10vw,64px);border-bottom:2px solid var(--ink-2);padding:0 8px;
+  }
+  .bar-col{width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  .bar-value{text-align:center;margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .bar-value .big{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1;display:block;white-space:nowrap}
+  .bar{width:72px}
+  .bar.dense{height:var(--bar-h);background:var(--ink-2)}
+  .bar.sane{height:calc(var(--bar-h) * 0.03214);background:var(--oxblood);box-shadow:0 -2px 0 var(--gold-rule)}
+  .bar-names{display:flex;justify-content:center;gap:clamp(34px,10vw,64px);padding:10px 8px 0}
+  .bar-names .name{width:92px;text-align:center}
+  .bar-names .name .label{display:block;color:var(--ink-2)}
+  .bar-names .name span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.35}
+  .graph-result{
+    margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule-soft);
+    text-align:center;font-family:var(--serif);font-weight:700;color:var(--oxblood);
+    font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .graph-note{
+    margin:8px 0 0;text-align:center;color:var(--muted);
+    font-size:.88rem;line-height:1.45;
+  }
+
+  section[id]{scroll-margin-top:84px}
+  section{padding:52px 0;border-bottom:1px solid var(--rule)}
+  section h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 10px;
+  }
+  .sec-sub{color:var(--muted);margin:0 0 26px;max-width:68ch}
+
+  .sane-spelled{
+    margin:32px 0 0;font-size:.88rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    line-height:1.6;
+  }
+  /* selling points under the thesis: two columns, three rows */
+  .selling-points{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:1fr;align-items:center;
+    column-gap:36px;row-gap:16px;
+    margin:16px 0 0;padding-left:1.15em;
+    color:var(--muted);font-size:1rem;font-weight:400;line-height:1.5;
+  }
+  .selling-points li{padding-left:.15em}
+  .selling-points li::marker{color:var(--faint);font-size:.82em}
+
+  /* receipts strip */
+  .distinguish{
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:1.18rem;line-height:1.45;margin:0 0 30px;max-width:62ch;
+  }
+  .receipts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2)}
+  .receipts .r{padding:22px 24px 22px 0}
+  .receipts .r + .r{border-left:1px solid var(--rule-soft);padding-left:24px}
+  .receipts .pkg{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.2}
+  .receipts .result{font-size:1.02rem;margin-top:8px}
+  .receipts .note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+  .patent{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin:18px 0 0}
+
+  /* pricing catalog: page two */
+  .pricing-head{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(32px,5vw,56px);align-items:center;margin-bottom:36px;
+  }
+  .pricing-head h2{max-width:18ch}
+  .pricing-head .sec-sub{margin-bottom:0;font-size:1.05rem;line-height:1.65}
+  .rate-plate{
+    width:300px;max-width:100%;text-align:center;
+    padding:24px 24px 20px;background:var(--paper-2);
+    border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft);
+  }
+  .rate-plate .rate{
+    font-family:var(--serif);font-weight:700;color:var(--oxblood);
+    font-size:2.6rem;line-height:1.05;margin:8px 0 4px;
+    font-variant-numeric:tabular-nums;
+  }
+  .rate-plate p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+  .catalog{width:100%;border-collapse:collapse;border-top:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2)}
+  .catalog caption{
+    text-align:left;padding:0 0 12px;color:var(--muted);font-size:.92rem;
+  }
+  .catalog th{
+    text-align:left;font-size:.68rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);padding:12px 18px 10px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .catalog td{
+    padding:18px 18px 18px 0;border-bottom:1px solid var(--rule-soft);
+    vertical-align:baseline;font-variant-numeric:tabular-nums;
+  }
+  .catalog tr:last-child td{border-bottom:0}
+  .catalog .model{font-family:var(--serif);font-weight:700;font-size:1.35rem;white-space:nowrap}
+  .catalog .price{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--oxblood);white-space:nowrap}
+  .catalog .size{color:var(--ink-2)}
+  .catalog .size span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+  .savings{margin-top:40px}
+  .savings h3,.includes h3{
+    font-family:var(--serif);font-weight:600;font-size:1.55rem;
+    line-height:1.2;margin:0 0 8px;
+  }
+  .savings .example-note{color:var(--muted);margin:0 0 22px;max-width:68ch}
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .compare .side{padding:24px 28px 24px 0}
+  .compare .side + .side{border-left:1px solid var(--rule-soft);padding-left:28px}
+  .compare .amount{
+    font-family:var(--serif);font-weight:700;font-size:1.9rem;line-height:1.15;
+    margin:10px 0 6px;font-variant-numeric:tabular-nums;
+  }
+  .compare .side.sane-side .amount{color:var(--oxblood)}
+  .compare p{margin:0;color:var(--muted);line-height:1.6}
+  .compare p b{color:var(--ink);font-weight:600}
+  .includes{margin-top:40px}
+  .includes ul{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:44px;row-gap:12px;margin:16px 0 0;padding-left:1.15em;
+    color:var(--ink-2);line-height:1.55;
+  }
+  .includes li::marker{color:var(--gold);font-size:.82em}
+  .free-rung{
+    margin:36px 0 0;padding-top:22px;border-top:1px solid var(--rule-soft);
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:1.18rem;line-height:1.45;max-width:62ch;
+  }
+  .contact-line{margin:16px 0 0;color:var(--muted)}
+  .contact-line a{color:var(--oxblood);font-weight:600;text-underline-offset:3px}
+  .contact-line a:hover{color:var(--oxblood-2)}
+
+
+  /* modern professional technical refinement */
+  .top{position:sticky;top:0;background:rgba(247,241,226,.96);backdrop-filter:blur(10px);z-index:10}
+  .top nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+  .top nav a{padding:10px 2px;color:var(--ink-2);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .top nav a:hover{color:var(--oxblood)}
+  .top nav a.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:2px}
+  .top nav a.btn:hover{background:var(--oxblood);border-color:var(--oxblood);color:#fff}
+  .head-dom{display:none}
+  .wrap{max-width:1120px}
+  figure.graph,.rate-plate{border-radius:2px;box-shadow:0 18px 45px rgba(33,27,21,.08),inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft)}
+  .flip,.room{border-radius:2px;box-shadow:0 14px 38px rgba(33,27,21,.06)}
+  button,.chip,.flip-btn,.connection-btn,.switch-btn,.reset-btn{border-radius:2px}
   .papers{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px}
-  .paper{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:26px}
-  .paper-lead{border-top:3px solid var(--accent)}
-  .paper-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-  .paper h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
-  .paper-lead h3{font-size:1.65rem}
+  .paper{border:1px solid var(--rule);background:var(--paper-2);border-radius:2px;padding:26px;box-shadow:0 10px 28px rgba(33,27,21,.05)}
+  .paper-lead{border-top:3px solid var(--oxblood)}
+  .paper-kicker{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--oxblood);margin-bottom:12px}
+  .paper h3{font-family:var(--serif);font-size:1.5rem;line-height:1.25;margin:0 0 12px}
+  .paper-lead h3{font-size:1.7rem}
   .paper h3 a{color:var(--ink);text-decoration:none}
-  .paper h3 a:hover{color:var(--accent);text-decoration:underline}
-  .paper p{color:var(--muted);margin:0 0 18px;font-size:.98rem}
+  .paper h3 a:hover{color:var(--oxblood);text-decoration:underline}
+  .paper p{color:var(--muted);margin:0 0 18px}
   .paper .paper-doi{margin:0;font-size:.9rem}
-  .paper-doi a{font-weight:600;word-break:break-all}
-  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  a{color:var(--accent)}
-  @media(max-width:760px){.stats,.cards,.savings,.papers{grid-template-columns:1fr}.flip-stats{grid-template-columns:repeat(2,1fr)}nav a{margin-left:14px}}
+  .paper-doi a{color:var(--oxblood);font-weight:600;word-break:break-all}
+  @media(max-width:760px){.papers{grid-template-columns:1fr}.top nav{gap:14px}.top nav a{font-size:.72rem}.top nav a.btn{padding:8px 10px}}
+  @media(max-width:560px){.brand-tech{display:none}.brand-sane{font-size:1.25rem}.top nav{gap:10px}.top nav a[href="#flip"],.top nav a[href="#proof"],.top nav a[href="#pricing"]{display:none}.top nav a.btn{padding:8px 10px}}
+  footer{padding:34px 0 48px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:.92rem}
+  footer .fbrand{font-family:var(--serif);font-weight:700;letter-spacing:.2em;color:var(--ink)}
+  footer .right{margin-left:auto;font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+
+  @media (max-width:860px){
+    .room-intro{grid-template-columns:minmax(0,1fr);gap:28px}
+    .phone-figure{justify-self:center}
+    .room{grid-template-columns:minmax(0,1fr)}
+    .room>*{min-width:0}
+    .record{border-left:0;border-top:1px solid var(--rule)}
+    .entries{max-height:320px}
+    .msgs{max-height:280px}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 20px}
+    .hero{padding:48px 0 48px}
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+    .hero-copy{padding:8px 0}
+    .hero h1{margin-bottom:24px}
+    figure.graph{justify-self:center;margin:0 auto;padding:20px 18px}
+    section{padding:42px 0}
+    .sane-spelled{margin-top:26px;font-size:.70rem;letter-spacing:.11em}
+    .selling-points{column-gap:18px;row-gap:14px;margin-top:14px;font-size:.92rem}
+    .room-status{padding:10px 20px}
+    .room-status .status-fast{margin-left:0}
+    .receipts{grid-template-columns:1fr}
+    .receipts .r{padding:18px 0}
+    .receipts .r + .r{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
+    .lane,.record{padding:20px}
+    .pricing-head{grid-template-columns:minmax(0,1fr);gap:28px}
+    .rate-plate{justify-self:center}
+    .catalog th{padding-right:12px;letter-spacing:.12em}
+    .catalog td{padding:16px 12px 16px 0}
+    .catalog .model,.catalog .price{font-size:1.15rem}
+    .catalog .size{font-size:.92rem}
+    .compare{grid-template-columns:minmax(0,1fr)}
+    .compare .side{padding:20px 0}
+    .compare .side + .side{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
+    .includes ul{grid-template-columns:minmax(0,1fr)}
+    footer .right{margin-left:0;width:100%}
+  }
+  @media (max-width:380px){
+    .sane-spelled{font-size:.64rem;letter-spacing:.09em}
+    .selling-points{column-gap:14px;font-size:.86rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* table flip demo */
+  .flip{border:1px solid var(--ink-2);background:var(--paper-2);padding:14px 16px;margin-top:8px;max-width:640px}
+  .flip-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .flip-rec{font-family:var(--mono);font-size:.8rem;color:var(--oxblood);letter-spacing:.08em;text-transform:uppercase}
+  .flip-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .flip-btn{background:var(--paper);border:1px solid var(--rule);color:var(--ink);padding:6px 12px;text-align:left}
+  .flip-btn small{display:block;color:var(--muted);font-size:.78rem}
+  .flip-btn.on{border-color:var(--oxblood);box-shadow:0 0 0 1px var(--oxblood) inset;background:var(--paper-2)}
+  .flip-btn .fb-n{font-family:var(--serif);font-weight:700;font-size:1rem}
+  .flip-conv{border:1px solid var(--rule-soft);background:var(--paper);padding:10px 12px}
+  .flip-conv .who{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .flip-prompt{font-family:var(--serif);font-size:1rem;margin:0 0 8px}
+  .flip-answer{font-size:.92rem;white-space:pre-wrap;word-break:break-word;margin:0}
+  .flip-pending{color:var(--muted);font-family:var(--sans);font-size:.95rem}
+  .flip-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule-soft);margin-top:10px}
+  .flip-stats div{padding:8px 10px 2px 0}
+  .flip-stats div+div{border-left:1px solid var(--rule-soft);padding-left:10px}
+  .flip-stats .k{display:block;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .flip-stats .v{font-family:var(--serif);font-weight:700;font-size:1rem}
+  .flip-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+  @media(max-width:760px){.flip-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
-</head>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">SANE <span>Technologies</span></div>
-    <nav>
-      <a href="#flip">Demo</a>
-      <a href="#proof">Proof</a>
-      <a href="#research">Research</a>
-      <a href="#pricing">Pricing</a>
-      <a class="btn" href="mailto:founder@volshi.com">Get started</a>
-    </nav>
-  </header>
-  <div class="hero">
-    <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
-    <p class="sub">Frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power. SANE: State-Addressed Neural Engineering.</p>
-    <div class="cta">
-      <a class="btn" href="#flip">See it flip</a>
-      <a class="btn ghost" href="#pricing">See pricing</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></div>
+    <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a href="#pricing">Pricing</a><a class="btn" href="mailto:founder@volshi.com">Get started</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
+      <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
+      <p class="sane-spelled">SANE: State-Addressed Neural Engineering</p>
+      <ul class="selling-points" aria-label="Selling points">
+        <li>Runs on a phone.</li>
+        <li>100% private.</li>
+        <li>Works offline.</li>
+        <li>No cloud bills.</li>
+        <li>Fast, no waiting.</li>
+        <li>Certified Exact.</li>
+      </ul>
     </div>
-    <ul class="bullets">
-      <li>Runs on a phone</li>
-      <li>100% private</li>
-      <li>Works offline</li>
-      <li>No cloud bills</li>
-      <li>Fast, no waiting</li>
-      <li>Certified Exact</li>
-    </ul>
+    <figure class="graph" aria-labelledby="graph-title">
+      <div class="graph-head">
+        <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
+        <p>The same model, stored smaller.</p>
+      </div>
+      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller.">
+        <div class="bar-col">
+          <div class="bar-value"><span class="big">113.6 GB</span></div>
+          <div class="bar dense"></div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value"><span class="big">3.65 GB</span></div>
+          <div class="bar sane"></div>
+        </div>
+      </div>
+      <div class="bar-names" aria-hidden="true">
+        <div class="name"><span class="label">Original</span><span>original size</span></div>
+        <div class="name"><span class="label">SANE</span><span>SANE form</span></div>
+      </div>
+      <p class="graph-result">96.79% smaller</p>
+      <p class="graph-note">Full 16-bit values.</p>
+    </figure>
   </div>
-  <div class="stats">
-    <div class="stat"><div class="n">96.79%</div><div class="l">smaller. Qwen4-35B-A3B, 113.6 GB to 3.65 GB, full 16-bit values. Nothing rounded down.</div></div>
-    <div class="stat"><div class="n">0.00s</div><div class="l">to flip precision mid-conversation. Same neurons, new table.</div></div>
-    <div class="stat"><div class="n">100%</div><div class="l">exact. Every weight checked against the original. Not one weight changed.</div></div>
-  </div>
-  <section id="flip">
+</div>
+
+<section id="flip">
+  <div class="wrap">
     <h2>One model. Flip the table.</h2>
-    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights, running on a consumer graphics card. The neurons never change. Precision is a table the machine points at. Flip it mid-conversation and the same brain answers through coarser or finer values. The conversation never breaks.</p>
+    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights, running on a consumer graphics card. Flip the table mid-conversation. The conversation never breaks.</p>
+
     <div class="flip" id="flip-panel">
-      <div class="flip-head"><span class="label">Bolt across the tables</span><span class="flip-rec">Same neurons. Four tables.</span></div>
+      <div class="flip-head">
+        <span class="label">Bolt across the tables</span>
+        <span class="flip-rec">Illustrative answers · Four tables</span>
+      </div>
       <div class="flip-btns" role="group" aria-label="Value table">
         <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>2 values</small></button>
         <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>16 values</small></button>
@@ -141,7 +396,7 @@
         <span class="who">You</span>
         <p class="flip-prompt">What is the capital of France, and why does it matter?</p>
         <span class="who">Bolt, <span id="flip-which2">8-bit table</span></span>
-        <p class="flip-answer" id="flip-answer"></p>
+        <p class="flip-answer" id="flip-answer" aria-live="polite"></p>
       </div>
       <div class="flip-stats">
         <div><span class="k">Table</span><span class="v" id="flip-which"></span></div>
@@ -151,23 +406,39 @@
       </div>
       <p class="flip-note" id="flip-note"></p>
     </div>
+
     <p class="sec-sub" style="margin-top:22px">Watch the architecture run in Hackenstein, our second surface. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
-  </section>
-  <section id="proof">
-    <h2>The same model, stored smaller.</h2>
-    <p class="sec-sub">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact, that runs where big models cannot.</p>
-    <div class="bars">
-      <div class="bar-row"><div class="bl"><span>Qwen4-35B-A3B, original</span><span>113.6 GB</span></div><div class="bar" style="width:100%"></div></div>
-      <div class="bar-row"><div class="bl"><span>SANE form</span><span>3.65 GB</span></div><div class="bar sane" style="width:3.2%"></div></div>
+  </div>
+</section>
+
+
+<section id="proof">
+  <div class="wrap">
+    <p class="distinguish">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact, that runs where big models cannot.</p>
+    <div class="receipts">
+      <div class="r">
+        <div class="pkg">Bolt package</div>
+        <div class="result">5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979)</div>
+        <p class="note">Checked against the original model. Not one weight changed.</p>
+      </div>
+      <div class="r">
+        <div class="pkg">Born in form, 1B</div>
+        <div class="result">363.8 MB against 4.0 GB dense</div>
+        <p class="note">Trained directly in SANE form.</p>
+      </div>
+      <div class="r">
+        <div class="pkg">35B package</div>
+        <div class="result">3.65 GB against 113.6 GB dense</div>
+        <p class="note">The same form, at 35B scale.</p>
+      </div>
     </div>
-    <div class="cards" style="margin-top:36px">
-      <div class="card"><div class="t">Bolt package</div><div class="big">5.12 billion weights, every one exact</div><p>Checked against the original model. Not one weight changed.</p></div>
-      <div class="card"><div class="t">Born in form, 1B</div><div class="big">363.8 MB against 4.0 GB dense</div><p>Trained directly in SANE form.</p></div>
-      <div class="card"><div class="t">35B package</div><div class="big">3.65 GB against 113.6 GB dense</div><p>The same form, at 35B scale.</p></div>
-    </div>
-    <p class="sec-sub" style="margin-top:28px">Patent status: two provisional patents filed, 2026. The Bolt package is public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a></p>
-  </section>
-  <section id="research">
+    <p class="patent">Patent status: two provisional patents filed, 2026.</p>
+    <p class="note">The Bolt package is public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>. The architecture running: <a href="https://youtu.be/LnaV6_eIkic">watch the demonstration</a> (2:58).</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
     <h2>Research</h2>
     <p class="sec-sub">The published record behind SANE Technologies. Start with the neuron.</p>
     <div class="papers">
@@ -184,53 +455,104 @@
         <p class="paper-doi">DOI <a href="https://doi.org/10.5281/zenodo.24501204">10.5281/zenodo.24501204</a></p>
       </article>
     </div>
-  </section>
-  <section id="pricing">
-    <h2>Running your own model? Lower the bill.</h2>
-    <p class="sec-sub">We rebuild your model in SANE form so it runs on a fraction of the hardware. The installation pays for itself in saved compute. Custom installation: <b>$2,000 per billion weights, one time.</b></p>
-    <table>
-      <caption>What an installation costs, by model size. <b>Bigger model, better ratio.</b> The more weights there are, the harder SANE compresses.</caption>
-      <thead><tr><th scope="col">Your model</th><th scope="col">Installation</th><th scope="col">Size result</th></tr></thead>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div>
+        <h2>Running your own model? Lower the bill.</h2>
+        <p class="sec-sub">We rebuild your model in SANE form so it runs on a fraction of the hardware. The installation pays for itself in saved compute.</p>
+      </div>
+      <div class="rate-plate">
+        <span class="label">Custom installation</span>
+        <p class="rate">$2,000</p>
+        <p>per billion weights, one time</p>
+      </div>
+    </div>
+
+    <table class="catalog">
+      <caption>What an installation costs, by model size. 7B and 70B rows are estimates anchored on measured 1B and 35B results. <b>Bigger model, better ratio.</b> The more weights there are, the harder SANE compresses.</caption>
+      <thead>
+        <tr><th scope="col">Your model</th><th scope="col">Installation</th><th scope="col">Size result / estimate</th></tr>
+      </thead>
       <tbody>
-        <tr><td class="model">7B model</td><td class="price">$14,000</td><td class="size">14 GB to 0.72 GB<span>94.85% smaller, full 16-bit values</span></td></tr>
-        <tr><td class="model">35B model</td><td class="price">$70,000</td><td class="size">113.6 GB to 3.65 GB<span>96.79% smaller, full 16-bit values</span></td></tr>
-        <tr><td class="model">70B model</td><td class="price">$140,000</td><td class="size">140 GB to 3.67 GB<span>97.38% smaller, full 16-bit values</span></td></tr>
+        <tr>
+          <td class="model">7B model</td>
+          <td class="price">$14,000</td>
+          <td class="size">14 GB to 0.72 GB<span>94.86% smaller, estimated, full 16-bit values</span></td>
+        </tr>
+        <tr>
+          <td class="model">35B model</td>
+          <td class="price">$70,000</td>
+          <td class="size">113.6 GB to 3.65 GB<span>96.79% smaller, full 16-bit values</span></td>
+        </tr>
+        <tr>
+          <td class="model">70B model</td>
+          <td class="price">$140,000</td>
+          <td class="size">140 GB to 3.67 GB<span>97.38% smaller, estimated, full 16-bit values</span></td>
+        </tr>
       </tbody>
     </table>
-    <h2 style="margin-top:48px">The same model, two bills.</h2>
-    <p class="sec-sub">In plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour.</p>
+
     <div class="savings">
-      <div class="card"><div class="t">Rented GPUs</div><div class="big">$8,760 to $21,024 a month</div><p>Eight rented GPUs running around the clock. That is $105,120 to $252,288 a year, and the bill comes back every month.</p></div>
-      <div class="card"><div class="t">SANE form</div><div class="big">$70,000 once</div><p>A 35B model rebuilt and installed on hardware you own. One year of rental costs more than the one-time installation.</p></div>
+      <h3>The same model, two bills.</h3>
+      <p class="example-note">In plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour.</p>
+      <div class="compare">
+        <div class="side">
+          <span class="label">Rented GPUs</span>
+          <p class="amount">$8,760 to $21,024 a month</p>
+          <p>Eight rented GPUs running around the clock. That is <b>$105,120 to $252,288 a year</b>, and the bill comes back every month.</p>
+        </div>
+        <div class="side sane-side">
+          <span class="label">SANE form</span>
+          <p class="amount">$70,000 once</p>
+          <p>A 35B model rebuilt and installed on hardware you own. One year of rental costs more than the one-time installation.</p>
+        </div>
+      </div>
     </div>
-    <h2 style="margin-top:48px">What the installation includes</h2>
-    <ul class="includes">
-      <li>Your model rebuilt in SANE form</li>
-      <li>Exactness verified against your original</li>
-      <li>Installed on your hardware</li>
-      <li>Your data never leaves your building</li>
-      <li>Support and updates yearly</li>
-    </ul>
-    <p class="sec-sub">Small models for cheap phones and poor countries stay free. That is the mission.</p>
-    <a class="btn" href="mailto:founder@volshi.com">founder@volshi.com</a>
-  </section>
-  <footer>
-    <span><b>VOLSHi</b> · SANE Technologies. Founder: Darren Hall.</span>
-    <span>sanefuture.tech</span>
-  </footer>
-</div>
+
+    <div class="includes">
+      <h3>What the installation includes</h3>
+      <ul>
+        <li>Your model rebuilt in SANE form</li>
+        <li>Exactness verified against your original</li>
+        <li>Installed on your hardware</li>
+        <li>Your data never leaves your building</li>
+        <li>Support and updates yearly</li>
+      </ul>
+    </div>
+
+    <p class="free-rung">Small models for cheap phones and poor countries stay free. That is the mission.</p>
+    <p class="contact-line">For installations, write to <a href="mailto:founder@volshi.com">founder@volshi.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">VOLSHi</span>
+    <span>SANE Technologies. Founder: Darren Hall.</span>
+    <span class="right">sanefuture.tech</span>
+  </div>
+</footer>
+
 <script>
 (function(){
   var DATA = {
-    "1": {answer:"France is... the is is water bread Paris Paris the king of... is is is", which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table", note:"Two values. The degraded end of the spectrum. Flip up and the same neurons answer clean."},
-    "4": {answer:"Paris is capital France. It is big city, government there, history old.", which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB", note:"Sized for a phone. Sixteen values carry the whole brain."},
-    "8": {answer:"Paris is the capital of France. It is the seat of government and the center of French culture, finance, and history.", which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB", note:"Bolt's table. Twice the speed of exact, half the footprint."},
-    "16": {answer:"Paris is the capital of France, and it matters because everything French runs through it: government, law, finance, art, and ideas. A city that has shaped Europe for a thousand years, from the Revolution to modern diplomacy. When France speaks to the world, it speaks from Paris.", which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB", note:"Every weight exact. Certified Exact."}
+    "1": {answer:"France is... the is is water bread Paris Paris the king of... is is is", which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table",
+      note:"Two values. The degraded end of the spectrum. Flip up and the same neurons answer clean."},
+    "4": {answer:"Paris is capital France. It is big city, government there, history old.", which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB",
+      note:"Sized for a phone. Sixteen values carry the whole brain."},
+    "8": {answer:"Paris is the capital of France. It is the seat of government and the center of French culture, finance, and history.", which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB",
+      note:"Bolt's table. Twice the speed of exact, about half the footprint."},
+    "16": {answer:"Paris is the capital of France, and it matters because everything French runs through it: government, law, finance, art, and ideas. A city that has shaped Europe for a thousand years, from the Revolution to modern diplomacy. When France speaks to the world, it speaks from Paris.", which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB",
+      note:"Every weight exact. Certified Exact."}
   };
   var btns = document.querySelectorAll('.flip-btn');
   function show(t){
     var d = DATA[t];
-    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
+    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); b.setAttribute('aria-pressed', b.dataset.t===t ? 'true' : 'false'); });
     document.getElementById('flip-which').textContent = d.which;
     document.getElementById('flip-which2').textContent = d.which;
     document.getElementById('flip-answer').textContent = d.answer;
