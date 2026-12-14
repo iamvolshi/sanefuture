@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>SANE Technologies</title>
 <meta name="description" content="Reduce energy. Reduce costs. Keep your model. Frontier AI: 96.79% smaller, Certified Exact, runs on a phone.">
 <meta property="og:type" content="website">
@@ -388,6 +389,33 @@
   @media(max-width:720px){.top nav a[href="#flip"],.top nav a[href="#proof"],.top nav a[href="#pricing"]{display:none}}
   @media(max-width:680px){.brand-sane{font-size:1.3rem}figure.graph{padding:22px 18px}.receipts .r,.receipts .r + .r{padding:22px 20px}.catalog{display:table;overflow:visible;white-space:normal}}
   @media(max-width:430px){.bar-col,.bar-names .name{width:88px}.bar{width:64px}.chart,.bar-names{gap:34px;padding-left:0;padding-right:0}.hero-cta a{padding:12px 8px;font-size:.72rem;letter-spacing:.09em;text-align:center}.hero h1{font-size:clamp(2.55rem,12.5vw,3.15rem)}}
+
+  /* round 4: first-screen proof, all six bullets visible, no orphan */
+  .hero{padding:44px 0 36px}
+  .hero h1{font-size:clamp(3rem,5vw,4.35rem);margin-bottom:20px}
+  .hero .sub{font-size:1.08rem;line-height:1.65}
+  .hero-cta{margin-top:24px}
+  .sane-spelled{margin-top:24px;padding-top:16px}
+  .selling-points{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--rule-soft);font-size:.92rem}
+  .selling-points li{padding:0 10px 0 24px;white-space:nowrap}
+  .selling-points li::before{left:6px}
+  @media(max-width:1080px){.selling-points{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+  @media(max-width:900px){.hero{padding:40px 0 36px}figure.graph{justify-self:start}}
+  @media(max-width:560px){.selling-points{grid-template-columns:repeat(2,minmax(0,1fr))}.selling-points li{white-space:normal}}
+
+  /* GePeTto direction: restraint, typography, evidence */
+  .selling-points{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:18px 0 0;padding:0;border-top:0;font-size:.98rem}
+  .selling-points li{padding:0 0 0 20px;white-space:normal}
+  .selling-points li::before{content:"";left:0;top:.48em;width:7px;height:7px;background:var(--oxblood)}
+  .graph-result{background:var(--oxblood);color:var(--paper);padding:12px 10px 10px;margin:18px -6px 0}
+  .graph-note{margin-top:10px}
+  .ruled-cols{display:grid;grid-template-columns:repeat(3,1fr);padding-top:0;padding-bottom:0}
+  .ruled-cols a{display:flex;flex-direction:column;gap:6px;padding:26px 28px 26px 0;text-decoration:none;color:var(--muted);border-top:2px solid var(--ink-2)}
+  .ruled-cols a+a{border-left:1px solid var(--rule-soft);padding-left:28px}
+  .ruled-cols strong{font-family:var(--serif);font-size:1.45rem;color:var(--ink);line-height:1.15}
+  .ruled-cols a:hover strong{color:var(--oxblood)}
+  @media(max-width:760px){.ruled-cols{grid-template-columns:1fr}.ruled-cols a{padding:20px 0}.ruled-cols a+a{border-left:0;padding-left:0;border-top:1px solid var(--rule-soft)}}
+  @media(max-width:560px){.selling-points{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -404,9 +432,9 @@
     <div class="hero-copy">
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
-      <div class="hero-cta"><a class="primary" href="#proof">See the proof</a><a class="secondary" href="#research">Read the research</a></div>
+      <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
       <p class="sane-spelled">SANE: State-Addressed Neural Engineering</p>
-      <ul class="selling-points" aria-label="Selling points">
+    <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
         <li>100% private.</li>
         <li>Works offline.</li>
@@ -434,12 +462,18 @@
         <div class="name"><span class="label">Original</span><span>original size</span></div>
         <div class="name"><span class="label">SANE</span><span>SANE form</span></div>
       </div>
-      <p class="graph-result">96.79% smaller</p>
+      <p class="graph-result"><span>96.79% smaller</span></p>
       <p class="graph-note">Full 16-bit values.</p>
     </figure>
+
   </div>
 </div>
 
+<div class="ruled-cols wrap" aria-label="Explore">
+  <a href="#flip"><span class="label">Demo</span><strong>See it flip</strong><span>Watch the table change. The conversation stays.</span></a>
+  <a href="#proof"><span class="label">Proof</span><strong>Measured receipts</strong><span>Footprint, exactness, and size, stated plainly.</span></a>
+  <a href="#research"><span class="label">Research</span><strong>Papers</strong><span>The record behind the claim.</span></a>
+</div>
 <section id="flip">
   <div class="wrap">
     <h2>One model. Flip the table.</h2>
