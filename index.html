@@ -738,16 +738,27 @@
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status');
   function setStatus(t){ status.textContent=t; }
   async function waitReady(){
-    for(var i=0;i<60;i++){
-      try{
-        var ctl=new AbortController(); var timer=setTimeout(function(){ctl.abort();},15000); var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
-        var j=await r.json();
-        if(j.ready) return true;
-        setStatus("Waking Bolt: "+(j.boot_stage||"starting")+" ("+Math.round(j.boot_elapsed_s||0)+"s). First wake takes about two minutes.");
-      }catch(e){ setStatus("Waking Bolt..."); }
-      await new Promise(function(res){setTimeout(res,5000);});
+    var started=Date.now(), stage="starting";
+    function tick(){
+      var s=Math.round((Date.now()-started)/1000);
+      var left=Math.max(0,120-s);
+      setStatus("Waking Bolt: "+stage+" · "+s+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+".");
     }
-    return false;
+    tick();
+    var ticker=setInterval(tick,1000);
+    try{
+      for(var i=0;i<60;i++){
+        try{
+          var ctl=new AbortController(); var timer=setTimeout(function(){ctl.abort();},15000); var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
+          var j=await r.json();
+          if(j.ready) return true;
+          stage=j.boot_stage||"starting";
+        }catch(e){ stage="starting"; }
+        tick();
+        await new Promise(function(res){setTimeout(res,5000);});
+      }
+      return false;
+    }finally{ clearInterval(ticker); }
   }
   q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   btn.addEventListener('click', async function(){
