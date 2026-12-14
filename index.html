@@ -245,14 +245,16 @@
   .flip,.room{border-radius:2px;box-shadow:0 14px 38px rgba(33,27,21,.06)}
   button,.chip,.flip-btn,.connection-btn,.switch-btn,.reset-btn{border-radius:2px}
   /* Research: academic bibliography index, no cards */
-  .pub-head{display:grid;grid-template-columns:52px minmax(0,600px) minmax(250px,auto);gap:18px;justify-content:start;padding:0 0 10px;border-bottom:2px solid var(--ink-2);font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .pub-head{display:grid;grid-template-columns:52px minmax(0,520px) auto;gap:16px;justify-content:start;padding:0 0 10px;border-bottom:2px solid var(--ink-2);font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .pub-index{list-style:none;margin:0;padding:0}
-  .pub-index li{display:grid;grid-template-columns:52px minmax(0,600px) minmax(250px,auto);gap:18px;justify-content:start;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule-soft)}
-  .pub-group{margin:26px 0 0;padding:0 0 8px 70px;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood)}
+  .pub-index li{display:grid;grid-template-columns:52px minmax(0,520px) auto;gap:16px;justify-content:start;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+  .pub-group{display:flex;align-items:center;gap:14px;max-width:848px;margin:28px 0 0;padding:0 0 8px 68px;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood)}
+  .pub-group::after{content:"";flex:1;border-top:1px solid var(--rule)}
   .pub-ref{font-family:var(--mono);font-size:.92rem;color:var(--oxblood);font-weight:500}
-  .pub-cite{font-family:var(--serif);font-size:1.08rem;line-height:1.5;color:var(--ink-2);max-width:58ch;padding-left:1.5em;text-indent:-1.5em}
+  .pub-cite{font-family:var(--serif);font-size:1.08rem;line-height:1.45;color:var(--ink-2);max-width:52ch;padding-left:1.5em;text-indent:-1.5em}
+  .pub-cite .pub-title{display:block;font-size:1.14rem;font-weight:700;color:var(--ink)}
+  .pub-cite .pub-meta{display:block;margin-top:4px;font-size:.94rem;line-height:1.45}
   .pub-cite .pub-author{font-family:var(--sans);font-size:.86rem;font-weight:500;color:var(--muted)}
-  .pub-cite .pub-title{font-size:1.14rem;font-weight:700;color:var(--ink)}
   .pub-cite .pub-venue{font-style:italic;white-space:nowrap}
   .pub-doi{font-family:var(--mono);font-size:.82rem;line-height:1.5;text-align:left;word-break:break-all}
   .pub-doi a{color:var(--oxblood);text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -669,17 +671,17 @@
     <ol class="pub-index">
       <li>
         <span class="pub-ref">[1]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;The Bitemporal Field Law: A Necessity-and-Sufficiency Proof for Two-Timescale Temporal Accretion.&rdquo;</span> <span class="pub-author">VOLSHi; Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;The Bitemporal Field Law: A Necessity-and-Sufficiency Proof for Two-Timescale Temporal Accretion.&rdquo;</span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23137455">doi.org/10.5281/zenodo.23137455</a></span>
       </li>
       <li>
         <span class="pub-ref">[2]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;The Tritemporal Field Law: K Time, A Third Clock for Memory.&rdquo;</span> <span class="pub-author">VOLSHi; Hall, Darren; Gorden, Bret.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;The Tritemporal Field Law: K Time, A Third Clock for Memory.&rdquo;</span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren; Gorden, Bret.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23139195">doi.org/10.5281/zenodo.23139195</a></span>
       </li>
       <li>
         <span class="pub-ref">[3]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;The Multi-State Neuron: The Knowledge Time Neuron.&rdquo;</span> <span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;The Multi-State Neuron: The Knowledge Time Neuron.&rdquo;</span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24568539">doi.org/10.5281/zenodo.24568539</a></span>
       </li>
     </ol>
@@ -687,17 +689,17 @@
     <ol class="pub-index" start="4">
       <li>
         <span class="pub-ref">[4]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;A Candidate Computational Law of Authority-Graded Memory, and an Open Call for Its Independent Re-Derivation.&rdquo;</span> <span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;A Candidate Computational Law of Authority-Graded Memory, and an Open Call for Its Independent Re-Derivation.&rdquo;</span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23566003">doi.org/10.5281/zenodo.23566003</a></span>
       </li>
       <li>
         <span class="pub-ref">[5]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;A Record for Persistent Latent State: Knowledge Time and the Latent Lattice.&rdquo;</span> <span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;A Record for Persistent Latent State: Knowledge Time and the Latent Lattice.&rdquo;</span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24375624">doi.org/10.5281/zenodo.24375624</a></span>
       </li>
       <li>
         <span class="pub-ref">[6]</span>
-        <span class="pub-cite"><span class="pub-title">&ldquo;KATIE on CoEvoBench: A Record Lets the Gain Compound.&rdquo;</span> <span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span>
+        <span class="pub-cite"><span class="pub-title">&ldquo;KATIE on CoEvoBench: A Record Lets the Gain Compound.&rdquo;</span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
         <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24501204">doi.org/10.5281/zenodo.24501204</a></span>
       </li>
     </ol>
