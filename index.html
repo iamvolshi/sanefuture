@@ -159,13 +159,13 @@
   .receipts .note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
   .patent{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin:18px 0 0}
 
-  /* pricing catalog: page two */
-  .pricing-head{
+  /* contact */
+  .contact-head{
     display:grid;grid-template-columns:minmax(0,1fr) auto;
     gap:clamp(32px,5vw,56px);align-items:center;margin-bottom:36px;
   }
-  .pricing-head h2{max-width:18ch}
-  .pricing-head .sec-sub{margin-bottom:0;font-size:1.05rem;line-height:1.65}
+  .contact-head h2{max-width:18ch}
+  .contact-head .sec-sub{margin-bottom:0;font-size:1.05rem;line-height:1.65}
   .rate-plate{
     width:300px;max-width:100%;text-align:center;
     padding:24px 24px 20px;background:var(--paper-2);
@@ -256,7 +256,7 @@
   .paper .paper-doi{margin:0;font-size:.9rem}
   .paper-doi a{color:var(--oxblood);font-weight:600;word-break:break-all}
   @media(max-width:760px){.papers{grid-template-columns:1fr}.top nav{gap:14px}.top nav a{font-size:.72rem}.top nav a.btn{padding:8px 10px}}
-  @media(max-width:560px){.brand-tech{display:none}.brand-sane{font-size:1.25rem}.top nav{gap:10px}.top nav a[href="#flip"],.top nav a[href="#proof"],.top nav a[href="#pricing"]{display:none}.top nav a.btn{padding:8px 10px}}
+  @media(max-width:560px){.brand-tech{display:none}.brand-sane{font-size:1.25rem}.top nav{gap:10px}.top nav a[href="#flip"],.top nav a[href="#proof"]{display:none}.top nav a.btn{padding:8px 10px}}
   footer{padding:34px 0 48px}
   footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:.92rem}
   footer .fbrand{font-family:var(--serif);font-weight:700;letter-spacing:.2em;color:var(--ink)}
@@ -287,7 +287,7 @@
     .receipts .r{padding:18px 0}
     .receipts .r + .r{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
     .lane,.record{padding:20px}
-    .pricing-head{grid-template-columns:minmax(0,1fr);gap:28px}
+    .contact-head{grid-template-columns:minmax(0,1fr);gap:28px}
     .rate-plate{justify-self:center}
     .catalog th{padding-right:12px;letter-spacing:.12em}
     .catalog td{padding:16px 12px 16px 0}
@@ -386,7 +386,7 @@
   .brand{align-items:center;text-align:center}
   .receipts .r{padding:28px}.receipts .r + .r{padding-left:28px}
   @media(max-width:900px){.hero-copy{max-width:700px}}
-  @media(max-width:720px){.top nav a[href="#flip"],.top nav a[href="#proof"],.top nav a[href="#pricing"]{display:none}}
+  @media(max-width:720px){.top nav a[href="#flip"],.top nav a[href="#proof"]{display:none}}
   @media(max-width:680px){.brand-sane{font-size:1.3rem}figure.graph{padding:22px 18px}.receipts .r,.receipts .r + .r{padding:22px 20px}.catalog{display:table;overflow:visible;white-space:normal}}
   @media(max-width:430px){.bar-col,.bar-names .name{width:88px}.bar{width:64px}.chart,.bar-names{gap:34px;padding-left:0;padding-right:0}.hero-cta a{padding:12px 8px;font-size:.72rem;letter-spacing:.09em;text-align:center}.hero h1{font-size:clamp(2.55rem,12.5vw,3.15rem)}}
 
@@ -463,7 +463,7 @@
 <header class="top">
   <div class="wrap">
     <div class="brand"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></div>
-    <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a href="#pricing">Pricing</a><a class="btn" href="mailto:founder@volshi.com">Get started</a></nav>
+    <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a class="btn" href="mailto:info@volshi.com">Get started</a></nav>
   </div>
 </header>
 
@@ -596,74 +596,18 @@
   </div>
 </section>
 
-<section id="pricing">
+<section id="contact">
   <div class="wrap">
-    <div class="pricing-head">
+    <div class="contact-head">
       <div>
-        <h2>Running your own model? Lower the bill.</h2>
-        <p class="sec-sub">We rebuild your model in SANE form so it runs on a fraction of the hardware. The installation pays for itself in saved compute.</p>
+        <h2>Interested?</h2>
+        <p class="sec-sub">If you want SANE on your model, your hardware, or your problem, write to us.</p>
       </div>
       <div class="rate-plate">
-        <span class="label">Custom installation</span>
-        <p class="rate">$2,000</p>
-        <p>per billion weights, one time</p>
+        <span class="label">Contact</span>
+        <p><a class="primary" href="mailto:info@volshi.com" style="display:inline-block;padding:14px 22px;border-radius:2px;background:#5e2129;color:#fbf7ec;text-decoration:none">info@volshi.com</a></p>
       </div>
     </div>
-
-    <table class="catalog">
-      <caption>What an installation costs, by model size. 7B and 70B rows are estimates anchored on measured 1B and 35B results. <b>Bigger model, better ratio.</b> The more weights there are, the harder SANE compresses.</caption>
-      <thead>
-        <tr><th scope="col">Your model</th><th scope="col">Installation</th><th scope="col">Size result / estimate</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="model">7B model</td>
-          <td class="price">$14,000</td>
-          <td class="size">14 GB to 0.72 GB<span>94.86% smaller, estimated, full 16-bit values</span></td>
-        </tr>
-        <tr>
-          <td class="model">35B model</td>
-          <td class="price">$70,000</td>
-          <td class="size">113.6 GB to 3.65 GB<span>96.79% smaller, full 16-bit values</span></td>
-        </tr>
-        <tr>
-          <td class="model">70B model</td>
-          <td class="price">$140,000</td>
-          <td class="size">140 GB to 3.67 GB<span>97.38% smaller, estimated, full 16-bit values</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="savings">
-      <h3>The same model, two bills.</h3>
-      <p class="example-note">In plain numbers. Cloud GPU rental runs about $1.50 to $3.60 per GPU-hour.</p>
-      <div class="compare">
-        <div class="side">
-          <span class="label">Rented GPUs</span>
-          <p class="amount">$8,760 to $21,024 a month</p>
-          <p>Eight rented GPUs running around the clock. That is <b>$105,120 to $252,288 a year</b>, and the bill comes back every month.</p>
-        </div>
-        <div class="side sane-side">
-          <span class="label">SANE form</span>
-          <p class="amount">$70,000 once</p>
-          <p>A 35B model rebuilt and installed on hardware you own. One year of rental costs more than the one-time installation.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="includes">
-      <h3>What the installation includes</h3>
-      <ul>
-        <li>Your model rebuilt in SANE form</li>
-        <li>Exactness verified against your original</li>
-        <li>Installed on your hardware</li>
-        <li>Your data never leaves your building</li>
-        <li>Support and updates yearly</li>
-      </ul>
-    </div>
-
-    <p class="free-rung">Small models for cheap phones and poor countries stay free. That is the mission.</p>
-    <p class="contact-line">For installations, write to <a href="mailto:founder@volshi.com">founder@volshi.com</a>.</p>
   </div>
 </section>
 
