@@ -593,39 +593,28 @@
 </div>
 
 <div class="ruled-cols wrap" aria-label="Explore">
-  <a href="#flip"><span class="label">Demo</span><strong>See it flip</strong><span>Watch the table change. The conversation stays.</span></a>
+  <a href="#flip"><span class="label">Demo</span><strong>Ask Bolt live</strong><span>Real model, real answer, hosted for judging.</span></a>
   <a href="#proof"><span class="label">Proof</span><strong>Measured receipts</strong><span>Footprint, exactness, and size, stated plainly.</span></a>
   <a href="#research"><span class="label">Research</span><strong>Papers</strong><span>The record behind the claim.</span></a>
 </div>
 <section id="flip">
   <div class="wrap">
-    <h2>One model. Flip the table.</h2>
-    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights, running on a consumer graphics card. Flip the table mid-conversation. The conversation never breaks.</p>
+    <h2>Bolt, answering live.</h2>
+    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights. Ask it something. This hosted copy is for judging; the product runs on your device, offline.</p>
 
     <div class="flip" id="flip-panel">
       <div class="flip-head">
-        <span class="label">Bolt across the tables</span>
-        <span class="flip-rec">Illustrative table flip · Four tables · Illustrative, not Bolt answering</span>
-      </div>
-      <div class="flip-btns" role="group" aria-label="Value table">
-        <button type="button" class="flip-btn" data-t="1"><span class="fb-n">1-bit</span><small>2 values</small></button>
-        <button type="button" class="flip-btn" data-t="4"><span class="fb-n">4-bit</span><small>16 values</small></button>
-        <button type="button" class="flip-btn on" data-t="8"><span class="fb-n">8-bit</span><small>256 values</small></button>
-        <button type="button" class="flip-btn" data-t="16"><span class="fb-n">16-bit</span><small>every value exact</small></button>
+        <span class="label">Live demo</span>
+        <span class="flip-rec">Bolt answering · Hosted for judging · Product runs local</span>
       </div>
       <div class="flip-conv">
         <span class="who">You</span>
-        <p class="flip-prompt">What is the capital of France, and why does it matter?</p>
-        <span class="who">Bolt, <span id="flip-which2">8-bit table</span></span>
-        <p class="flip-answer" id="flip-answer" aria-live="polite"></p>
+        <p class="flip-prompt"><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" style="width:100%;font:inherit;background:transparent;border:0;border-bottom:1px solid var(--rule);color:inherit;padding:4px 0" aria-label="Your question"></p>
+        <button type="button" class="flip-btn on" id="demo-ask" style="margin:8px 0"><span class="fb-n">Ask Bolt</span></button>
+        <span class="who">Bolt</span>
+        <p class="flip-answer" id="demo-answer">Press Ask Bolt. First wake takes about two minutes while the model loads; after that it starts answering in seconds.</p>
       </div>
-      <div class="flip-stats">
-        <div><span class="k">Table</span><span class="v" id="flip-which"></span></div>
-        <div><span class="k">Chat speed</span><span class="v" id="flip-speed"></span></div>
-        <div><span class="k">Values in the table</span><span class="v" id="flip-values"></span></div>
-        <div><span class="k">Footprint</span><span class="v" id="flip-size"></span></div>
-      </div>
-      <p class="flip-note" id="flip-note"></p>
+      <p class="flip-note" id="demo-status" aria-live="polite">Hosted judging demo, rate limited. The product itself runs on your phone, 100% private, offline, no cloud bills.</p>
     </div>
 
     <p class="sec-sub" style="margin-top:22px">Watch the architecture run in Hackenstein, our second surface. <a href="https://youtu.be/LnaV6_eIkic">Watch the demonstration</a> (2:58).</p>
@@ -743,30 +732,53 @@
 
 <script>
 (function(){
-  var DATA = {
-    "1": {answer:"France is... the is is water bread Paris Paris the king of... is is is", which:"1-bit table", speed:"the floor", values:"2 centers", size:"smallest table",
-      note:"Two values. The degraded end of the spectrum. Flip up and the same neurons answer clean."},
-    "4": {answer:"Paris is capital France. It is big city, government there, history old.", which:"4-bit table", speed:"5.79 tok/s", values:"16 centers", size:"about 1.29 GB",
-      note:"Sized for a phone. Sixteen values carry the whole brain."},
-    "8": {answer:"Paris is the capital of France. It is the seat of government and the center of French culture, finance, and history.", which:"8-bit table", speed:"20.46 tok/s", values:"256 centers", size:"about 2.43 GB",
-      note:"Bolt's table. Twice the speed of exact, about half the footprint."},
-    "16": {answer:"Paris is the capital of France, and it matters because everything French runs through it: government, law, finance, art, and ideas. A city that has shaped Europe for a thousand years, from the Revolution to modern diplomacy. When France speaks to the world, it speaks from Paris.", which:"16-bit table, exact", speed:"10.16 tok/s", values:"7,359 exact", size:"about 4.7 GB",
-      note:"Every weight exact. Certified Exact."}
-  };
-  var btns = document.querySelectorAll('.flip-btn');
-  function show(t){
-    var d = DATA[t];
-    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); b.setAttribute('aria-pressed', b.dataset.t===t ? 'true' : 'false'); });
-    document.getElementById('flip-which').textContent = d.which;
-    document.getElementById('flip-which2').textContent = d.which;
-    document.getElementById('flip-answer').textContent = d.answer;
-    document.getElementById('flip-speed').textContent = d.speed;
-    document.getElementById('flip-values').textContent = d.values;
-    document.getElementById('flip-size').textContent = d.size;
-    document.getElementById('flip-note').textContent = d.note;
+  var ENDPOINT="https://volshi-com--sane-demo-proxy-proxy.us-east.modal.run";
+  var HEADERS={"Content-Type":"application/json"};
+  var q=document.getElementById('demo-q'), btn=document.getElementById('demo-ask');
+  var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status');
+  function setStatus(t){ status.textContent=t; }
+  async function waitReady(){
+    for(var i=0;i<60;i++){
+      try{
+        var ctl=new AbortController(); var timer=setTimeout(function(){ctl.abort();},15000); var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
+        var j=await r.json();
+        if(j.ready) return true;
+        setStatus("Waking Bolt: "+(j.boot_stage||"starting")+" ("+Math.round(j.boot_elapsed_s||0)+"s). First wake takes about two minutes.");
+      }catch(e){ setStatus("Waking Bolt..."); }
+      await new Promise(function(res){setTimeout(res,5000);});
+    }
+    return false;
   }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
-  show("8");
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
+  btn.addEventListener('click', async function(){
+    var prompt=q.value.trim(); if(!prompt) return;
+    btn.disabled=true; ans.textContent="";
+    try{
+      if(!(await waitReady())){ ans.textContent="Bolt did not wake in time. Try again in a minute."; return; }
+      setStatus("Bolt is answering live.");
+      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,body:JSON.stringify({prompt:prompt,max_new_tokens:192})});
+      if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
+      var reader=r.body.getReader(), dec=new TextDecoder(), buf="";
+      while(true){
+        var chunk=await reader.read(); if(chunk.done) break;
+        buf+=dec.decode(chunk.value,{stream:true});
+        var parts=buf.split("\n\n"); buf=parts.pop();
+        for(var k=0;k<parts.length;k++){
+          var lines=parts[k].split("\n"), ev="", data="";
+          for(var m=0;m<lines.length;m++){
+            if(lines[m].indexOf("event:")===0) ev=lines[m].slice(6).trim();
+            if(lines[m].indexOf("data:")===0) data+=lines[m].slice(5).trim();
+          }
+          if(ev==="token"&&data){ try{ ans.textContent+=JSON.parse(data).text; }catch(e){} }
+          if(ev==="error"&&data){ try{ ans.textContent=JSON.parse(data).message||"Demo error. Try again."; }catch(e){} }
+          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by Bolt, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s on the hosted judging copy. Product runs on your device."); } else { setStatus("Bolt finished. Hosted judging copy; product runs on your device."); } }catch(e){} }
+        }
+      }
+      if(!ans.textContent) ans.textContent="No answer came back. Try again.";
+    }catch(e){
+      ans.textContent="Could not reach the demo. Try again in a minute.";
+    }finally{ btn.disabled=false; }
+  });
 })();
 </script>
 </body>
