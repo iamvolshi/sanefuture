@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="flip-instant-1">
+<meta name="sane-build" content="quality-1">
 <title>SANE Technologies</title>
 <meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta property="og:type" content="website">
@@ -734,6 +734,136 @@
   @media(max-width:900px){#flip .demo-layout{grid-template-areas:"main" "left" "right";grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .guide-left,#flip .guide-right{margin-top:0}#flip .guide-box:before{left:42px;right:auto;top:-9px;border:0;border-top:1px solid var(--gold-rule);border-left:1px solid var(--gold-rule)}}
   @media(max-width:560px){#flip .win-title-rest{display:none}#flip .title-q .bits-copy{display:none}#flip .title-q .bits-seg button{padding:2px 5px}#flip .win-controls span{width:28px}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
+
+  /* quality pass: restraint, warm parchment, serif, breathing room,
+     one loud block (the demo window), quiet expensive, no pills */
+  body{background:repeating-linear-gradient(0deg,rgba(94,33,41,.014) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(168,132,44,.012) 0 1px,transparent 1px 7px),linear-gradient(180deg,#f8f2e4 0,#f3ead6 46%,#efe3cb 100%)}
+  .wrap{max-width:1120px}
+  .top{border-bottom:1px solid var(--rule);box-shadow:inset 0 -1px 0 rgba(184,148,74,.45)}
+  .top .wrap{min-height:76px}
+  .brand-sane{letter-spacing:.24em}
+  .brand-tech{letter-spacing:.46em}
+  .top nav{gap:30px}
+  .top nav a{letter-spacing:.14em}
+  .top nav a.btn{padding:11px 18px}
+  .hero{padding:58px 0 64px;background:radial-gradient(760px 430px at 84% 10%,rgba(168,132,44,.11),transparent 66%)}
+  .hero .wrap{row-gap:16px}
+  .sane-anim{letter-spacing:.005em;margin-bottom:16px}
+  .sane-anim .hyph{transform:none;vertical-align:baseline;margin:0 .015em}
+  .hero h1{line-height:1.07;letter-spacing:-.012em;margin-bottom:22px}
+  .hero .sub{max-width:52ch;line-height:1.68}
+  .selling-points{margin-top:24px;row-gap:12px;column-gap:32px}
+  .hero-cta{margin-top:30px;gap:12px}
+  .hero-cta a{min-height:44px;padding:11px 20px}
+  figure.graph{padding:28px 30px 24px;box-shadow:0 10px 34px rgba(33,27,21,.07),inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft)}
+  .graph-head{padding-bottom:14px;margin-bottom:18px}
+  .graph-head p{line-height:1.55}
+  .graph-result{margin-top:18px;padding:14px 6px 12px}
+  .graph-foot{font-size:.8rem;line-height:1.55;color:var(--muted);margin:12px 0 0}
+  section{padding:84px 0}
+  section h2{line-height:1.12;margin-bottom:14px}
+  .hero-benefits{padding:18px 22px;border-left:3px solid var(--gold-rule);background:rgba(94,33,41,.05);line-height:1.62}
+  .intro-card,.proof-intro-card{max-width:760px;margin-bottom:40px}
+  #flip{padding-top:72px}
+  #flip .intro-card{margin-bottom:26px}
+  #flip .demo-line{line-height:1.62;margin-bottom:12px}
+  #flip .demo-layout{grid-template-columns:180px minmax(0,1fr) 200px;gap:24px;width:min(1240px,calc(100vw - 32px));margin-left:0;position:relative;left:50%;transform:translateX(-50%)}
+  #flip .demo-cold-alert{background:#8f1622;border-color:#8f1622;border-radius:6px 6px 0 0;padding:10px 16px;line-height:1.45;font-weight:700}
+  #flip .flip{border-radius:0 0 6px 6px;box-shadow:0 18px 44px rgba(27,20,40,.30),0 3px 10px rgba(27,20,40,.18)}
+  .win-titlebar{padding:9px 8px 9px 16px}
+  #flip .title-q .bits-seg button{min-height:28px;padding:6px 11px;font-size:.8rem}
+  .win-controls span{width:40px}
+  #flip .win-body{padding:16px 18px 14px}
+  .flip-head{margin-bottom:10px}
+  .flip-conv{padding:16px}
+  #flip .chat-msg{border-radius:3px;max-width:76%;padding:13px 17px}
+  .chat-composer{gap:10px;margin-top:12px}
+  .chat-composer input{border-radius:3px;padding:13px 52px 13px 16px}
+  .chat-composer>button{border-radius:3px;padding:0 24px;min-height:48px}
+  #flip .status-row{margin-top:10px}
+  #flip .flip-note{font-size:.84rem;line-height:1.5}
+  #flip .guide-box{border-radius:8px;padding:16px 18px;font-size:.94rem;line-height:1.55}
+  #flip .guide-box b{font-size:.98rem;font-weight:600;margin-bottom:5px}
+  .receipts .r{padding:30px 28px}
+  .receipts .result{font-weight:500;margin-top:10px}
+  .receipts .note{line-height:1.62;margin-top:12px}
+  .proof-runs{font-family:var(--serif);font-weight:600;font-size:1.55rem;line-height:1.2;margin:44px 0 6px}
+  .runs-table{width:100%;border-collapse:collapse;margin-top:10px}
+  .runs-table th{text-align:left;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:12px 18px 10px 0;border-bottom:2px solid var(--ink-2)}
+  .runs-table td{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule-soft);line-height:1.55;vertical-align:baseline}
+  .runs-table td:first-child{font-weight:500;color:var(--ink)}
+  .key-card{margin-top:28px}
+  .pub-group{margin-top:34px}
+  .pub-index li{padding:20px 0}
+  .pub-cite{line-height:1.5}
+  .pub-cite .pub-title{font-size:1.18rem;line-height:1.35}
+  .pub-take{margin-top:6px;font-size:.9rem;line-height:1.5}
+  .contact-steps{margin-top:32px}
+  .contact-steps li{padding:20px 0}
+  .contact-plate{padding:30px 30px 26px;box-shadow:0 10px 34px rgba(33,27,21,.07),inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft)}
+  .contact-plate a.mail{padding:15px 18px;box-shadow:none}
+  footer{padding:46px 0 52px}
+  @media(max-width:1180px){#flip .demo-layout{grid-template-columns:165px minmax(0,1fr) 190px;gap:20px;width:min(1160px,calc(100vw - 40px));margin-left:0}}
+  @media(max-width:1100px){#flip .demo-layout{grid-template-columns:150px minmax(0,1fr) 170px;gap:18px}}
+  @media(max-width:900px){
+    .hero{padding:44px 0 52px}
+    section{padding:60px 0}
+    #flip{padding-top:52px}
+    #flip .demo-layout{grid-template-columns:1fr;gap:14px;width:100%;left:auto;transform:none}
+    .intro-card,.proof-intro-card{margin-bottom:32px}
+  }
+  @media(max-width:680px){
+    .wrap{padding:0 22px}
+    .top .wrap{min-height:64px}
+    .top nav{gap:10px}
+    .hero{padding:36px 0 44px}
+    .hero h1{line-height:1.1;margin-bottom:18px}
+    .selling-points{column-gap:20px;row-gap:11px;margin-top:20px}
+    .hero-cta{margin-top:24px}
+    figure.graph{padding:22px 20px 20px}
+    section{padding:52px 0}
+    .hero-benefits{padding:16px 18px}
+    #flip .win-body{padding:12px 12px 10px}
+    .flip-conv{padding:12px}
+    #flip .chat-msg{max-width:92%}
+    .chat-composer>button{padding:0 16px}
+    .receipts .r,.receipts .r + .r{padding:22px 4px}
+    .runs-table th,.runs-table td{padding-right:12px}
+    .contact-plate{padding:24px 22px 20px}
+  }
+  /* world-class micro finish */
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--oxblood);color:var(--paper)}
+  .hero h1,section h2,.intro-card h2,.contact-plate .next{text-wrap:balance}
+  .hero .sub,.sec-sub,.demo-line,.receipts .note,.contact-steps span{text-wrap:pretty}
+  .receipts .result,.runs-table td,.graph-result .num{font-variant-numeric:tabular-nums lining-nums}
+  .selling-points a{text-underline-offset:3px;text-decoration-thickness:1px}
+  .win-title{letter-spacing:.03em}
+  #flip .flip-rec{letter-spacing:.1em;font-size:.74rem}
+  .chat-msg .who{letter-spacing:.2em}
+  .guide-box b{letter-spacing:.01em}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--oxblood);outline-offset:3px}
+  #flip a:focus-visible,#flip button:focus-visible,#flip input:focus-visible{outline-color:#e8c87a}
+  @media(max-width:680px){#flip .flip-rec{font-size:.68rem;letter-spacing:.06em}}
+  /* cascade rescues: mobile and short-height rules win last */
+  @media(max-height:800px) and (min-width:901px){
+    .top .wrap{min-height:64px}
+    .hero{padding:28px 0 26px}
+    .sane-anim{margin-bottom:10px}
+    .hero h1{font-size:clamp(2.6rem,4vw,3.5rem);margin-bottom:14px}
+    .selling-points{margin-top:14px;row-gap:8px}
+    .hero-cta{margin-top:18px}
+    figure.graph{padding:18px 24px 16px}
+    section{padding:60px 0}
+  }
+  @media(max-width:680px){
+    .brand-tech{letter-spacing:.18em}
+    .top nav{gap:8px}
+    .top nav a.btn{padding:8px 8px}
+    .sane-anim{margin-bottom:2px}
+    .receipts .r,.receipts .r + .r{padding:22px 18px}
+    #flip .title-q .bits-seg button{min-height:32px;padding:7px 10px}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -781,7 +911,7 @@
         <div class="name"><span class="label">SANE</span></div>
       </div>
       <p class="graph-result"><span class="cell"><span class="num">96.79%</span><span class="cap">smaller</span></span><span class="divider" aria-hidden="true"></span><span class="cell"><span class="num">31×</span><span class="cap">smaller</span></span></p>
-    <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">* Certified Exact means nothing was changed to make it small: 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979).</p></figure>
+    <p class="graph-foot">* Certified Exact means nothing was changed to make it small: 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979).</p></figure>
 
   </div>
 </div>
@@ -845,11 +975,11 @@
         <p class="note">The chart model in derived SANE form, sealed and checked. A size receipt, separate from Bolt exactness.</p>
       </div>
     </div>
-    <h3 style="margin-top:34px">Where Bolt runs</h3>
-    <table style="width:100%;border-collapse:collapse;margin-top:12px">
-      <tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Device</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">What happened</th></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Ordinary gaming card (RTX 2070 Super)</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt answers at home, offline, with no cloud involved.</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Phone processor test</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt checked out and answered.</td></tr>
+    <h3 class="proof-runs">Where Bolt runs</h3>
+    <table class="runs-table">
+      <tr><th>Device</th><th>What happened</th></tr>
+      <tr><td>Ordinary gaming card (RTX 2070 Super)</td><td>Bolt answers at home, offline, with no cloud involved.</td></tr>
+      <tr><td>Phone processor test</td><td>Bolt checked out and answered.</td></tr>
     </table>
     <p class="hero-benefits key-card patent">Two provisional patents filed, 2026. <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">See Bolt for yourself</a>.</p>
   </div>
