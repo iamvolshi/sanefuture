@@ -6,18 +6,18 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SANE Technologies</title>
-<meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB with nothing changed.">
+<meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SANE Technologies">
 <meta property="og:title" content="SANE Technologies">
-<meta property="og:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB with nothing changed.">
+<meta property="og:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta property="og:url" content="https://sanefuture.tech/">
 <meta property="og:image" content="https://sanefuture.tech/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SANE Technologies">
-<meta name="twitter:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB with nothing changed.">
+<meta name="twitter:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta name="twitter:image" content="https://sanefuture.tech/og-card.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -264,7 +264,7 @@
   .pub-cite .pub-title a:focus-visible,.pub-doi a:focus-visible{outline:2px solid var(--oxblood);outline-offset:3px}
   @media(max-width:820px){.pub-head{display:none}.pub-index li{grid-template-columns:44px minmax(0,1fr);gap:14px}.pub-doi{grid-column:2;text-align:left;font-size:.74rem}}
   @media(max-width:760px){.top nav{gap:14px}.top nav a{font-size:.72rem}.top nav a.btn{padding:8px 10px}}
-  @media(max-width:560px){.brand-tech{display:none}.brand-sane{font-size:1.25rem}.top nav{gap:10px}.top nav a[href="#flip"],.top nav a[href="#proof"]{display:none}.top nav a.btn{padding:8px 10px}}
+  @media(max-width:560px){.brand-tech{display:none}.brand-sane{font-size:1.25rem}.top nav{gap:8px}.top nav a{font-size:.62rem}.top nav a.btn{padding:8px 8px}}
   footer{padding:34px 0 48px}
   footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:.92rem}
   footer .fbrand{font-family:var(--serif);font-weight:700;letter-spacing:.2em;color:var(--ink)}
@@ -414,7 +414,7 @@
   .brand{align-items:center;text-align:center}
   .receipts .r{padding:28px}.receipts .r + .r{padding-left:28px}
   @media(max-width:900px){.hero-copy{max-width:700px}}
-  @media(max-width:720px){.top nav a[href="#flip"],.top nav a[href="#proof"]{display:none}}
+  @media(max-width:720px){.top nav{gap:10px}}
   @media(max-width:680px){.brand-sane{font-size:1.3rem}figure.graph{padding:22px 18px}.receipts .r,.receipts .r + .r{padding:22px 20px}.catalog{display:table;overflow:visible;white-space:normal}}
   @media(max-width:430px){.bar-col,.bar-names .name{width:88px}.bar{width:64px}.chart,.bar-names{gap:34px;padding-left:0;padding-right:0}.hero-cta a{padding:12px 8px;font-size:.72rem;letter-spacing:.09em;text-align:center}.hero h1{font-size:clamp(2.55rem,12.5vw,3.15rem)}}
 
@@ -601,7 +601,7 @@
   }
   .sane-anim .w{display:inline-flex;white-space:nowrap;margin-right:.34em;transition:margin-right .9s ease}
   .sane-anim .w .rest{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .9s ease,opacity .7s ease}
-  .sane-anim .hyph{display:inline-block;overflow:hidden;max-width:1em;transition:opacity .5s ease,max-width .9s ease}
+  .sane-anim .hyph{display:inline-block;overflow:hidden;max-width:1em;vertical-align:baseline;transform:translateY(.02em);transition:opacity .5s ease,max-width .9s ease}
   .sane-anim.folded .w{margin-right:.14em}
   .sane-anim.folded .w.gap-after{margin-right:.42em}
   .sane-anim.folded .hyph{opacity:0;max-width:0}
@@ -651,7 +651,7 @@
     width:44px;height:30px;display:inline-flex;align-items:center;justify-content:center;
     font-size:.8rem;color:#d9cff0;border-radius:3px;user-select:none;
   }
-  .win-controls span.close:hover{background:#c42b1c;color:#fff}
+  .win-controls span{pointer-events:none}
   .win-body{padding:18px 20px 16px}
   .flip .label{color:#c9b8e8}
   .flip-rec{color:#e8c87a}
@@ -681,8 +681,9 @@
   #flip .demo-cold-alert{margin:14px 0 0;padding:9px 14px;background:#8f1622;color:#fff;font-weight:700;letter-spacing:.02em;line-height:1.45;border:1px solid #8f1622;border-bottom:0;border-radius:8px 8px 0 0}
   #flip .flip{border-radius:0 0 4px 4px}
   #flip .demo-support{margin:14px 0 0;line-height:1.5}
+.pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
 
 <header class="top">
@@ -713,9 +714,9 @@
     <figure class="graph" aria-labelledby="graph-title">
       <div class="graph-head">
         <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
-        <p>The same model, stored smaller.</p>
+        <p>A big model example, stored smaller.</p>
       </div>
-      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. The same model, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller, 31 times smaller.">
+      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. A big model example, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller, 31 times smaller.">
         <div class="bar-col">
           <div class="bar-value"><span class="big">113.6 GB</span></div>
           <div class="bar dense"></div>
@@ -730,7 +731,7 @@
         <div class="name"><span class="label">SANE</span></div>
       </div>
       <p class="graph-result"><span class="cell"><span class="num">96.79%</span><span class="cap">smaller</span></span><span class="divider" aria-hidden="true"></span><span class="cell"><span class="num">31×</span><span class="cap">smaller</span></span></p>
-      <p class="graph-note">Every value kept in full.</p>
+      <p class="graph-note">Qwen in derived SANE form, sealed and checked. Bolt below is the exact one.</p>
     </figure>
 
   </div>
@@ -740,24 +741,24 @@
   <div class="wrap">
     <div class="hero-benefits intro-card">
       <h2>Try it. Flip it. It answers.</h2>
-      <p class="demo-line"><b>This is a world's first.</b> The entity you are about to experience is not based on any architecture running today. It is 100% new, and it is running right here.</p>
+      <p class="demo-line"><b>This is a world's first.</b> The entity you are about to experience is not based on any architecture running today. It is 100% new, and it is running right here.</p><p class="demo-line"><b>The map:</b> SANE is the technology. Bolt is the model in this demo. Qwen in the chart is the big-model example.</p>
     </div>
     <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so your first question takes about two minutes to wake it. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
     <div class="flip" id="flip-panel">
       <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
       <div class="win-body">
       <div class="flip-head">
-        <span class="label">Live demo</span>
-        <span class="flip-rec">SANE answering live · The product runs on your device</span>
+        <span class="label">Bolt model, SANE form</span>
+        <span class="flip-rec">Ready when you are · Product runs on your device</span>
       </div>
       <div class="flip-conv">
         <div class="chat-log" id="demo-log" aria-live="polite">
           <div class="chat-msg bolt"><span class="who">SANE</span><p class="flip-answer" id="demo-answer">Ask me something.</p></div>
         </div>
         <div class="bits-row">
-          <span class="bits-copy">A world's first: flip 1, 4, 8, or 16 live, same model, no reload. 16-bit is exact.</span>
+          <span class="bits-copy">A world's first: flip live, same model, no reload. Lower is smaller and lighter, and 2-bit is the floor where answers break down. 16-bit is exact.</span>
           <span class="bits-seg" role="group" aria-label="Precision table">
-            <button type="button" data-bits="1">1-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
+            <button type="button" data-bits="2">2-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
           </span>
         </div>
         <div class="chat-composer">
@@ -769,7 +770,7 @@
       <p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p>
       </div>
     </div>
-    <p class="hero-benefits key-card demo-support">Ask a question, flip the number, and ask again. Same model, live. On your device your questions never leave it.</p>
+    <p class="hero-benefits key-card demo-support">Ask a question, flip the number, and ask again. Same Bolt model, live. Lower numbers use a smaller, lighter form and answers get rougher, and at 2-bit they break down. Higher numbers keep more detail, and 16-bit is exact. This demo runs on our computer. On your device, your questions never leave it.</p>
   </div>
 </section>
 
@@ -778,7 +779,7 @@
   <div class="wrap">
     <div class="hero-benefits proof-intro-card">
       <h2>Smaller. Exact. Yours.</h2>
-      <p class="sec-sub">This is why the cloud bill goes away. The model fits on hardware you own, answers in private, and nothing was changed to make it small.</p>
+      <p class="sec-sub">This is why the cloud bill goes away. Bolt fits on hardware you own and answers in private. Bolt is exact. Qwen is the big-model size example.</p>
     </div>
     <div class="receipts">
       <div class="r">
@@ -792,9 +793,9 @@
         <p class="note">Trained small from the start, not crushed down later. It fits places a big model cannot.</p>
       </div>
       <div class="r">
-        <div class="pkg">Big model, small box</div>
+        <div class="pkg">Qwen: big model, small box</div>
         <div class="result">3.65 GB instead of 113.6 GB</div>
-        <p class="note">The big model from the chart at the top, now small enough for hardware you already own.</p>
+        <p class="note">The chart model in derived SANE form, sealed and checked. A size receipt, separate from Bolt exactness.</p>
       </div>
     </div>
     <h3 style="margin-top:34px">Where Bolt runs</h3>
@@ -818,36 +819,30 @@
     <ol class="pub-index">
       <li>
         <span class="pub-ref">[1]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23137455">&ldquo;The Bitemporal Field Law: A Necessity-and-Sufficiency Proof for Two-Timescale Temporal Accretion.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23137455">doi.org/10.5281/zenodo.23137455</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23137455">&ldquo;The Bitemporal Field Law: A Necessity-and-Sufficiency Proof for Two-Timescale Temporal Accretion.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: memory needs two clocks, fast and slow.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23137455">doi.org/10.5281/zenodo.23137455</a></span>
       </li>
       <li>
         <span class="pub-ref">[2]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23139195">&ldquo;The Tritemporal Field Law: K Time, A Third Clock for Memory.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren; Gorden, Bret.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23139195">doi.org/10.5281/zenodo.23139195</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23139195">&ldquo;The Tritemporal Field Law: K Time, A Third Clock for Memory.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">VOLSHi; Hall, Darren; Gorden, Bret.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: K time adds the third clock, when and why.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23139195">doi.org/10.5281/zenodo.23139195</a></span>
       </li>
       <li>
         <span class="pub-ref">[3]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24568539">&ldquo;The Multi-State Neuron: The Knowledge Time Neuron.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24568539">doi.org/10.5281/zenodo.24568539</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24568539">&ldquo;The Multi-State Neuron: The Knowledge Time Neuron.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: one neuron, many states, the number lives in the neuron.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24568539">doi.org/10.5281/zenodo.24568539</a></span>
       </li>
     </ol>
     <h3 class="pub-group">Supporting documents</h3>
     <ol class="pub-index" start="4">
       <li>
         <span class="pub-ref">[4]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23566003">&ldquo;A Candidate Computational Law of Authority-Graded Memory, and an Open Call for Its Independent Re-Derivation.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23566003">doi.org/10.5281/zenodo.23566003</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.23566003">&ldquo;A Candidate Computational Law of Authority-Graded Memory, and an Open Call for Its Independent Re-Derivation.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: not every memory deserves the same trust.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.23566003">doi.org/10.5281/zenodo.23566003</a></span>
       </li>
       <li>
         <span class="pub-ref">[5]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24375624">&ldquo;A Record for Persistent Latent State: Knowledge Time and the Latent Lattice.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24375624">doi.org/10.5281/zenodo.24375624</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24375624">&ldquo;A Record for Persistent Latent State: Knowledge Time and the Latent Lattice.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: a record can hold state that lasts.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24375624">doi.org/10.5281/zenodo.24375624</a></span>
       </li>
       <li>
         <span class="pub-ref">[6]</span>
-        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24501204">&ldquo;KATIE on CoEvoBench: A Record Lets the Gain Compound.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span></span></span>
-        <span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24501204">doi.org/10.5281/zenodo.24501204</a></span>
+        <span class="pub-cite"><span class="pub-title"><a href="https://doi.org/10.5281/zenodo.24501204">&ldquo;KATIE on CoEvoBench: A Record Lets the Gain Compound.&rdquo;</a></span><span class="pub-meta"><span class="pub-author">Hall, Darren.</span> <span class="pub-venue">Zenodo, 2026.</span> <span class="pub-take">Plain takeaway: a good record lets gains compound.</span></span></span><span class="pub-doi"><a href="https://doi.org/10.5281/zenodo.24501204">doi.org/10.5281/zenodo.24501204</a></span>
       </li>
     </ol>
   </div>
@@ -870,8 +865,8 @@
       </div>
       <div class="contact-plate">
         <span class="label">Next step</span>
-        <p class="next">Write one email. We reply with how small SANE makes your model.</p>
-        <p>Send those three lines and VOLSHi replies with a measured answer: how small your model gets, and whether it fits the hardware you named. A direct answer from the founder.</p>
+        <p class="next">Write one email. We reply with the honest next step.</p>
+        <p>Send those three lines. Darren replies directly with whether SANE fits your case, what he would need to measure it, and what happens next. Your model stays yours.</p>
         <a class="mail" href="mailto:info@volshi.com?subject=SANE%20on%20my%20model&amp;body=Model%3A%0AWhere%20it%20must%20run%3A%0AWhat%20it%20costs%20now%3A%0A">info@volshi.com</a>
         <p class="fine">The three lines are already in the email. Fill them in and send.</p>
         <p class="fine"><a href="https://volshi.com/assets/volshi-pitch-deck.pdf">Investors: read the VOLSHi pitch deck (PDF)</a></p>
