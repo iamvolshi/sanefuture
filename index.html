@@ -679,25 +679,28 @@
   #flip .demo-line{margin:0 0 10px;line-height:1.5}
   #flip .demo-cold{margin-bottom:18px}
   /* Darren: cold delay red alert on top of window frame, support underneath */
-  #flip .demo-cold-alert{margin:14px 0 0;padding:9px 14px;background:#8f1622;color:#fff;font-weight:700;letter-spacing:.02em;line-height:1.45;border:1px solid #8f1622;border-bottom:0;border-radius:8px 8px 0 0}
+  #flip .demo-cold-alert{margin:10px 0 0;padding:7px 12px;font-size:.95rem;line-height:1.35;background:#8f1622;color:#fff;font-weight:700;letter-spacing:.02em;border:1px solid #8f1622;border-bottom:0;border-radius:8px 8px 0 0}
   #flip .flip{border-radius:0 0 4px 4px}
   #flip .demo-support{margin:14px 0 0;line-height:1.5}
   /* Darren: asking must not push the box down. Log is fixed height and
      scrolls inside; switches and composer stay anchored under it. */
-  #flip .chat-log{height:min(360px,42vh);min-height:min(360px,42vh);max-height:min(360px,42vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
+  #flip .chat-log{height:min(310px,36vh);min-height:min(310px,36vh);max-height:min(310px,36vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
   #flip .chat-log::-webkit-scrollbar{width:8px}
   #flip .chat-log::-webkit-scrollbar-track{background:#221838}
   #flip .chat-log::-webkit-scrollbar-thumb{background:#6b529e;border-radius:4px}
   #flip .chat-msg{flex:0 0 auto}
   #flip .chat-log .flip-answer{min-height:0}
   #flip .flip-note{min-height:1.5em}
-  @media(max-width:560px){#flip .chat-log{height:300px;min-height:300px;max-height:300px}}
+  @media(max-width:560px){#flip .chat-log{height:min(280px,36vh);min-height:min(280px,36vh);max-height:min(280px,36vh)}#flip .bits-row{font-size:.68rem;gap:5px}#flip .bits-seg button{font-size:.66rem;padding:2px 5px}}
   /* Darren: explanation as speech bubble right of chat, stack phone */
-  #flip .demo-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  #flip .demo-layout{display:grid;grid-template-columns:minmax(0,710px) 330px;gap:48px;align-items:start;justify-content:space-between;width:calc(100% + 90px);max-width:calc(100vw - 40px);margin-left:-30px}
+  #flip .win-body{padding:12px 16px 10px}
+  #flip .bits-row{margin:6px 0 6px}
+  @media(max-width:1180px){#flip .demo-layout{grid-template-columns:minmax(0,1fr) 290px;gap:28px;width:100%;margin-left:0}}
   #flip .demo-main{min-width:0}
   #flip .demo-support{position:relative;margin:54px 0 0;max-width:none;padding:18px 20px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.55}
   #flip .demo-support:before{content:"";position:absolute;left:-11px;top:42px;width:18px;height:18px;background:var(--paper);border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule);transform:rotate(45deg)}
-  @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}}
+  @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
@@ -768,7 +771,7 @@
       </div>
       <div class="flip-conv">
         <div class="bits-row">
-          <span class="bits-copy">Flip live. Lower is lighter, 2-bit breaks down, 16-bit exact.</span>
+          <span class="bits-copy">Flip live. 2-bit breaks, 16-bit exact.</span>
           <span class="bits-seg" role="group" aria-label="Precision table">
             <button type="button" data-bits="2">2-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
           </span>
