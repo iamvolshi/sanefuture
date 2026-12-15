@@ -342,10 +342,10 @@
   .chat-msg.user .who{color:#f3d9c8}
   .chat-msg.bolt{align-self:flex-start;background:#fffdf7}
   .chat-msg p{margin:0}
-  .bits-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.9rem}
+  .bits-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.78rem}
   .bits-copy{font-weight:700}
   .bits-seg{display:inline-flex;border:1px solid var(--oxblood)}
-  .bits-seg button{font:inherit;font-size:.85rem;background:transparent;color:inherit;border:0;border-right:1px solid var(--oxblood);padding:4px 10px;cursor:pointer}
+  .bits-seg button{font:inherit;font-size:.72rem;background:transparent;color:inherit;border:0;border-right:1px solid var(--oxblood);padding:2px 7px;cursor:pointer;line-height:1.2}
   .bits-seg button:last-child{border-right:0}
   .bits-seg button.on{background:var(--oxblood);color:#f3d98b;box-shadow:inset 0 -2px 0 var(--gold-rule);font-weight:700}
   .chat-composer{display:flex;gap:10px;margin-top:8px}
@@ -771,7 +771,7 @@
           <div class="chat-msg bolt"><span class="who">SANE</span><p class="flip-answer" id="demo-answer">Ask me something.</p></div>
         </div>
         <div class="bits-row">
-          <span class="bits-copy">A world's first: flip live, same model, no reload. Lower is smaller and lighter, and 2-bit is the floor where answers break down. 16-bit is exact.</span>
+          <span class="bits-copy">Flip live. Lower is lighter, 2-bit breaks down, 16-bit exact.</span>
           <span class="bits-seg" role="group" aria-label="Precision table">
             <button type="button" data-bits="2">2-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
           </span>
