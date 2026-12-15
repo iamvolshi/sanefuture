@@ -334,6 +334,19 @@
   .flip-stats .v{font-family:var(--serif);font-weight:700;font-size:1rem}
   .flip-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
   @media(max-width:760px){.flip-stats{grid-template-columns:repeat(2,1fr)}}
+  .chat-log{display:flex;flex-direction:column;gap:14px;min-height:180px}
+  .chat-msg{max-width:78%;padding:12px 16px;border:1px solid var(--rule-soft);line-height:1.55}
+  .chat-msg .who{margin-bottom:4px}
+  .chat-msg.user{align-self:flex-end;background:var(--oxblood);color:#fff8ec;border-color:var(--oxblood)}
+  .chat-msg.user .who{color:#f3d9c8}
+  .chat-msg.bolt{align-self:flex-start;background:#fffdf7}
+  .chat-msg p{margin:0}
+  .chat-composer{display:flex;gap:10px;margin-top:16px}
+  .chat-composer input{flex:1;min-width:0;font:inherit;background:#fffdf7;border:1px solid var(--oxblood);color:inherit;padding:13px 16px;box-sizing:border-box;border-radius:999px}
+  .chat-composer button{flex:0 0 auto;border-radius:999px;padding:0 22px;background:var(--oxblood);color:#fff8ec;border:1px solid var(--oxblood);font:inherit;font-weight:700;cursor:pointer}
+  .chat-composer button:disabled{opacity:.55;cursor:wait}
+  @media(max-width:640px){.chat-msg{max-width:92%}.chat-composer button{padding:0 16px}}
+
 
   /* million-dollar polish rounds */
   body{background:linear-gradient(180deg,#f7f1e2 0,#f1e8d5 520px,#efe4cd 100%)}
@@ -608,11 +621,14 @@
         <span class="flip-rec">Bolt answering · Hosted for judging · Product runs local</span>
       </div>
       <div class="flip-conv">
-        <span class="who">You</span>
-        <p class="flip-prompt"><label for="demo-q" style="display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b6257);margin-bottom:6px">Type your question</label><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask Bolt anything..." style="width:100%;font:inherit;background:#fffdf7;border:1px solid var(--oxblood,#5c1a1a);color:inherit;padding:12px 14px;box-sizing:border-box" aria-label="Your question"></p>
-        <button type="button" class="flip-btn on" id="demo-ask" style="margin:8px 0"><span class="fb-n">Ask Bolt</span></button>
-        <span class="who">Bolt</span>
-        <p class="flip-answer" id="demo-answer">Press Ask Bolt. First wake takes about two minutes while the model loads; after that it starts answering in seconds.</p>
+        <div class="chat-log" id="demo-log" aria-live="polite">
+          <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something. First wake takes about two minutes while the model loads; after that I answer in seconds.</p></div>
+        </div>
+        <div class="chat-composer">
+          <label for="demo-q" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
+          <input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask Bolt anything..." aria-label="Your question">
+          <button type="button" id="demo-ask">Ask Bolt</button>
+        </div>
       </div>
       <p class="flip-note" id="demo-status" aria-live="polite">Hosted judging demo, rate limited. The product itself runs on your phone, 100% private, offline, no cloud bills.</p>
     </div>
@@ -736,7 +752,7 @@
   var ENDPOINT="https://volshi-com--sane-demo-proxy-proxy.us-east.modal.run";
   var HEADERS={"Content-Type":"application/json"};
   var q=document.getElementById('demo-q'), btn=document.getElementById('demo-ask');
-  var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status');
+  var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
   async function waitReady(){
     var started=Date.now(), stage="starting";
@@ -764,7 +780,7 @@
   q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   btn.addEventListener('click', async function(){
     var prompt=q.value.trim(); if(!prompt) return;
-    btn.disabled=true; ans.textContent="";
+    btn.disabled=true; var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking Bolt...";
     try{
       if(!(await waitReady())){ ans.textContent="Bolt did not wake in time. Try again in a minute."; return; }
       setStatus("Bolt is answering live.");
