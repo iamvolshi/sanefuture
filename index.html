@@ -624,9 +624,13 @@
   @media(max-width:680px){.sane-anim{min-height:4.05em}}
   .claims-card{max-width:72ch;margin:0 0 18px}
   .claims-card b{font-family:var(--serif);font-size:1.25rem}
-  .proof-intro-card{max-width:72ch;margin:0 0 34px}
-  .proof-intro-card h2{margin:0 0 10px}
-  .proof-intro-card .sec-sub{margin:0}
+  .intro-card,.proof-intro-card{max-width:72ch;margin:0 0 34px}
+  .intro-card h2,.proof-intro-card h2{margin:0 0 10px}
+  .intro-card .sec-sub,.proof-intro-card .sec-sub{margin:0}
+  .intro-card .label{margin:0 0 10px}
+  .intro-card p{margin:0}
+  .key-card{max-width:72ch}
+  #flip .intro-card{margin-bottom:18px}
 
   /* fake Windows window around the demo: GOOSE-tinted, alive, separate from page */
   .flip{
@@ -734,8 +738,10 @@
 
 <section id="flip">
   <div class="wrap">
-    <h2>Try it. Flip it. It answers.</h2>
-    <p class="hero-benefits claims-card demo-line"><b>World's first. Revolutionary. 100% new.</b> Not based on any architecture running today. Operational, right here.</p>
+    <div class="hero-benefits intro-card">
+      <h2>Try it. Flip it. It answers.</h2>
+      <p class="demo-line"><b>World's first. Revolutionary. 100% new.</b> Not based on any architecture running today. Operational, right here.</p>
+    </div>
     <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so your first question takes about two minutes to wake it. After that, answers come in seconds.</p>
     <div class="flip" id="flip-panel">
       <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">Bolt &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
@@ -763,7 +769,7 @@
       <p class="flip-note" id="demo-status" aria-live="polite">Demo copy hosted for judging, rate limited. Product runs on your device: private, offline, no cloud bills.</p>
       </div>
     </div>
-    <p class="sec-sub demo-support">Ask. Flip 1, 4, 8, 16. Ask again. Same model, live. Product: private, offline, no cloud bill.</p>
+    <p class="hero-benefits key-card demo-support">Ask. Flip 1, 4, 8, 16. Ask again. Same model, live. Product: private, offline, no cloud bill.</p>
   </div>
 </section>
 
@@ -797,14 +803,16 @@
       <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Ordinary gaming card (RTX 2070 Super)</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt answers at home, offline. No cloud helping.</td></tr>
       <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Phone processor test</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt checked out and answered. A real phone is next.</td></tr>
     </table>
-    <p class="patent">Two provisional patents filed, 2026. See Bolt yourself: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>.</p>
+    <p class="hero-benefits key-card patent">Two provisional patents filed, 2026. See Bolt yourself: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>.</p>
   </div>
 </section>
 
 <section id="research">
   <div class="wrap">
-    <h2>Research</h2>
-    <p class="sec-sub">The published record behind SANE Technologies, in hierarchical order: the foundation first, supporting documents after.</p>
+    <div class="hero-benefits intro-card">
+      <h2>Research</h2>
+      <p class="sec-sub">The published record behind SANE Technologies, in hierarchical order: the foundation first, supporting documents after.</p>
+    </div>
     <div class="pub-head" aria-hidden="true"><span>Ref</span><span>Citation</span><span>DOI</span></div>
     <h3 class="pub-group">Foundation</h3>
     <ol class="pub-index">
@@ -849,9 +857,11 @@
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <p class="label">Contact · SANE by VOLSHi</p>
-        <h2>Put SANE on your model.</h2>
-        <p class="sec-sub">Your model, your hardware, your problem. One email starts it. Tell us three things:</p>
+        <div class="hero-benefits intro-card">
+          <p class="label">Contact · SANE by VOLSHi</p>
+          <h2>Put SANE on your model.</h2>
+          <p class="sec-sub">Your model, your hardware, your problem. One email starts it. Tell us three things:</p>
+        </div>
         <ol class="contact-steps">
           <li><span class="n">01</span><div><strong>The model</strong><span>Which model you run today, and how big it is.</span></div></li>
           <li><span class="n">02</span><div><strong>Where it must run</strong><span>Phone, laptop, edge box, or your own servers.</span></div></li>
