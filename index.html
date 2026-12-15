@@ -670,6 +670,10 @@
   #flip h2{margin-bottom:14px}
   #flip .demo-line{margin:0 0 10px;line-height:1.5}
   #flip .demo-cold{margin-bottom:18px}
+  /* Darren: cold delay red alert on top of window frame, support underneath */
+  #flip .demo-cold-alert{margin:14px 0 0;padding:9px 14px;background:#8f1622;color:#fff;font-weight:700;letter-spacing:.02em;line-height:1.45;border:1px solid #8f1622;border-bottom:0;border-radius:8px 8px 0 0}
+  #flip .flip{border-radius:0 0 4px 4px}
+  #flip .demo-support{margin:14px 0 0;line-height:1.5}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -729,9 +733,7 @@
   <div class="wrap">
     <h2>Try it. Flip it. It answers.</h2>
     <p class="hero-benefits claims-card demo-line"><b>World's first. Revolutionary. 100% new.</b> Not based on any architecture running today. Operational, right here.</p>
-    <p class="sec-sub demo-line">Ask. Flip 1, 4, 8, 16. Ask again. Same model, live. Product: private, offline, no cloud bill.</p>
-    <p class="sec-sub demo-line demo-cold">Demo sleeps to save energy. First question wakes it, about two minutes. Then seconds.</p>
-
+    <p class="demo-cold-alert" role="note">Demo sleeps to save energy. First question wakes it, about two minutes. Then seconds.</p>
     <div class="flip" id="flip-panel">
       <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">Bolt &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
       <div class="win-body">
@@ -758,6 +760,7 @@
       <p class="flip-note" id="demo-status" aria-live="polite">Demo copy hosted for judging, rate limited. Product runs on your device: private, offline, no cloud bills.</p>
       </div>
     </div>
+    <p class="sec-sub demo-support">Ask. Flip 1, 4, 8, 16. Ask again. Same model, live. Product: private, offline, no cloud bill.</p>
   </div>
 </section>
 
