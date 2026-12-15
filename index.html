@@ -987,9 +987,11 @@
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
       var reader=r.body.getReader(), dec=new TextDecoder(), buf="", raw="";
       function render(){
+        var pinned=log.scrollHeight-log.scrollTop-log.clientHeight<90;
         var h=raw.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
         h=h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
         ans.innerHTML=h.replace(/\n/g,"<br>");
+        if(pinned) scrollLog();
       }
       while(true){
         var chunk=await reader.read(); if(chunk.done) break;
@@ -1011,7 +1013,7 @@
     }catch(e){
       if(stopped||(e&&e.name==='AbortError')){ if(!ans.textContent||ans.textContent==="Waking SANE...") ans.textContent="Stopped."; setStatus("Stopped."); }
       else ans.textContent="Could not reach the demo. Try again in a minute.";
-    }finally{ btn.disabled=false; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
+    }finally{ asking=false; btn.disabled=false; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; scrollLog(); }
   });
 })();
 </script>
