@@ -574,6 +574,24 @@
   .hero-cta{margin-top:18px}
   figure.graph{margin-top:34px}
   @media(max-width:900px){figure.graph{margin-top:0}}
+
+  /* hero overflow fix: grid items may shrink below min-content, chart caps at column */
+  .hero-copy{min-width:0;max-width:100%}
+  figure.graph{width:min(384px,100%);min-width:0}
+  .hero-cta{flex-wrap:wrap;max-width:100%}
+  .hero-cta a{max-width:100%}
+  .selling-points li{min-width:0;overflow-wrap:break-word}
+  .hero-proof{overflow-wrap:anywhere}
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .hero-copy{max-width:100%}
+    figure.graph{justify-self:start}
+  }
+  @media(max-width:680px){
+    .hero h1{font-size:clamp(2.35rem,11vw,3.15rem);overflow-wrap:break-word}
+    .eyebrow{letter-spacing:.1em;overflow-wrap:break-word}
+    .hero .sub,.hero-benefits,.hero-proof{max-width:100%}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
