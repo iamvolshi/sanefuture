@@ -562,6 +562,18 @@
     .graph-result .num{font-size:1.85rem}
     .graph-result .divider{height:36px}
   }
+  /* hero layout fix: chart top aligned, bullets above fold */
+  .hero{padding:30px 0 32px}
+  .hero .wrap{align-items:start}
+  .eyebrow{margin-bottom:12px}
+  .hero h1{font-size:clamp(2.8rem,4.2vw,3.8rem);margin-bottom:16px}
+  .hero .sub{line-height:1.55}
+  .hero-benefits{margin-top:12px;padding:10px 14px;font-size:.99rem;line-height:1.55}
+  .hero-proof{margin-top:14px;padding-top:10px;line-height:1.55}
+  .selling-points{margin-top:16px;row-gap:9px}
+  .hero-cta{margin-top:18px}
+  figure.graph{margin-top:34px}
+  @media(max-width:900px){figure.graph{margin-top:0}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -579,7 +591,6 @@
       <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Your AI stops renting the cloud. It runs on hardware you already own, sips power instead of guzzling it, and answers right where you are.</p>
-      <p class="hero-benefits"><b>You are not talking to another copy of the same AI.</b> This is a new architecture, a world's first architecture, actually running. That is why it can flip precision live, run on your hardware, and stop renting the cloud.</p>
       <p class="hero-benefits">Pay for electricity, not cloud time. Keep the hardware you have, or buy smaller. Work anywhere, even offline. Your questions and your data stay yours.</p>
       <p class="hero-proof"><b>Certified Exact:</b> 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979). Two provisional patents filed, 2026.</p>
       <ul class="selling-points" aria-label="Selling points">
@@ -626,7 +637,7 @@
 <section id="flip">
   <div class="wrap">
     <h2>Try it. Flip it. It answers.</h2>
-    <p class="sec-sub">You are talking to a new kind of AI architecture, not the architecture the big cloud models run on. A world's first, operational, right here. Bit flipping is a world's first because the architecture makes it possible.</p>
+    <p class="hero-benefits" style="max-width:72ch;margin:0 0 18px"><b>You are not talking to normal AI.</b> This is a new architecture, a world's first architecture, actually running. Not the architecture the big cloud models run on. That is why it can flip precision live, right here.</p>
     <p class="sec-sub">Ask Bolt a question, then flip between 1, 4, 8, and 16-bit and ask again. Same model, live. The real product runs private and offline on your own device, with no cloud bill.</p>
     <p class="sec-sub">This demo sleeps when nobody is using it, to save energy and money. Your first question wakes it, about two minutes, then answers come in seconds.</p>
 
