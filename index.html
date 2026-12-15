@@ -692,6 +692,12 @@
   #flip .chat-log .flip-answer{min-height:0}
   #flip .flip-note{min-height:1.5em}
   @media(max-width:560px){#flip .chat-log{height:300px;min-height:300px;max-height:300px}}
+  /* Darren: explanation as speech bubble right of chat, stack phone */
+  #flip .demo-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  #flip .demo-main{min-width:0}
+  #flip .demo-support{position:relative;margin:54px 0 0;max-width:none;padding:18px 20px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.55}
+  #flip .demo-support:before{content:"";position:absolute;left:-11px;top:42px;width:18px;height:18px;background:var(--paper);border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule);transform:rotate(45deg)}
+  @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
@@ -751,6 +757,7 @@
       <h2>A completely new architecture. A completely new AI.</h2>
       <p class="demo-line"><b>The first model of its kind.</b> Real-time precision changes, same model, no reload. With SANE Technologies, models shrink 45% to 99% depending on size, and run where they never fit before: older graphics cards, phones, and other edge devices.</p><p class="demo-line">Smaller. Faster. Stronger. SANE.r 😉</p>
     </div>
+    <div class="demo-layout"><div class="demo-main">
     <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so it starts waking when you reach it here. Your first question may still take about two minutes. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
     <div class="flip" id="flip-panel">
       <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
@@ -778,7 +785,9 @@
       <p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p>
       </div>
     </div>
+    </div>
     <p class="hero-benefits key-card demo-support">Ask a question, flip the number, and ask again. Same Bolt model, live. Lower numbers use a smaller, lighter form and answers get rougher, and at 2-bit they break down. Higher numbers keep more detail, and 16-bit is exact. This demo runs on our computer. On your device, your questions never leave it.</p>
+    </div>
   </div>
 </section>
 
