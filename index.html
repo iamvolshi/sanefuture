@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="quality-1">
+<meta name="sane-build" content="defects-1">
 <title>SANE Technologies</title>
 <meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta property="og:type" content="website">
@@ -257,8 +257,8 @@
   .pub-cite .pub-title a{color:inherit;text-decoration:none}
   .pub-cite .pub-title a:hover{color:var(--oxblood);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   .pub-cite .pub-meta{display:block;margin-top:10px;font-size:.94rem;line-height:1.45}
-  .pub-cite .pub-author{font-family:var(--sans);font-size:.86rem;font-weight:500;color:var(--muted);margin-right:14px}
-  .pub-cite .pub-venue{font-style:italic;white-space:nowrap;margin-left:2px;font-size:.98rem}
+  .pub-cite .pub-author{font-family:var(--sans);font-size:.86rem;font-weight:500;color:var(--muted);margin-right:0}
+  .pub-cite .pub-venue{font-style:italic;white-space:nowrap;margin-left:0;font-size:.98rem}
   .pub-doi{font-family:var(--mono);font-size:.78rem;line-height:1.5;text-align:left;word-break:break-all}
   .pub-doi a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
   .pub-doi a:hover{color:var(--oxblood);border-bottom-color:var(--oxblood)}
@@ -547,6 +547,8 @@
   }
   .contact-plate a.mail:hover{background:var(--ink)}
   .contact-plate .fine{font-size:.86rem;margin:16px 0 0;text-align:center}
+  .contact-plate .fine a{color:var(--oxblood);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold-rule);text-underline-offset:3px}
+  .contact-plate .fine a:hover{color:var(--oxblood-2)}
   @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.contact-plate{max-width:420px}}
   @media(max-height:800px) and (min-width:901px){
     .hero{padding:26px 0 24px}
@@ -749,7 +751,8 @@
   .hero{padding:58px 0 64px;background:radial-gradient(760px 430px at 84% 10%,rgba(168,132,44,.11),transparent 66%)}
   .hero .wrap{row-gap:16px}
   .sane-anim{letter-spacing:.005em;margin-bottom:16px}
-  .sane-anim .hyph{transform:none;vertical-align:baseline;margin:0 .015em}
+  .sane-anim .hyph{transform:none;vertical-align:baseline;margin:0 .015em;overflow:visible}
+  .sane-anim.folded .hyph{overflow:hidden}
   .hero h1{line-height:1.07;letter-spacing:-.012em;margin-bottom:22px}
   .hero .sub{max-width:52ch;line-height:1.68}
   .selling-points{margin-top:24px;row-gap:12px;column-gap:32px}
