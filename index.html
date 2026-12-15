@@ -744,15 +744,15 @@
     </div>
     <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so your first question takes about two minutes to wake it. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
     <div class="flip" id="flip-panel">
-      <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">Bolt &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
+      <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
       <div class="win-body">
       <div class="flip-head">
         <span class="label">Live demo</span>
-        <span class="flip-rec">Bolt answering live · The product runs on your device</span>
+        <span class="flip-rec">SANE answering live · The product runs on your device</span>
       </div>
       <div class="flip-conv">
         <div class="chat-log" id="demo-log" aria-live="polite">
-          <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something.</p></div>
+          <div class="chat-msg bolt"><span class="who">SANE</span><p class="flip-answer" id="demo-answer">Ask me something.</p></div>
         </div>
         <div class="bits-row">
           <span class="bits-copy">A world's first: flip 1, 4, 8, or 16 live, same model, no reload. 16-bit is exact.</span>
@@ -762,8 +762,8 @@
         </div>
         <div class="chat-composer">
           <label for="demo-q" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
-          <span class="composer-field"><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask Bolt anything..." aria-label="Your question"><button type="button" id="demo-stop" class="stop-btn" aria-label="Stop answering" title="Stop"><span></span></button></span>
-          <button type="button" id="demo-ask">Ask Bolt</button>
+          <span class="composer-field"><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask SANE anything..." aria-label="Your question"><button type="button" id="demo-stop" class="stop-btn" aria-label="Stop answering" title="Stop"><span></span></button></span>
+          <button type="button" id="demo-ask">Ask SANE</button>
         </div>
       </div>
       <p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p>
@@ -896,7 +896,7 @@
   var currentCtl=null, stopped=false, currentGen=null, wakeTicker=null;
   stopBtn.addEventListener('click',function(){ stopped=true; if(wakeTicker){clearInterval(wakeTicker); wakeTicker=null;} if(currentGen){ fetch(ENDPOINT+"/stop",{method:"POST",headers:HEADERS,keepalive:true,body:JSON.stringify({generation_id:currentGen})}).catch(function(){}); } if(currentCtl) currentCtl.abort(); setStatus('Stopped.'); });
   var tableBits=8;
-  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); setStatus('Precision table: '+tableBits+'-bit. Ask Bolt to flip live.'); }); });
+  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); setStatus('Precision table: '+tableBits+'-bit. Ask SANE to flip live.'); }); });
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
   async function waitReady(){
@@ -928,10 +928,10 @@
   q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   btn.addEventListener('click', async function(){
     var prompt=q.value.trim(); if(!prompt) return;
-    btn.disabled=true; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show'); var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking Bolt...";
+    btn.disabled=true; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show'); var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking SANE...";
     try{
-      if(!(await waitReady())){ if(stopped){ ans.textContent="Stopped."; setStatus("Stopped."); } else { ans.textContent="Bolt did not wake in time. Try again in a minute."; } return; }
-      setStatus("Bolt is answering live at "+tableBits+"-bit.");
+      if(!(await waitReady())){ if(stopped){ ans.textContent="Stopped."; setStatus("Stopped."); } else { ans.textContent="SANE did not wake in time. Try again in a minute."; } return; }
+      setStatus("SANE is answering live at "+tableBits+"-bit.");
       currentCtl=new AbortController();
       var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,signal:currentCtl.signal,body:JSON.stringify({prompt:prompt,max_new_tokens:384,table_bits:tableBits,generation_id:currentGen})});
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
@@ -953,13 +953,13 @@
           }
           if(ev==="token"&&data){ try{ raw+=JSON.parse(data).text; render(); }catch(e){} }
           if(ev==="error"&&data){ try{ ans.textContent=JSON.parse(data).message||"Demo error. Try again."; }catch(e){} }
-          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by Bolt at "+(d.table_bits||tableBits)+"-bit, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s here. The product runs on your device."); } else { setStatus("Bolt finished. The product runs on your device."); } }catch(e){} }
+          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by SANE at "+(d.table_bits||tableBits)+"-bit, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s here. The product runs on your device."); } else { setStatus("SANE finished. The product runs on your device."); } }catch(e){} }
         }
       }
       if(stopped){ if(!raw) ans.textContent="Stopped."; setStatus("Stopped."); }
       else if(!raw) ans.textContent="No answer came back. Try again.";
     }catch(e){
-      if(stopped||(e&&e.name==='AbortError')){ if(!ans.textContent||ans.textContent==="Waking Bolt...") ans.textContent="Stopped."; setStatus("Stopped."); }
+      if(stopped||(e&&e.name==='AbortError')){ if(!ans.textContent||ans.textContent==="Waking SANE...") ans.textContent="Stopped."; setStatus("Stopped."); }
       else ans.textContent="Could not reach the demo. Try again in a minute.";
     }finally{ btn.disabled=false; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
   });
