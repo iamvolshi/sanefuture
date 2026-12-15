@@ -63,7 +63,7 @@
   }
 
   /* letterhead */
-  .top{border-bottom:1px solid var(--rule)}
+  .top{border-bottom:2px solid var(--oxblood);box-shadow:0 1px 0 var(--gold-rule)}
   .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;padding-top:8px;padding-bottom:8px}
   .brand{display:flex;flex-direction:column;line-height:1.15}
   .brand-sane{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.22em}
@@ -123,7 +123,7 @@
   }
 
   section[id]{scroll-margin-top:84px}
-  section{padding:52px 0;border-bottom:1px solid var(--rule)}
+  section{padding:52px 0;border-bottom:1px solid var(--rule);box-shadow:inset 0 1px 0 rgba(184,148,74,.35)}
   section h2{
     font-family:var(--serif);font-weight:600;
     font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 10px;
@@ -144,7 +144,7 @@
     color:var(--muted);font-size:1rem;font-weight:400;line-height:1.5;
   }
   .selling-points li{padding-left:.15em}
-  .selling-points li::marker{color:var(--faint);font-size:.82em}
+  .selling-points li::marker{color:var(--gold);font-size:.82em}
 
   /* receipts strip */
   .distinguish{
@@ -314,7 +314,7 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   /* table flip demo */
-  .flip{border:1px solid var(--ink-2);background:var(--paper-2);padding:14px 16px;margin-top:8px;max-width:640px}
+  .flip{border:1px solid var(--ink-2);border-top:3px solid var(--gold-rule);box-shadow:inset 0 1px 0 var(--oxblood);background:var(--paper-2);padding:14px 16px;margin-top:8px;max-width:640px}
   .flip-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
   .flip-rec{font-family:var(--mono);font-size:.8rem;color:var(--oxblood);letter-spacing:.08em;text-transform:uppercase}
   .flip-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -341,8 +341,18 @@
   .chat-msg.user .who{color:#f3d9c8}
   .chat-msg.bolt{align-self:flex-start;background:#fffdf7}
   .chat-msg p{margin:0}
+  .bits-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+  .bits-copy{font-weight:700}
+  .bits-seg{display:inline-flex;border:1px solid var(--oxblood)}
+  .bits-seg button{font:inherit;background:transparent;color:inherit;border:0;border-right:1px solid var(--oxblood);padding:8px 14px;cursor:pointer}
+  .bits-seg button:last-child{border-right:0}
+  .bits-seg button.on{background:var(--oxblood);color:#f3d98b;box-shadow:inset 0 -2px 0 var(--gold-rule);font-weight:700}
   .chat-composer{display:flex;gap:10px;margin-top:16px}
-  .chat-composer input{flex:1;min-width:0;font:inherit;background:#fffdf7;border:1px solid var(--oxblood);color:inherit;padding:13px 16px;box-sizing:border-box;border-radius:999px}
+  .composer-field{position:relative;flex:1;min-width:0}
+  .chat-composer input{width:100%;font:inherit;background:#fffdf7;border:1px solid var(--oxblood);color:inherit;padding:13px 52px 13px 16px;box-sizing:border-box;border-radius:999px}
+  .chat-composer .stop-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:transparent;border:2px solid var(--oxblood);display:none;align-items:center;justify-content:center;cursor:pointer}
+  .chat-composer .stop-btn.show{display:inline-flex}
+  .chat-composer .stop-btn span{display:block;width:11px;height:11px;background:var(--oxblood)}
   .chat-composer button{flex:0 0 auto;border-radius:999px;padding:0 22px;background:var(--oxblood);color:#fff8ec;border:1px solid var(--oxblood);font:inherit;font-weight:700;cursor:pointer}
   .chat-composer button:disabled{opacity:.55;cursor:wait}
   @media(max-width:640px){.chat-msg{max-width:92%}.chat-composer button{padding:0 16px}}
@@ -357,9 +367,9 @@
   .hero .wrap{gap:clamp(48px,6vw,84px)}
   .hero h1{font-size:clamp(3.4rem,6.4vw,5.35rem);line-height:1.02;letter-spacing:-.015em;margin-bottom:34px}
   .hero .sub{font-size:1.16rem;line-height:1.75;max-width:54ch}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-  .hero-cta a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s,transform .18s}
-  .hero-cta a.primary{background:var(--oxblood);border-color:var(--oxblood);color:#fff}
+  .hero-cta{display:flex;gap:10px;margin-top:14px}.hero-cta a{padding:7px 14px;font-size:.92rem}
+  .hero-cta a{display:inline-flex;align-items:center;min-height:36px;padding:7px 14px;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s,transform .18s}
+  .hero-cta a.primary{background:var(--oxblood);border-color:var(--oxblood);color:#f3d98b;box-shadow:inset 0 -2px 0 var(--gold-rule)}
   .hero-cta a.secondary{color:var(--ink);background:rgba(251,247,236,.72)}
   .hero-cta a:hover{transform:translateY(-1px);background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .sane-spelled{margin-top:38px;padding-top:20px;border-top:1px solid var(--rule-soft)}
@@ -568,9 +578,8 @@
       <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
-      <p class="hero-proof"><b>Certified Exact means exactness plus provenance: the weights are reproduced exactly, and the package carries the record of where they came from.</b> 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979) in the public Bolt package, checked value by value against the original. It is a claim about the weights, not a promise that every answer is right. <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">Reproduce it: download the public package and check it against the original</a>. Two provisional patents filed, 2026.</p>
-      <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
-    <ul class="selling-points" aria-label="Selling points">
+      <p class="hero-proof"><b>Certified Exact:</b> 5.12 billion weights, 100% accurate, checked against the original. Two provisional patents filed, 2026.</p>
+      <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
         <li>100% private.</li>
         <li>Works offline.</li>
@@ -578,6 +587,7 @@
         <li>Fast, no waiting.</li>
         <li><a href="#proof">Certified Exact.</a></li>
       </ul>
+      <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
     </div>
     <figure class="graph" aria-labelledby="graph-title">
       <div class="graph-head">
@@ -624,9 +634,16 @@
         <div class="chat-log" id="demo-log" aria-live="polite">
           <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something. First wake takes about two minutes while the model loads; after that I answer in seconds.</p></div>
         </div>
+        <div class="bits-row">
+          <span class="bits-copy">A world's first: flip between quantization levels on the fly.</span>
+          <span class="bits-seg" role="group" aria-label="Precision table">
+            <button type="button" data-bits="1">1-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
+          </span>
+          <span>Same model. Flip 1, 4, 8, or 16 live between answers, no reload, no redownload. 16-bit is exact.</span>
+        </div>
         <div class="chat-composer">
           <label for="demo-q" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
-          <input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask Bolt anything..." aria-label="Your question">
+          <span class="composer-field"><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask Bolt anything..." aria-label="Your question"><button type="button" id="demo-stop" class="stop-btn" aria-label="Stop answering" title="Stop"><span></span></button></span>
           <button type="button" id="demo-ask">Ask Bolt</button>
         </div>
       </div>
@@ -749,40 +766,48 @@
 (function(){
   var ENDPOINT="https://volshi-com--sane-demo-proxy-proxy.us-east.modal.run";
   var HEADERS={"Content-Type":"application/json"};
-  var q=document.getElementById('demo-q'), btn=document.getElementById('demo-ask');
+  var q=document.getElementById('demo-q'), btn=document.getElementById('demo-ask'), stopBtn=document.getElementById('demo-stop');
+  var currentCtl=null, stopped=false, currentGen=null, wakeTicker=null;
+  stopBtn.addEventListener('click',function(){ stopped=true; if(wakeTicker){clearInterval(wakeTicker); wakeTicker=null;} if(currentGen){ fetch(ENDPOINT+"/stop",{method:"POST",headers:HEADERS,keepalive:true,body:JSON.stringify({generation_id:currentGen})}).catch(function(){}); } if(currentCtl) currentCtl.abort(); setStatus('Stopped.'); });
+  var tableBits=8;
+  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); setStatus('Precision table: '+tableBits+'-bit. Ask Bolt to flip live.'); }); });
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
   async function waitReady(){
     var started=Date.now(), stage="starting";
     function tick(){
+      if(stopped) return;
       var s=Math.round((Date.now()-started)/1000);
       var left=Math.max(0,120-s);
       setStatus("Waking Bolt: "+stage+" · "+s+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+".");
     }
     tick();
-    var ticker=setInterval(tick,1000);
+    var ticker=setInterval(tick,1000); wakeTicker=ticker;
     try{
       for(var i=0;i<60;i++){
+        if(stopped) return false;
         try{
-          var ctl=new AbortController(); var timer=setTimeout(function(){ctl.abort();},15000); var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
+          var ctl=new AbortController(); currentCtl=ctl; var timer=setTimeout(function(){ctl.abort();},15000); var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
           var j=await r.json();
           if(j.ready) return true;
           stage=j.boot_stage||"starting";
-        }catch(e){ stage="starting"; }
+        }catch(e){ if(stopped) return false; stage="starting"; }
         tick();
-        await new Promise(function(res){setTimeout(res,5000);});
+        for(var w=0;w<50&&!stopped;w++) await new Promise(function(res){setTimeout(res,100);});
+        if(stopped) return false;
       }
       return false;
-    }finally{ clearInterval(ticker); }
+    }finally{ clearInterval(ticker); if(wakeTicker===ticker) wakeTicker=null; }
   }
   q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   btn.addEventListener('click', async function(){
     var prompt=q.value.trim(); if(!prompt) return;
-    btn.disabled=true; var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking Bolt...";
+    btn.disabled=true; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show'); var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking Bolt...";
     try{
-      if(!(await waitReady())){ ans.textContent="Bolt did not wake in time. Try again in a minute."; return; }
-      setStatus("Bolt is answering live.");
-      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,body:JSON.stringify({prompt:prompt,max_new_tokens:384})});
+      if(!(await waitReady())){ if(stopped){ ans.textContent="Stopped."; setStatus("Stopped."); } else { ans.textContent="Bolt did not wake in time. Try again in a minute."; } return; }
+      setStatus("Bolt is answering live at "+tableBits+"-bit.");
+      currentCtl=new AbortController();
+      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,signal:currentCtl.signal,body:JSON.stringify({prompt:prompt,max_new_tokens:384,table_bits:tableBits,generation_id:currentGen})});
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
       var reader=r.body.getReader(), dec=new TextDecoder(), buf="", raw="";
       function render(){
@@ -802,13 +827,15 @@
           }
           if(ev==="token"&&data){ try{ raw+=JSON.parse(data).text; render(); }catch(e){} }
           if(ev==="error"&&data){ try{ ans.textContent=JSON.parse(data).message||"Demo error. Try again."; }catch(e){} }
-          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by Bolt, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s on the hosted judging copy. Product runs on your device."); } else { setStatus("Bolt finished. Hosted judging copy; product runs on your device."); } }catch(e){} }
+          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by Bolt at "+(d.table_bits||tableBits)+"-bit, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s on the hosted judging copy. Product runs on your device."); } else { setStatus("Bolt finished. Hosted judging copy; product runs on your device."); } }catch(e){} }
         }
       }
-      if(!raw) ans.textContent="No answer came back. Try again.";
+      if(stopped){ if(!raw) ans.textContent="Stopped."; setStatus("Stopped."); }
+      else if(!raw) ans.textContent="No answer came back. Try again.";
     }catch(e){
-      ans.textContent="Could not reach the demo. Try again in a minute.";
-    }finally{ btn.disabled=false; }
+      if(stopped||(e&&e.name==='AbortError')){ if(!ans.textContent||ans.textContent==="Waking Bolt...") ans.textContent="Stopped."; setStatus("Stopped."); }
+      else ans.textContent="Could not reach the demo. Try again in a minute.";
+    }finally{ btn.disabled=false; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
   });
 })();
 </script>
