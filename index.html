@@ -684,7 +684,7 @@
   #flip .demo-support{margin:14px 0 0;line-height:1.5}
   /* Darren: asking must not push the box down. Log is fixed height and
      scrolls inside; switches and composer stay anchored under it. */
-  #flip .chat-log{height:360px;min-height:360px;max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
+  #flip .chat-log{height:min(360px,42vh);min-height:min(360px,42vh);max-height:min(360px,42vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
   #flip .chat-log::-webkit-scrollbar{width:8px}
   #flip .chat-log::-webkit-scrollbar-track{background:#221838}
   #flip .chat-log::-webkit-scrollbar-thumb{background:#6b529e;border-radius:4px}
