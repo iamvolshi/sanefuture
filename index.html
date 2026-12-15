@@ -517,6 +517,7 @@
     font-variant-numeric:tabular-nums;max-width:58ch;
   }
   .hero-proof b{color:var(--oxblood);font-weight:500}
+  .hero-benefits{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--gold-rule);background:rgba(94,33,41,.05);color:var(--ink);font-size:1.02rem;line-height:1.65;max-width:54ch}
   .graph-result{
     display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:0;
     white-space:normal;padding:14px 6px 12px;
@@ -577,8 +578,10 @@
     <div class="hero-copy">
       <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
-      <p class="sub">Our mission is to put frontier intelligence in your pocket. We rebuilt the AI from the ground up, so it takes a fraction of the space and power.</p>
-      <p class="hero-proof"><b>Certified Exact:</b> 5.12 billion weights, 100% accurate, checked against the original. Two provisional patents filed, 2026.</p>
+      <p class="sub">Your AI stops renting the cloud. It runs on hardware you already own, sips power instead of guzzling it, and answers right where you are.</p>
+      <p class="hero-benefits"><b>You are not talking to another copy of the same AI.</b> This is a new architecture, a world's first architecture, actually running. That is why it can flip precision live, run on your hardware, and stop renting the cloud.</p>
+      <p class="hero-benefits">Pay for electricity, not cloud time. Keep the hardware you have, or buy smaller. Work anywhere, even offline. Your questions and your data stay yours.</p>
+      <p class="hero-proof"><b>Certified Exact:</b> 5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979). Two provisional patents filed, 2026.</p>
       <ul class="selling-points" aria-label="Selling points">
         <li>Runs on a phone.</li>
         <li>100% private.</li>
@@ -616,14 +619,16 @@
 </div>
 
 <div class="ruled-cols wrap" aria-label="Explore">
-  <a href="#flip"><span class="label">Demo</span><strong>Ask Bolt live</strong><span>Real model, real answer, hosted for judging.</span></a>
+  <a href="#flip"><span class="label">Demo</span><strong>Try it yourself</strong><span>Ask a question, flip the precision, see it answer.</span></a>
   <a href="#proof"><span class="label">Proof</span><strong>Measured receipts</strong><span>Footprint, exactness, and size, stated plainly.</span></a>
   <a href="#research"><span class="label">Research</span><strong>Papers</strong><span>The record behind the claim.</span></a>
 </div>
 <section id="flip">
   <div class="wrap">
-    <h2>Bolt, answering live.</h2>
-    <p class="sec-sub">Bolt is our 2B-class model, 5.12 billion weights. Ask it something. This hosted copy is for judging; the product runs on your device, offline.</p>
+    <h2>Try it. Flip it. It answers.</h2>
+    <p class="sec-sub">You are talking to a new kind of AI architecture, not the architecture the big cloud models run on. A world's first, operational, right here. Bit flipping is a world's first because the architecture makes it possible.</p>
+    <p class="sec-sub">Ask Bolt a question, then flip between 1, 4, 8, and 16-bit and ask again. Same model, live. The real product runs private and offline on your own device, with no cloud bill.</p>
+    <p class="sec-sub">This demo sleeps when nobody is using it, to save energy and money. Your first question wakes it, about two minutes, then answers come in seconds.</p>
 
     <div class="flip" id="flip-panel">
       <div class="flip-head">
@@ -632,7 +637,7 @@
       </div>
       <div class="flip-conv">
         <div class="chat-log" id="demo-log" aria-live="polite">
-          <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something. First wake takes about two minutes while the model loads; after that I answer in seconds.</p></div>
+          <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something. If I was sleeping, first wake takes about two minutes. After that, seconds.</p></div>
         </div>
         <div class="bits-row">
           <span class="bits-copy">A world's first: flip between quantization levels on the fly.</span>
@@ -647,7 +652,7 @@
           <button type="button" id="demo-ask">Ask Bolt</button>
         </div>
       </div>
-      <p class="flip-note" id="demo-status" aria-live="polite">Hosted judging demo, rate limited. The product itself runs on your phone, 100% private, offline, no cloud bills.</p>
+      <p class="flip-note" id="demo-status" aria-live="polite">Demo copy hosted for judging, rate limited. Product runs on your device: private, offline, no cloud bills.</p>
     </div>
   </div>
 </section>
@@ -779,7 +784,7 @@
       if(stopped) return;
       var s=Math.round((Date.now()-started)/1000);
       var left=Math.max(0,120-s);
-      setStatus("Waking Bolt: "+stage+" · "+s+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+".");
+      setStatus("Waking the demo, it sleeps to save energy: "+stage+" · "+s+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+".");
     }
     tick();
     var ticker=setInterval(tick,1000); wakeTicker=ticker;
