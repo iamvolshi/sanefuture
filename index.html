@@ -592,6 +592,70 @@
     .eyebrow{letter-spacing:.1em;overflow-wrap:break-word}
     .hero .sub,.hero-benefits,.hero-proof{max-width:100%}
   }
+
+  /* SANE AI collapse animation + claims + Windows demo window (Darren visual iteration) */
+  .sane-anim{
+    font-family:var(--serif);font-weight:700;color:var(--ink);
+    font-size:clamp(1.25rem,2.7vw,1.75rem);line-height:1.35;letter-spacing:.01em;
+    margin:0 0 18px;min-height:2.7em;max-width:100%;
+  }
+  .sane-anim .w{display:inline-flex;white-space:nowrap;margin-right:.34em;transition:margin-right .9s ease}
+  .sane-anim .w .rest{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .9s ease,opacity .7s ease}
+  .sane-anim .hyph{display:inline-block;overflow:hidden;max-width:1em;transition:opacity .5s ease,max-width .9s ease}
+  .sane-anim.folded .w{margin-right:.14em}
+  .sane-anim.folded .w.gap-after{margin-right:.42em}
+  .sane-anim.folded .hyph{opacity:0;max-width:0}
+  .sane-anim .w .first{color:var(--oxblood)}
+  .sane-anim.landed{box-shadow:inset 0 -3px 0 var(--gold-rule)}
+  @media(max-width:680px){.sane-anim{min-height:4.05em;font-size:1.3rem}}
+  @media(prefers-reduced-motion:reduce){
+    .sane-anim .w .rest{display:none}
+    .sane-anim .hyph{display:none}
+    .sane-anim .w{margin-right:.14em}
+    .sane-anim .w.gap-after{margin-right:.42em}
+    .sane-anim{min-height:1.35em}
+  }
+  .claims-card{max-width:72ch;margin:0 0 18px}
+  .claims-card b{font-family:var(--serif);font-size:1.25rem}
+
+  /* fake Windows window around the demo: GOOSE-tinted, alive, separate from page */
+  .flip{
+    padding:0;overflow:hidden;border:1px solid #4a3670;border-top:1px solid #4a3670;
+    border-radius:8px 8px 4px 4px;background:#1b1428;color:#ece5f5;
+    box-shadow:0 24px 60px rgba(27,20,40,.38),0 4px 14px rgba(27,20,40,.25);
+  }
+  .win-titlebar{
+    display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;
+    background:linear-gradient(180deg,#372657,#2a1e42);
+    border-bottom:1px solid #4a3670;color:#f2ecfb;
+    font-family:var(--sans);font-size:.88rem;font-weight:500;letter-spacing:.02em;
+  }
+  .win-titlebar img{width:20px;height:20px;display:block}
+  .win-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .win-controls{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}
+  .win-controls span{
+    width:44px;height:30px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:.8rem;color:#d9cff0;border-radius:3px;user-select:none;
+  }
+  .win-controls span.close:hover{background:#c42b1c;color:#fff}
+  .win-body{padding:18px 20px 16px}
+  .flip .label{color:#c9b8e8}
+  .flip-rec{color:#e8c87a}
+  .flip-conv{border:1px solid #4a3670;background:#221838}
+  .chat-msg{border-color:#4a3670}
+  .chat-msg.bolt{background:#2c2049;color:#f2ecfb}
+  .chat-msg.bolt .who{color:#c9b8e8}
+  .chat-msg.user{background:var(--oxblood);border-color:var(--oxblood)}
+  .bits-seg{border-color:var(--gold-rule)}
+  .bits-seg button{color:#ece5f5;border-right-color:var(--gold-rule)}
+  .bits-seg button.on{background:var(--oxblood);color:#f3d98b}
+  .chat-composer input{background:#171021;border-color:#6b529e;color:#f2ecfb}
+  .chat-composer input::placeholder{color:#9d8cc0}
+  .chat-composer .stop-btn{border-color:#e8c87a}
+  .chat-composer .stop-btn span{background:#e8c87a}
+  .chat-composer>button{background:var(--oxblood);border-color:var(--gold-rule);color:#f3d98b}
+  .flip-note{color:#b7a8d4}
+  @media(max-width:560px){.win-body{padding:14px}.win-controls span{width:36px}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="896x960" href="/favicon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -606,7 +670,7 @@
 <div class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="sane-spelled eyebrow">SANE: State-Addressed Neural Engineering</p>
+      <p class="sane-anim" id="sane-anim" role="img" aria-label="State-Addressed Neural Engineered Agentic Intelligence. SANE AI."><span aria-hidden="true"><span class="w" data-len="5"><span class="first">S</span><span class="rest">tate</span></span><span class="hyph" aria-hidden="true">-</span><span class="w" data-len="9"><span class="first">A</span><span class="rest">ddressed</span></span><span class="w" data-len="6"><span class="first">N</span><span class="rest">eural</span></span><span class="w gap-after" data-len="10"><span class="first">E</span><span class="rest">ngineered</span></span><span class="w" data-len="7"><span class="first">A</span><span class="rest">gentic</span></span><span class="w" data-len="12"><span class="first">I</span><span class="rest">ntelligence</span></span></span></p>
       <h1>Reduce energy.<br>Reduce costs.<br>Keep your model.</h1>
       <p class="sub">Your AI stops renting the cloud. It runs on hardware you already own, sips power instead of guzzling it, and answers right where you are.</p>
       <p class="hero-benefits">Pay for electricity, not cloud time. Keep the hardware you have, or buy smaller. Work anywhere, even offline. Your questions and your data stay yours.</p>
@@ -650,11 +714,13 @@
 <section id="flip">
   <div class="wrap">
     <h2>Try it. Flip it. It answers.</h2>
-    <p class="hero-benefits" style="max-width:72ch;margin:0 0 18px"><b>You are not talking to normal AI.</b> This is a new architecture, a world's first architecture, actually running. Not the architecture the big cloud models run on. That is why it can flip precision live, right here.</p>
+    <p class="hero-benefits claims-card"><b>World's first. Revolutionary. 100% new.</b> The entity you are about to experience is not based on any architecture running today. It is operational, right here, and flipping precision live is the proof. Ask. Flip. Ask again.</p>
     <p class="sec-sub">Ask Bolt a question, then flip between 1, 4, 8, and 16-bit and ask again. Same model, live. The real product runs private and offline on your own device, with no cloud bill.</p>
     <p class="sec-sub">This demo sleeps when nobody is using it, to save energy and money. Your first question wakes it, about two minutes, then answers come in seconds.</p>
 
     <div class="flip" id="flip-panel">
+      <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">Bolt &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
+      <div class="win-body">
       <div class="flip-head">
         <span class="label">Live demo</span>
         <span class="flip-rec">Bolt answering · Hosted for judging · Product runs local</span>
@@ -677,6 +743,7 @@
         </div>
       </div>
       <p class="flip-note" id="demo-status" aria-live="polite">Demo copy hosted for judging, rate limited. Product runs on your device: private, offline, no cloud bills.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -866,6 +933,68 @@
       else ans.textContent="Could not reach the demo. Try again in a minute.";
     }finally{ btn.disabled=false; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.getElementById('sane-anim');
+  if(!root) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('folded','landed'); return; }
+  var words=Array.prototype.slice.call(root.querySelectorAll('.w'));
+  var PER=105; /* ms per letter: longest folds first, others join as lengths match */
+  var maxLen=Math.max.apply(null,words.map(function(w){return +w.dataset.len;}));
+  function measure(){
+    words.forEach(function(w){
+      var rest=w.querySelector('.rest');
+      rest.style.maxWidth='none';
+      rest.dataset.w=rest.scrollWidth;
+      rest.style.maxWidth=rest.dataset.w+'px';
+    });
+  }
+  function fold(){
+    root.classList.remove('landed');
+    root.classList.add('folded');
+    words.forEach(function(w){
+      var len=+w.dataset.len, rest=w.querySelector('.rest');
+      var delay=(maxLen-len)*PER, dur=Math.max(280,(len-1)*PER);
+      rest.style.transition='max-width '+dur+'ms ease '+delay+'ms, opacity '+Math.round(dur*.8)+'ms ease '+delay+'ms';
+      rest.style.maxWidth='0px'; rest.style.opacity='0';
+    });
+    setTimeout(function(){ root.classList.add('landed'); }, (maxLen-1)*PER+250);
+  }
+  function expand(){
+    root.classList.remove('folded','landed');
+    words.forEach(function(w){
+      var len=+w.dataset.len, rest=w.querySelector('.rest');
+      var delay=(len-1)*PER, dur=Math.max(280,(maxLen-len+ (len-1))*PER/2);
+      rest.style.transition='max-width '+dur+'ms ease '+delay+'ms, opacity '+dur+'ms ease '+delay+'ms';
+      rest.style.maxWidth=rest.dataset.w+'px'; rest.style.opacity='1';
+    });
+  }
+  measure();
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){ if(!root.classList.contains('folded')) measure(); });}
+  var resizeT=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(resizeT);
+    resizeT=setTimeout(function(){
+      var wasFolded=root.classList.contains('folded');
+      if(wasFolded){ words.forEach(function(w){var r=w.querySelector('.rest');r.style.transition='none';}); }
+      measure();
+      if(wasFolded){ words.forEach(function(w){var r=w.querySelector('.rest');r.style.maxWidth='0px';}); }
+    },200);
+  });
+  /* spelled out holds ~10s, folds to SANE AI, rests ~30s, expands, repeats */
+  function cycle(){
+    setTimeout(function(){
+      fold();
+      setTimeout(function(){
+        expand();
+        setTimeout(cycle, 2600);
+      }, (maxLen-1)*PER+30000);
+    }, 10000);
+  }
+  cycle();
 })();
 </script>
 </body>
