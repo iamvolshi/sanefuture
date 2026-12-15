@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
+<meta name="sane-build" content="flip-instant-1">
 <title>SANE Technologies</title>
 <meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
 <meta property="og:type" content="website">
@@ -901,7 +902,7 @@
   var currentCtl=null, stopped=false, currentGen=null, wakeTicker=null, stopResolve=null, asking=false;
   stopBtn.addEventListener('click',function(){ stopped=true; if(stopResolve){stopResolve(false); stopResolve=null;} if(currentGen){ fetch(ENDPOINT+"/stop",{method:"POST",headers:HEADERS,keepalive:true,body:JSON.stringify({generation_id:currentGen})}).catch(function(){}); } if(currentCtl) currentCtl.abort(); setStatus('Stopped.'); });
   var tableBits=8;
-  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); if(wakeState==='waking') renderWake(); else if(asking) setStatus('Answering now. Next answer flips to '+tableBits+'-bit.'); else if(isWarm()) setStatus('SANE is awake. Next answer at '+tableBits+'-bit.'); else setStatus('Precision table: '+tableBits+'-bit. Ask SANE to flip live.'); }); });
+  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); flipAckUntil=Date.now()+4000; var flipMsg='Flipped to '+tableBits+'-bit. Instant, same model, no reload.'; if(asking) setStatus(flipMsg+' Next answer uses it.'); else if(wakeState==='waking') setStatus(flipMsg+' SANE is still waking for the first answer; the flip itself needs no waking.'); else setStatus(flipMsg+' Ask SANE and it answers at '+tableBits+'-bit.'); }); });
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
   // Wake trigger: demo panel dwells in view after real user interaction =
@@ -946,7 +947,7 @@
   // starts once, when waking actually starts; repeat asks join the same
   // wake instead of restarting the clock. Ready is remembered so warm
   // asks never flash "waking" again.
-  var wakeState="idle", wakeStartedAt=0, wakeStage="starting", wakePromise=null, lastReadyAt=0, wakeBubble=null;
+  var flipAckUntil=0; var wakeState="idle", wakeStartedAt=0, wakeStage="starting", wakePromise=null, lastReadyAt=0, wakeBubble=null, everReady=false;
   var WARM_MS=115000; function isWarm(){ return wakeState==="ready"&&Date.now()-lastReadyAt<WARM_MS; }
   var demoState=document.getElementById('demo-state');
   function renderWake(){
@@ -957,7 +958,8 @@
       // Grace: SANE was awake this session, health may confirm in a
       // second. Do not flash "waking" at a warm flip.
       var grace=lastReadyAt>0&&sec<=6;
-      if(grace){ setStatus("SANE was awake. Checking before answering."); }
+      if(Date.now()<flipAckUntil){ if(wakeBubble&&!grace) wakeBubble.textContent="Waking SANE... "+sec+"s"; }
+      else if(grace){ setStatus("SANE was awake. Checking before answering."); }
       else{
         setStatus("SANE is waking: "+wakeStage+" · "+sec+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+(wakeBubble?". Your question is queued, asking again will not restart it.":"."));
         if(wakeBubble) wakeBubble.textContent="Waking SANE... "+sec+"s";
@@ -979,7 +981,7 @@
         var r=await fetch(ENDPOINT+"/health",{headers:HEADERS,signal:ctl.signal}); clearTimeout(timer);
         var j=await r.json();
         if(j.ready){
-          wakeState="ready"; lastReadyAt=Date.now(); wakePromise=null;
+          wakeState="ready"; everReady=true; lastReadyAt=Date.now(); wakePromise=null;
           if(wakeTicker){clearInterval(wakeTicker); wakeTicker=null;}
           renderWake();
           if(!asking) setStatus("SANE is awake and ready. Ask away.");
@@ -1016,14 +1018,14 @@
   btn.addEventListener('click', async function(){
     var prompt=q.value.trim(); if(!prompt||asking) return;
     asking=true;
-    var askBits=tableBits, warm=isWarm(), wasReady=wakeState==="ready";
+    var askBits=tableBits, warm=isWarm(), wasReady=wakeState==="ready"||everReady;
     btn.disabled=true; btn.textContent=(warm||wasReady)?'Answering...':'Waking...'; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show');
     var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.appendChild(u);
     var bubble=document.createElement("div"); bubble.className="chat-msg bolt"; bubble.innerHTML="<span class=\"who\">SANE · "+askBits+"-bit</span><p class=\"flip-answer\"></p>"; log.appendChild(bubble); var ans=bubble.querySelector("p");
-    ans.textContent=(warm||wasReady)?("Answering at "+askBits+"-bit..."):"Waking SANE...";
+    ans.textContent=(warm||wasReady)?("Answering at "+askBits+"-bit..."):"Waking SANE for the first answer...";
     // Keep a strip of the previous answer visible: history is preserved,
     // the new question must not make the last answer look deleted.
-    log.scrollTop+=u.getBoundingClientRect().top-log.getBoundingClientRect().top-70;
+    log.scrollTop+=u.getBoundingClientRect().top-log.getBoundingClientRect().top-Math.round(log.clientHeight*0.45);
     try{
       var readyRace=Promise.race([waitReady(ans),new Promise(function(res){stopResolve=res;})]);
       if(!(await readyRace)){ wakeBubble=null; if(stopped){ ans.textContent="Stopped. SANE keeps waking in the background."; setStatus("Stopped. SANE keeps waking in the background, the timer does not restart."); } else { ans.textContent="SANE did not wake in time. Ask again to retry."; setStatus("SANE did not wake in time. Ask again to retry."); } return; }
@@ -1036,11 +1038,11 @@
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
       var reader=r.body.getReader(), dec=new TextDecoder(), buf="", raw="";
       function render(){
-        var pinned=log.scrollHeight-log.scrollTop-log.clientHeight<90;
         var h=raw.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
         h=h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
         ans.innerHTML=h.replace(/\n/g,"<br>");
-        if(pinned) scrollLog();
+        // No auto-scroll while streaming: the previous answer stays on
+        // screen above the new one instead of looking overridden.
       }
       while(true){
         var chunk=await reader.read(); if(chunk.done) break;
@@ -1064,6 +1066,20 @@
       else ans.textContent="Could not reach the demo. Try again in a minute.";
     }finally{ if(wakeState==='ready') lastReadyAt=Date.now(); asking=false; wakeBubble=null; btn.disabled=false; btn.textContent='Ask SANE'; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
   });
+  // Stale-tab healer: GitHub Pages caches HTML for 10 minutes, so an open
+  // tab can run old demo code after a fix ships. Compare build ids once
+  // per load against a no-store fetch and reload once if live is newer.
+  try{
+    var myBuild=(document.querySelector('meta[name="sane-build"]')||{}).content||"";
+    setTimeout(function(){
+      fetch(location.pathname+"?buildcheck="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var m=t.match(/name="sane-build" content="([^"]+)"/);
+        if(m&&myBuild&&m[1]!==myBuild&&sessionStorage.getItem("sane-build-reloaded")!==m[1]){
+          sessionStorage.setItem("sane-build-reloaded",m[1]); location.reload();
+        }
+      }).catch(function(){});
+    },4000);
+  }catch(e){}
 })();
 </script>
 
