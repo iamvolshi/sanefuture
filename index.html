@@ -681,6 +681,16 @@
   #flip .demo-cold-alert{margin:14px 0 0;padding:9px 14px;background:#8f1622;color:#fff;font-weight:700;letter-spacing:.02em;line-height:1.45;border:1px solid #8f1622;border-bottom:0;border-radius:8px 8px 0 0}
   #flip .flip{border-radius:0 0 4px 4px}
   #flip .demo-support{margin:14px 0 0;line-height:1.5}
+  /* Darren: asking must not push the box down. Log is fixed height and
+     scrolls inside; switches and composer stay anchored under it. */
+  #flip .chat-log{height:360px;min-height:360px;max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
+  #flip .chat-log::-webkit-scrollbar{width:8px}
+  #flip .chat-log::-webkit-scrollbar-track{background:#221838}
+  #flip .chat-log::-webkit-scrollbar-thumb{background:#6b529e;border-radius:4px}
+  #flip .chat-msg{flex:0 0 auto}
+  #flip .chat-log .flip-answer{min-height:0}
+  #flip .flip-note{min-height:1.5em}
+  @media(max-width:560px){#flip .chat-log{height:300px;min-height:300px;max-height:300px}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
@@ -743,7 +753,7 @@
       <h2>Try it. Flip it. It answers.</h2>
       <p class="demo-line"><b>This is a world's first.</b> The entity you are about to experience is not based on any architecture running today. It is 100% new, and it is running right here.</p><p class="demo-line"><b>The map:</b> SANE is the technology. Bolt is the model in this demo. Qwen in the chart is the big-model example.</p>
     </div>
-    <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so your first question takes about two minutes to wake it. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
+    <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so it starts waking when you reach it here. Your first question may still take about two minutes. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
     <div class="flip" id="flip-panel">
       <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
       <div class="win-body">
@@ -894,6 +904,45 @@
   document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); setStatus('Precision table: '+tableBits+'-bit. Ask SANE to flip live.'); }); });
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
+  // Wake trigger: demo panel dwells in view after real user interaction =
+  // intent. No ping on page load, anchor load, scroll-restore, pass-through
+  // nav scrolling, or crawlers. One health ping per 10-minute window per
+  // session, timestamped only when the ping lands; failures may retry.
+  var userInteracted=false, panelInView=false, dwellTimer=null, lastAttempt=0;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+    window.addEventListener(ev,function(){ userInteracted=true; armDwell(); },{passive:true});
+  });
+  function wakeWindowOpen(){
+    try{ return Date.now()-parseInt(sessionStorage.getItem("sane-wake-ping")||"0",10)>=600000; }
+    catch(e){ return true; }
+  }
+  function maybeWake(){
+    if(!userInteracted||!panelInView||document.visibilityState!=="visible") return;
+    if(!wakeWindowOpen()||Date.now()-lastAttempt<30000) return;
+    lastAttempt=Date.now();
+    fetch(ENDPOINT+"/health",{headers:HEADERS}).then(function(r){
+      // 200 ready or 503 waking both mean the wake landed; burn the window.
+      if(r.ok||r.status===503){ try{ sessionStorage.setItem("sane-wake-ping",String(Date.now())); }catch(e){} }
+    }).catch(function(){});
+  }
+  function armDwell(){
+    if(dwellTimer||!panelInView||!userInteracted) return;
+    dwellTimer=setTimeout(function(){ dwellTimer=null; maybeWake(); },1500);
+  }
+  var flipPanel=document.getElementById('flip-panel');
+  if(flipPanel&&"IntersectionObserver" in window){
+    var wakeObs=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        panelInView=entries[i].isIntersecting&&entries[i].intersectionRatio>=0.15;
+        if(panelInView) armDwell();
+        else if(dwellTimer){ clearTimeout(dwellTimer); dwellTimer=null; }
+      }
+    },{threshold:[0,0.15,0.5]});
+    wakeObs.observe(flipPanel);
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==="visible") armDwell(); });
+    // Re-arm after the 10-minute window expires while the visitor lingers.
+    setInterval(function(){ if(panelInView&&wakeWindowOpen()) armDwell(); },60000);
+  }
   async function waitReady(){
     var started=Date.now(), stage="starting";
     function tick(){
@@ -920,10 +969,16 @@
       return false;
     }finally{ clearInterval(ticker); if(wakeTicker===ticker) wakeTicker=null; }
   }
-  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
+  var asking=false;
+  function scrollLog(){ log.scrollTop=log.scrollHeight; }
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!asking) btn.click(); } });
   btn.addEventListener('click', async function(){
-    var prompt=q.value.trim(); if(!prompt) return;
-    btn.disabled=true; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show'); var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.insertBefore(u,ans.closest(".chat-msg")); ans.textContent="Waking SANE...";
+    var prompt=q.value.trim(); if(!prompt||asking) return;
+    asking=true;
+    btn.disabled=true; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show');
+    var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.appendChild(u);
+    var bubble=document.createElement("div"); bubble.className="chat-msg bolt"; bubble.innerHTML="<span class=\"who\">SANE</span><p class=\"flip-answer\">Waking SANE...</p>"; log.appendChild(bubble); ans=bubble.querySelector("p");
+    scrollLog();
     try{
       if(!(await waitReady())){ if(stopped){ ans.textContent="Stopped."; setStatus("Stopped."); } else { ans.textContent="SANE did not wake in time. Try again in a minute."; } return; }
       setStatus("SANE is answering live at "+tableBits+"-bit.");
