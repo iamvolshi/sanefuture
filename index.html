@@ -698,6 +698,12 @@
   #flip .bits-row{margin:4px 0 0;gap:5px}
   #flip .bits-seg button{font-size:.75rem;line-height:1.15;padding:1px 5px;min-width:0}
   #flip .chat-composer{margin-top:4px}
+  #flip .status-row{display:flex;align-items:center;gap:12px;margin-top:6px}
+  #flip .status-row .flip-note{flex:0 1 auto;margin:0;min-width:0}
+  #flip .status-row .bits-row{flex:1 1 auto;margin:0;min-width:180px}
+  #flip .status-row .bits-seg{display:flex;flex:1 1 auto}
+  #flip .status-row .bits-seg button{flex:1 1 0;text-align:center}
+  @media(max-width:640px){#flip .status-row{flex-wrap:wrap}#flip .status-row .bits-row{flex-basis:100%}}
   @media(max-width:1180px){#flip .demo-layout{grid-template-columns:minmax(0,1fr) 290px;gap:28px;width:100%;margin-left:0}}
   #flip .demo-main{min-width:0}
   #flip .demo-support{position:relative;margin:54px 0 0;max-width:none;padding:18px 20px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.55}
@@ -776,19 +782,18 @@
         <div class="chat-log" id="demo-log" aria-live="polite">
           <div class="chat-msg bolt"><span class="who">SANE</span><p class="flip-answer" id="demo-answer">Ask me something.</p></div>
         </div>
-        <div class="bits-row">
-          <span class="bits-copy">Flip live. 2-bit breaks, 16-bit exact.</span>
-          <span class="bits-seg" role="group" aria-label="Precision table">
-            <button type="button" data-bits="2" aria-label="2-bit">2</button><button type="button" data-bits="4" aria-label="4-bit">4</button><button type="button" data-bits="8" class="on" aria-label="8-bit">8</button><button type="button" data-bits="16" aria-label="16-bit">16</button>
-          </span>
-        </div>
         <div class="chat-composer">
           <label for="demo-q" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
           <span class="composer-field"><input id="demo-q" type="text" maxlength="500" value="What is the capital of France, and why does it matter?" placeholder="Ask SANE anything..." aria-label="Your question"><button type="button" id="demo-stop" class="stop-btn" aria-label="Stop answering" title="Stop"><span></span></button></span>
           <button type="button" id="demo-ask">Ask SANE</button>
         </div>
       </div>
-      <p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p>
+      <div class="status-row"><p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p><div class="bits-row">
+          <span class="bits-copy">Precision</span>
+          <span class="bits-seg" role="group" aria-label="Precision table">
+            <button type="button" data-bits="2" aria-label="2-bit">2</button><button type="button" data-bits="4" aria-label="4-bit">4</button><button type="button" data-bits="8" class="on" aria-label="8-bit">8</button><button type="button" data-bits="16" aria-label="16-bit">16</button>
+          </span>
+        </div></div>
       </div>
     </div>
     </div>
