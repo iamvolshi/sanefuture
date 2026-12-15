@@ -708,7 +708,11 @@
   #flip .demo-main{min-width:0}
   #flip .demo-support{position:relative;margin:54px 0 0;max-width:none;padding:18px 20px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.55}
   #flip .demo-support:before{content:"";position:absolute;left:-11px;top:42px;width:18px;height:18px;background:var(--paper);border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule);transform:rotate(45deg)}
-  @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}}
+  #flip .demo-layout{align-items:stretch}
+  #flip .demo-side{position:relative;min-width:0}
+  #flip .q-help{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 16px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.45}
+  #flip .q-help:before{content:"";position:absolute;left:-11px;top:50%;width:18px;height:18px;background:var(--paper);border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule);transform:translateY(-50%) rotate(45deg)}
+  @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .demo-side{display:flex;flex-direction:column;gap:14px}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}#flip .q-help{position:relative;order:-1}#flip .q-help:before{left:42px;top:-11px;transform:rotate(45deg);border-bottom:0;border-top:1px solid var(--gold-rule)}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
@@ -797,7 +801,7 @@
       </div>
     </div>
     </div>
-    <p class="hero-benefits key-card demo-support">Ask a question, flip the number, and ask again. Same Bolt model, live. Lower numbers use a smaller, lighter form and answers get rougher, and at 2-bit they break down. Higher numbers keep more detail, and 16-bit is exact. This demo runs on our computer. On your device, your questions never leave it.</p>
+    <div class="demo-side"><p class="hero-benefits key-card demo-support">Ask a question, flip the number, and ask again. Same Bolt model, live. Lower numbers use a smaller, lighter form and answers get rougher, and at 2-bit they break down. Higher numbers keep more detail, and 16-bit is exact. This demo runs on our computer. On your device, your questions never leave it.</p><p class="q-help"><b>Choose precision here.</b> Tap 2, 4, 8, or 16, then ask again. It flips instantly, same model, no reload.</p></div>
     </div>
   </div>
 </section>
