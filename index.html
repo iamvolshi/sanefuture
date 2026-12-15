@@ -750,33 +750,32 @@
 
 <section id="proof">
   <div class="wrap">
-    <p class="distinguish">SANE AI by VOLSHi is State-Addressed Neural Engineering. A small model, exact, that runs where big models cannot.</p>
+    <h2>Proof: smaller, exact, runs on your hardware.</h2>
+    <p class="sec-sub">That is the point. Big-model power without the big-model bill, the cloud meter, or giving your data away. Three receipts:</p>
     <div class="receipts">
       <div class="r">
-        <div class="pkg">Bolt package</div>
+        <div class="pkg">Exact, not approximated</div>
         <div class="result">5.12 billion weights, 100% accurate (5,123,178,979 of 5,123,178,979)</div>
-        <p class="note">Checked against the original model. Not one weight changed.</p>
+        <p class="note">Bolt, checked weight by weight. Not one weight changed.</p>
       </div>
       <div class="r">
-        <div class="pkg">Born in form, 1B</div>
+        <div class="pkg">Born small</div>
         <div class="result">363.8 MB against 4.0 GB dense</div>
-        <p class="note">Trained directly in SANE form.</p>
+        <p class="note">A 1B model trained directly in SANE form. Small from birth, not squeezed after.</p>
       </div>
       <div class="r">
-        <div class="pkg">35B package</div>
+        <div class="pkg">35B that fits</div>
         <div class="result">3.65 GB against 113.6 GB dense</div>
-        <p class="note">Sealed storage bundle against the publisher checkpoint. Storage measured; resident runtime stated per deployment.</p>
+        <p class="note">Storage measured against the publisher checkpoint. Runtime size stated per deployment.</p>
       </div>
     </div>
     <h3 style="margin-top:34px">Where it has actually run</h3>
     <table style="width:100%;border-collapse:collapse;margin-top:12px">
-      <tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Device</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Model</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Measured</th></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Consumer graphics card (RTX 2070 Super)</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt, 5.12 billion weights</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Runs and answers locally, offline. Table speeds in the demo above were measured on that card.</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">ARM64 under qemu emulation on a desktop</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Sealed package verified and answered under emulation. That is not a phone result: real-device phone validation is the open milestone, stated plainly.</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Device</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">What happened</th></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Consumer graphics card (RTX 2070 Super)</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt runs and answers locally, offline. Table speeds in the demo above were measured on that card.</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">ARM64 emulation</td><td style="padding:8px;border-bottom:1px solid var(--rule-soft)">Bolt verified and answered. Real phone validation is next.</td></tr>
     </table>
-    <p class="note">Only measured rows are listed. No invented devices, no borrowed benchmarks.</p>
-    <p class="patent">Patent status: two provisional patents filed, 2026.</p>
-    <p class="note">The Bolt package is public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>.</p>
+    <p class="patent">Two provisional patents filed, 2026. Bolt package public: <a href="https://huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b">huggingface.co/iamVOLSHi/sane-ai-nemotron-3.5-bolt-e2b</a>.</p>
   </div>
 </section>
 
