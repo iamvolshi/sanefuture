@@ -684,14 +684,14 @@
   #flip .demo-support{margin:14px 0 0;line-height:1.5}
   /* Darren: asking must not push the box down. Log is fixed height and
      scrolls inside; switches and composer stay anchored under it. */
-  #flip .chat-log{height:min(310px,36vh);min-height:min(310px,36vh);max-height:min(310px,36vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
+  #flip .chat-log{height:min(440px,46vh);min-height:min(440px,46vh);max-height:min(440px,46vh);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b529e #221838}
   #flip .chat-log::-webkit-scrollbar{width:8px}
   #flip .chat-log::-webkit-scrollbar-track{background:#221838}
   #flip .chat-log::-webkit-scrollbar-thumb{background:#6b529e;border-radius:4px}
   #flip .chat-msg{flex:0 0 auto}
   #flip .chat-log .flip-answer{min-height:0}
   #flip .flip-note{min-height:1.5em}
-  @media(max-width:560px){#flip .chat-log{height:min(280px,36vh);min-height:min(280px,36vh);max-height:min(280px,36vh)}#flip .bits-row{font-size:.68rem;gap:5px}#flip .bits-seg button{font-size:.72rem;padding:1px 4px}}
+  @media(max-width:560px){#flip .chat-log{height:min(340px,44vh);min-height:min(340px,44vh);max-height:min(340px,44vh)}#flip .bits-row{font-size:.68rem;gap:5px}#flip .bits-seg button{font-size:.72rem;padding:1px 4px}}
   /* Darren: explanation as speech bubble right of chat, stack phone */
   #flip .demo-layout{display:grid;grid-template-columns:minmax(0,710px) 330px;gap:48px;align-items:start;justify-content:space-between;width:calc(100% + 90px);max-width:calc(100vw - 40px);margin-left:-30px}
   #flip .win-body{padding:12px 16px 10px}
@@ -713,6 +713,26 @@
   #flip .q-help{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 16px;border:1px solid var(--gold-rule);border-left:3px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.45}
   #flip .q-help:before{content:"";position:absolute;left:-11px;top:50%;width:18px;height:18px;background:var(--paper);border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule);transform:translateY(-50%) rotate(45deg)}
   @media(max-width:900px){#flip .demo-layout{grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .demo-side{display:flex;flex-direction:column;gap:14px}#flip .demo-support{margin:0}#flip .demo-support:before{left:42px;top:-11px;border-bottom:0;border-top:1px solid var(--gold-rule)}#flip .q-help{position:relative;order:-1}#flip .q-help:before{left:42px;top:-11px;transform:rotate(45deg);border-bottom:0;border-top:1px solid var(--gold-rule)}}
+
+  /* Darren mockup C guided edges + Q in titlebar, telemetry bottom */
+  #flip .demo-layout{display:grid;grid-template-areas:"left main right";grid-template-columns:190px minmax(0,1fr) 215px;gap:26px;align-items:start;justify-content:center;width:calc(100% + 400px);max-width:calc(100vw - 24px);margin-left:-200px}
+  #flip .guide-left{grid-area:left;margin-top:86px}
+  #flip .demo-main{grid-area:main}
+  #flip .guide-right{grid-area:right;margin-top:58px;display:flex;flex-direction:column;gap:18px}
+  #flip .guide-box{position:relative;margin:0;padding:14px 16px;border:1px solid var(--gold-rule);border-radius:14px;background:var(--paper);line-height:1.45;color:var(--ink)}
+  #flip .guide-box b{display:block;margin-bottom:4px}
+  #flip .guide-box:before{content:"";position:absolute;top:34px;width:16px;height:16px;background:var(--paper);transform:rotate(45deg)}
+  #flip .point-right:before{right:-9px;border-top:1px solid var(--gold-rule);border-right:1px solid var(--gold-rule)}
+  #flip .point-left:before{left:-9px;border-left:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule)}
+  #flip .title-q{margin:0 2px 0 auto;gap:5px}
+  #flip .title-q .bits-copy{font-size:.72rem;letter-spacing:.08em;color:#c9b8e8}
+  #flip .title-q .bits-seg{display:inline-flex}
+  #flip .title-q .bits-seg button{padding:2px 7px}
+  #flip .win-controls{margin-left:4px}
+  #flip .status-row{display:block}
+  @media(max-width:1180px){#flip .demo-layout{grid-template-columns:165px minmax(0,1fr) 190px;gap:20px;width:calc(100% + 220px);max-width:calc(100vw - 24px);margin-left:-110px}}
+  @media(max-width:900px){#flip .demo-layout{grid-template-areas:"main" "left" "right";grid-template-columns:1fr;gap:14px;width:100%;margin-left:0}#flip .guide-left,#flip .guide-right{margin-top:0}#flip .guide-box:before{left:42px;right:auto;top:-9px;border:0;border-top:1px solid var(--gold-rule);border-left:1px solid var(--gold-rule)}}
+  @media(max-width:560px){#flip .win-title-rest{display:none}#flip .title-q .bits-copy{display:none}#flip .title-q .bits-seg button{padding:2px 5px}#flip .win-controls span{width:28px}}
 .pub-take{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
@@ -772,10 +792,10 @@
       <h2>A completely new architecture. A completely new AI.</h2>
       <p class="demo-line"><b>The first model of its kind.</b> Real-time precision changes, same model, no reload. With SANE Technologies, models shrink 45% to 99% depending on size, and run where they never fit before: older graphics cards, phones, and other edge devices.</p><p class="demo-line">Smaller. Faster. Stronger. SANE.r 😉</p>
     </div>
-    <div class="demo-layout"><div class="demo-main">
+    <div class="demo-layout"><aside class="guide-side guide-left"><p class="guide-box point-right"><b>First answer wakes it.</b> The demo sleeps to save energy. Your device has no wake-up wait.</p></aside><div class="demo-main">
     <p class="demo-cold-alert" role="note">The demo sleeps to save energy, so it starts waking when you reach it here. Your first question may still take about two minutes. After that, answers come in seconds.<span style="display:block;text-align:center;color:#f2c94c">On your own device there is no wake-up wait.</span></p>
     <div class="flip" id="flip-panel">
-      <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE &mdash; Live demo</span><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
+      <div class="win-titlebar"><img src="/goose-icon.png" alt="" width="20" height="20"><span class="win-title">SANE<span class="win-title-rest"> &mdash; Live demo</span></span><div class="bits-row title-q"><span class="bits-copy" aria-hidden="true">Q</span><span class="bits-seg" role="group" aria-label="Precision table"><button type="button" data-bits="2" aria-label="2-bit">2</button><button type="button" data-bits="4" aria-label="4-bit">4</button><button type="button" data-bits="8" class="on" aria-label="8-bit">8</button><button type="button" data-bits="16" aria-label="16-bit">16</button></span></div><span class="win-controls" aria-hidden="true"><span>&#8211;</span><span>&#9634;</span><span class="close">&#10005;</span></span></div>
       <div class="win-body">
       <div class="flip-head">
         <span class="label"></span>
@@ -792,16 +812,11 @@
           <button type="button" id="demo-ask">Ask SANE</button>
         </div>
       </div>
-      <div class="status-row"><p class="flip-note" id="demo-status" aria-live="polite">This demo runs on our computer so you can try it here. The product runs on yours.</p><div class="bits-row">
-          <span class="bits-copy">Precision</span>
-          <span class="bits-seg" role="group" aria-label="Precision table">
-            <button type="button" data-bits="2" aria-label="2-bit">2</button><button type="button" data-bits="4" aria-label="4-bit">4</button><button type="button" data-bits="8" class="on" aria-label="8-bit">8</button><button type="button" data-bits="16" aria-label="16-bit">16</button>
-          </span>
-        </div></div>
+      <div class="status-row"><p class="flip-note" id="demo-status" aria-live="polite">Telemetry: sleeping to save energy. The product runs on your device.</p></div>
       </div>
     </div>
     </div>
-    <div class="demo-side"><p class="hero-benefits key-card demo-support"><b>This demo is hosted.</b> On your device, SANE runs locally and your questions never leave it.</p><p class="q-help"><b>Choose precision.</b> Tap 2, 4, 8, or 16, then ask again. Lower is lighter, 16 is exact, and the flip is instant.</p></div>
+    <aside class="guide-side guide-right"><p class="guide-box point-left"><b>Precision lives here.</b> Lower numbers are lighter. 16 is exact. Flip, then ask again.</p><p class="guide-box point-left"><b>Private on your device.</b> Questions stay local when SANE runs on your hardware.</p></aside>
     </div>
   </div>
 </section>
