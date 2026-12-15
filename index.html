@@ -341,13 +341,13 @@
   .chat-msg.user .who{color:#f3d9c8}
   .chat-msg.bolt{align-self:flex-start;background:#fffdf7}
   .chat-msg p{margin:0}
-  .bits-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+  .bits-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.9rem}
   .bits-copy{font-weight:700}
   .bits-seg{display:inline-flex;border:1px solid var(--oxblood)}
-  .bits-seg button{font:inherit;background:transparent;color:inherit;border:0;border-right:1px solid var(--oxblood);padding:8px 14px;cursor:pointer}
+  .bits-seg button{font:inherit;font-size:.85rem;background:transparent;color:inherit;border:0;border-right:1px solid var(--oxblood);padding:4px 10px;cursor:pointer}
   .bits-seg button:last-child{border-right:0}
   .bits-seg button.on{background:var(--oxblood);color:#f3d98b;box-shadow:inset 0 -2px 0 var(--gold-rule);font-weight:700}
-  .chat-composer{display:flex;gap:10px;margin-top:16px}
+  .chat-composer{display:flex;gap:10px;margin-top:8px}
   .composer-field{position:relative;flex:1;min-width:0}
   .chat-composer input{width:100%;font:inherit;background:#fffdf7;border:1px solid var(--oxblood);color:inherit;padding:13px 52px 13px 16px;box-sizing:border-box;border-radius:999px}
   .chat-composer .stop-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:transparent;border:2px solid var(--oxblood);display:none;align-items:center;justify-content:center;cursor:pointer}
@@ -730,11 +730,10 @@
           <div class="chat-msg bolt"><span class="who">Bolt</span><p class="flip-answer" id="demo-answer">Ask me something. If I was sleeping, first wake takes about two minutes. After that, seconds.</p></div>
         </div>
         <div class="bits-row">
-          <span class="bits-copy">A world's first: flip between quantization levels on the fly.</span>
+          <span class="bits-copy">A world's first: flip precision live, same model, no reload. 16-bit is exact.</span>
           <span class="bits-seg" role="group" aria-label="Precision table">
             <button type="button" data-bits="1">1-bit</button><button type="button" data-bits="4">4-bit</button><button type="button" data-bits="8" class="on">8-bit</button><button type="button" data-bits="16">16-bit</button>
           </span>
-          <span>Same model. Flip 1, 4, 8, or 16 live between answers, no reload, no redownload. 16-bit is exact.</span>
         </div>
         <div class="chat-composer">
           <label for="demo-q" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
