@@ -901,7 +901,7 @@
   var currentCtl=null, stopped=false, currentGen=null, wakeTicker=null, stopResolve=null, asking=false;
   stopBtn.addEventListener('click',function(){ stopped=true; if(stopResolve){stopResolve(false); stopResolve=null;} if(currentGen){ fetch(ENDPOINT+"/stop",{method:"POST",headers:HEADERS,keepalive:true,body:JSON.stringify({generation_id:currentGen})}).catch(function(){}); } if(currentCtl) currentCtl.abort(); setStatus('Stopped.'); });
   var tableBits=8;
-  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); if(wakeState==='waking') renderWake(); else setStatus('Precision table: '+tableBits+'-bit. Ask SANE to flip live.'); }); });
+  document.querySelectorAll('.bits-seg button').forEach(function(b){ b.addEventListener('click',function(){ tableBits=parseInt(b.dataset.bits,10); document.querySelectorAll('.bits-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); if(wakeState==='waking') renderWake(); else if(asking) setStatus('Answering now. Next answer flips to '+tableBits+'-bit.'); else if(isWarm()) setStatus('SANE is awake. Next answer at '+tableBits+'-bit.'); else setStatus('Precision table: '+tableBits+'-bit. Ask SANE to flip live.'); }); });
   var ans=document.getElementById('demo-answer'), status=document.getElementById('demo-status'), log=document.getElementById('demo-log');
   function setStatus(t){ status.textContent=t; }
   // Wake trigger: demo panel dwells in view after real user interaction =
@@ -918,7 +918,7 @@
   }
   function maybeWake(){
     if(!userInteracted||!panelInView||document.visibilityState!=="visible") return;
-    if(wakeState==="waking"||(wakeState==="ready"&&Date.now()-lastReadyAt<90000)) return;
+    if(wakeState==="waking"||(isWarm())) return;
     if(!wakeWindowOpen()||Date.now()-lastAttempt<30000) return;
     lastAttempt=Date.now();
     try{ sessionStorage.setItem("sane-wake-ping",String(Date.now())); }catch(e){}
@@ -947,15 +947,22 @@
   // wake instead of restarting the clock. Ready is remembered so warm
   // asks never flash "waking" again.
   var wakeState="idle", wakeStartedAt=0, wakeStage="starting", wakePromise=null, lastReadyAt=0, wakeBubble=null;
+  var WARM_MS=115000; function isWarm(){ return wakeState==="ready"&&Date.now()-lastReadyAt<WARM_MS; }
   var demoState=document.getElementById('demo-state');
   function renderWake(){
     if(wakeState==="waking"){
       var sec=Math.max(0,Math.round((Date.now()-wakeStartedAt)/1000));
       var left=Math.max(0,120-sec);
       if(demoState) demoState.textContent="Waking · "+sec+"s · product runs on your device";
-      setStatus("SANE is waking: "+wakeStage+" · "+sec+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+(wakeBubble?". Your question is queued, asking again will not restart it.":"."));
-      if(wakeBubble) wakeBubble.textContent="Waking SANE... "+sec+"s";
-    }else if(wakeState==="ready"&&Date.now()-lastReadyAt<90000){
+      // Grace: SANE was awake this session, health may confirm in a
+      // second. Do not flash "waking" at a warm flip.
+      var grace=lastReadyAt>0&&sec<=6;
+      if(grace){ setStatus("SANE was awake. Checking before answering."); }
+      else{
+        setStatus("SANE is waking: "+wakeStage+" · "+sec+"s elapsed · expected about 2 minutes"+(left>0?" ("+left+"s to go)":" (any moment now)")+(wakeBubble?". Your question is queued, asking again will not restart it.":"."));
+        if(wakeBubble) wakeBubble.textContent="Waking SANE... "+sec+"s";
+      }
+    }else if(isWarm()){
       if(demoState) demoState.textContent="Awake and ready · product runs on your device";
     }else if(wakeState==="ready"){
       wakeState="idle";
@@ -991,7 +998,7 @@
   }
   function startWake(){
     if(wakeState==="waking"&&wakePromise) return wakePromise;
-    if(wakeState==="ready"&&Date.now()-lastReadyAt<90000) return Promise.resolve(true);
+    if(isWarm()) return Promise.resolve(true);
     wakeState="waking"; wakeStartedAt=Date.now(); wakeStage="starting";
     renderWake();
     if(wakeTicker) clearInterval(wakeTicker);
@@ -1001,7 +1008,7 @@
   }
   function waitReady(bubble){
     wakeBubble=bubble||null;
-    if(wakeState==="ready"&&Date.now()-lastReadyAt<90000){ wakeBubble=null; return Promise.resolve(true); }
+    if(isWarm()){ wakeBubble=null; return Promise.resolve(true); }
     return startWake();
   }
   function scrollLog(){ log.scrollTop=log.scrollHeight; }
@@ -1009,19 +1016,23 @@
   btn.addEventListener('click', async function(){
     var prompt=q.value.trim(); if(!prompt||asking) return;
     asking=true;
-    btn.disabled=true; btn.textContent='Waking...'; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show');
+    var askBits=tableBits, warm=isWarm(), wasReady=wakeState==="ready";
+    btn.disabled=true; btn.textContent=(warm||wasReady)?'Answering...':'Waking...'; stopped=false; currentGen=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'gen'+Date.now()+Math.floor(Math.random()*1e9)); stopBtn.classList.add('show');
     var u=document.createElement("div"); u.className="chat-msg user"; u.innerHTML="<span class=\"who\">You</span><p></p>"; u.querySelector("p").textContent=prompt; log.appendChild(u);
-    var bubble=document.createElement("div"); bubble.className="chat-msg bolt"; bubble.innerHTML="<span class=\"who\">SANE</span><p class=\"flip-answer\">Waking SANE...</p>"; log.appendChild(bubble); ans=bubble.querySelector("p");
-    scrollLog();
+    var bubble=document.createElement("div"); bubble.className="chat-msg bolt"; bubble.innerHTML="<span class=\"who\">SANE · "+askBits+"-bit</span><p class=\"flip-answer\"></p>"; log.appendChild(bubble); var ans=bubble.querySelector("p");
+    ans.textContent=(warm||wasReady)?("Answering at "+askBits+"-bit..."):"Waking SANE...";
+    // Keep a strip of the previous answer visible: history is preserved,
+    // the new question must not make the last answer look deleted.
+    log.scrollTop+=u.getBoundingClientRect().top-log.getBoundingClientRect().top-70;
     try{
       var readyRace=Promise.race([waitReady(ans),new Promise(function(res){stopResolve=res;})]);
       if(!(await readyRace)){ wakeBubble=null; if(stopped){ ans.textContent="Stopped. SANE keeps waking in the background."; setStatus("Stopped. SANE keeps waking in the background, the timer does not restart."); } else { ans.textContent="SANE did not wake in time. Ask again to retry."; setStatus("SANE did not wake in time. Ask again to retry."); } return; }
       stopResolve=null; wakeBubble=null;
       btn.textContent='Answering...';
-      ans.textContent="SANE is awake. Answering...";
-      setStatus("SANE is awake and answering live at "+tableBits+"-bit.");
+      ans.textContent="Answering at "+askBits+"-bit...";
+      setStatus("SANE is awake and answering live at "+askBits+"-bit.");
       currentCtl=new AbortController();
-      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,signal:currentCtl.signal,body:JSON.stringify({prompt:prompt,max_new_tokens:384,table_bits:tableBits,generation_id:currentGen})});
+      var r=await fetch(ENDPOINT+"/chat",{method:"POST",headers:HEADERS,signal:currentCtl.signal,body:JSON.stringify({prompt:prompt,max_new_tokens:384,table_bits:askBits,generation_id:currentGen})});
       if(!r.ok){ ans.textContent="Demo limit reached or server busy ("+r.status+"). Try again shortly."; return; }
       var reader=r.body.getReader(), dec=new TextDecoder(), buf="", raw="";
       function render(){
@@ -1043,7 +1054,7 @@
           }
           if(ev==="token"&&data){ try{ raw+=JSON.parse(data).text; render(); }catch(e){} }
           if(ev==="error"&&data){ try{ ans.textContent=JSON.parse(data).message||"Demo error. Try again."; }catch(e){} }
-          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by SANE at "+(d.table_bits||tableBits)+"-bit, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s here. The product runs on your device."); } else { setStatus("SANE finished. The product runs on your device."); } }catch(e){} }
+          if(ev==="done"&&data){ try{ var d=JSON.parse(data); if(d.tok_s){ setStatus("Answered live by SANE at "+(d.table_bits||askBits)+"-bit, "+d.tokens+" tokens at "+d.tok_s.toFixed(1)+" tok/s here. The product runs on your device."); } else { setStatus("SANE finished. The product runs on your device."); } }catch(e){} }
         }
       }
       if(stopped){ if(!raw) ans.textContent="Stopped."; setStatus("Stopped."); }
@@ -1051,7 +1062,7 @@
     }catch(e){
       if(stopped||(e&&e.name==='AbortError')){ if(!ans.textContent||ans.textContent.indexOf("Waking SANE")===0) ans.textContent="Stopped."; setStatus("Stopped."); }
       else ans.textContent="Could not reach the demo. Try again in a minute.";
-    }finally{ if(wakeState==='ready') lastReadyAt=Date.now(); asking=false; wakeBubble=null; btn.disabled=false; btn.textContent='Ask SANE'; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; scrollLog(); }
+    }finally{ if(wakeState==='ready') lastReadyAt=Date.now(); asking=false; wakeBubble=null; btn.disabled=false; btn.textContent='Ask SANE'; stopBtn.classList.remove('show'); currentCtl=null; currentGen=null; }
   });
 })();
 </script>
