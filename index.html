@@ -869,6 +869,15 @@
     .receipts .r,.receipts .r + .r{padding:22px 18px}
     #flip .title-q .bits-seg button{min-height:32px;padding:7px 10px}
   }
+  /* proof: human headline, numbers carry it */
+  #proof .proof-intro-card{max-width:820px}
+  #proof .proof-intro-card h2{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+  #proof .proof-intro-card .sec-sub{font-size:1.12rem;max-width:58ch}
+  #proof .receipts .pkg{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood)}
+  #proof .receipts .result{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.9rem);font-weight:600;line-height:1.05;margin-top:14px;color:var(--ink)}
+  #proof .receipts .result small{display:block;font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.45;margin-top:10px;color:var(--ink)}
+  #proof .receipts .note{font-size:.98rem}
+  #proof .proof-sep{font-size:1rem;font-weight:600;margin:0 0 18px;color:var(--ink)}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
@@ -960,24 +969,25 @@
 <section id="proof">
   <div class="wrap">
     <div class="hero-benefits proof-intro-card">
-      <h2>Smaller. Exact. Yours.</h2>
-      <p class="sec-sub">This is why the cloud bill goes away. SANE fits on hardware you own and answers in private.</p>
+      <h2>Your AI can live on your own hardware.</h2>
+      <p class="sec-sub">That is how the cloud bill goes away. SANE makes the model small enough to fit where you already are, and your questions stay private because they never leave.</p>
     </div>
+    <p class="proof-sep">Three separate checks, on three different model sizes. Each one proves a different thing.</p>
     <div class="receipts">
       <div class="r">
-        <div class="pkg">Nothing changed</div>
-        <div class="result">5.12 billion weights, every one exact</div>
-        <p class="note">Checked one by one: 5,123,178,979 of 5,123,178,979. Making it small changed nothing.</p>
+        <div class="pkg">Exact check · nothing changed</div>
+        <div class="result">5.12 billion<small>weights, 100% accurate</small></div>
+        <p class="note">5,123,178,979 of 5,123,178,979. Making it small changed nothing.</p>
       </div>
       <div class="r">
-        <div class="pkg">Born small</div>
-        <div class="result">364 MB instead of 4 GB</div>
-        <p class="note">Trained small from the start, not crushed down later. It fits places a big model cannot.</p>
+        <div class="pkg">Born-small check</div>
+        <div class="result">364 MB<small>instead of 4 GB</small></div>
+        <p class="note">Trained small from the start, not crushed down later. Small enough for places a big model cannot go.</p>
       </div>
       <div class="r">
-        <div class="pkg">Big model, small box</div>
-        <div class="result">3.65 GB instead of 113.6 GB</div>
-        <p class="note">The model in the chart above, in SANE form, sealed and checked. A separate size receipt.</p>
+        <div class="pkg">Big-model size check</div>
+        <div class="result">3.65 GB<small>instead of 113.6 GB</small></div>
+        <p class="note">The big model from the chart above, in SANE form. A stored-size receipt, separate from the exact check.</p>
       </div>
     </div>
     <h3 class="proof-runs">Where it runs</h3>
