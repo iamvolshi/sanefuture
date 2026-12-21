@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="winner-96-12">
+<meta name="sane-build" content="winner-96-14">
 <title>SANE Technologies</title>
 <meta name="description" content="The leader in green AI technology. Same Work. 96% Less Energy. Same answers, same number of steps. Energy used: SANE 1,704 instead of normal 39,703. Matched test on the same RTX graphics card, SANE versus dense, exact outputs both times, energy in joules on the GPU board. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private.">
 <meta property="og:type" content="website">
@@ -13,14 +13,14 @@
 <meta property="og:title" content="SANE Technologies">
 <meta property="og:description" content="The leader in green AI technology. Same Work. 96% Less Energy. Same answers, same number of steps. Energy used: SANE 1,704 instead of normal 39,703. Matched test on the same RTX graphics card, SANE versus dense, exact outputs both times, energy in joules on the GPU board. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private.">
 <meta property="og:url" content="https://sanefuture.tech/">
-<meta property="og:image" content="https://sanefuture.tech/og-card-v9.png">
+<meta property="og:image" content="https://sanefuture.tech/og-card-v11.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SANE Technologies">
 <meta name="twitter:description" content="The leader in green AI technology. Same Work. 96% Less Energy. Same answers, same number of steps. Energy used: SANE 1,704 instead of normal 39,703. Matched test on the same RTX graphics card, SANE versus dense, exact outputs both times, energy in joules on the GPU board. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private.">
-<meta name="twitter:image" content="https://sanefuture.tech/og-card-v9.png">
+<meta name="twitter:image" content="https://sanefuture.tech/og-card-v11.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -971,13 +971,58 @@
     .racetrack img{width:100%;height:auto}
     .benefits-row{gap:6px 18px;padding:9px 14px}
   }
+
+  /* Blend front v13: deep green header, centered headline, WEIGHTS race, two receipt cards */
+  .top{background:var(--deep-green);border-bottom:2px solid var(--gold-rule);box-shadow:none}
+  .top .wrap{max-width:1500px;min-height:58px;padding:6px 48px}
+  .brand{color:#f3e5c7}
+  .brand-sane{color:#f3e5c7;letter-spacing:.3em}
+  .brand-tech{color:var(--gold-bright)}
+  .top nav a{color:#f3e5c7;font-family:var(--serif);font-size:1.02rem;font-weight:600;letter-spacing:.04em;text-transform:none}
+  .top nav a:hover{color:var(--gold-bright)}
+  .top nav a.btn{background:transparent;border:1px solid var(--gold-bright);color:var(--gold-bright);padding:7px 18px;border-radius:999px}
+  .top nav a.btn:hover{background:var(--deep-green-2);color:#f3d98b}
+  .hero{padding:8px 0 0;text-align:center;background:linear-gradient(#f7f1e2,#f3e5c7)}
+  .hero .wrap{max-width:1500px}
+  .sane-anim{text-align:center;font-size:min(1rem,2vh);margin:0 0 2px}
+  .hero-copy{display:block;text-align:center}
+  .hero h1{font-size:min(4.3rem,5vw,7.6vh);line-height:1.02;margin:0;white-space:nowrap}
+  .hero h1 .line{display:inline;white-space:nowrap}
+  .leader-line{margin:4px 0 0;font-family:var(--serif);font-size:min(1.65rem,3.4vh);font-weight:600;font-variant:normal;letter-spacing:0;color:var(--deep-green)}
+  .leader-line::after{display:none}
+  .hero .sub{margin:2px 0 0;font-size:min(1.08rem,2.3vh)}
+  .hero-cta{margin-top:8px;display:flex;justify-content:center;gap:14px}
+  .hero-cta a{display:inline-flex;align-items:center;min-height:36px;padding:7px 26px;text-decoration:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;border-radius:2px}
+  .racetrack{margin-top:8px}
+  .receipt-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1040px;margin:10px auto 0;padding:0 28px;text-align:center}
+  .receipt-card{background:var(--paper-2);border:2px solid var(--deep-green);outline:1px solid var(--gold-rule);outline-offset:-6px;box-shadow:0 10px 26px rgba(23,61,44,.12);padding:10px 22px 9px}
+  .receipt-card p{margin:0;font-family:var(--serif);font-variant-numeric:tabular-nums}
+  .card-label{display:block;font-size:1rem;font-weight:600;color:var(--ink-2)}
+  .card-big{display:block;font-size:min(1.9rem,4vh);font-weight:700;line-height:1.12;color:var(--ink)}
+  .card-big .receipt-low,.card-big .receipt-high{font-size:1em}
+  .card-bound{display:block;margin-top:3px;font-size:.8rem;font-weight:600;line-height:1.3;color:var(--deep-green)}
+  .blend-foot{margin:6px auto 0;padding:0 28px;text-align:center;font-size:.82rem;color:var(--muted)}
+  .benefits-row{margin-top:8px}
+  @media(max-width:900px){
+    .hero h1{white-space:normal;font-size:clamp(2.5rem,8vw,3.6rem)}
+    .hero h1 .line{display:block}
+    .receipt-cards{grid-template-columns:1fr;max-width:560px}
+  }
+  @media(max-width:680px){
+    .top .wrap{padding:6px 20px}
+    .top nav a{font-size:.92rem}
+    .hero h1{font-size:clamp(2.3rem,11vw,3.1rem)}
+    .leader-line{font-size:1.3rem}
+    .receipt-cards{padding:0 20px;gap:14px}
+    .card-big{font-size:clamp(1.35rem,6.4vw,1.8rem)}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v8.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v8.png"></head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><img class="brand-mark" src="/turtle-96-icon-v8.png" alt="" width="256" height="256"><span class="brand-text"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></span></div>
+    <div class="brand"><img class="brand-mark" src="/turtle-96-icon-v9.png" alt="" width="256" height="256"><span class="brand-text"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></span></div>
     <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a class="btn" href="#contact">Going SANE</a></nav>
   </div>
 </header>
@@ -985,25 +1030,24 @@
 <div class="hero">
   <div class="wrap">
     <p class="sane-anim" id="sane-anim" role="img" aria-label="State-Addressed Neural Engineered Agentic Intelligence. SANE AI."><span aria-hidden="true"><span class="w" data-len="5"><span class="first">S</span><span class="rest">tate</span></span><span class="hyph" aria-hidden="true">-</span><span class="w" data-len="9"><span class="first">A</span><span class="rest">ddressed</span></span><span class="w" data-len="6"><span class="first">N</span><span class="rest">eural</span></span><span class="w gap-after" data-len="10"><span class="first">E</span><span class="rest">ngineered</span></span><span class="w" data-len="7"><span class="first">A</span><span class="rest">gentic</span></span><span class="w" data-len="12"><span class="first">I</span><span class="rest">ntelligence</span></span></span></p>
-    <div class="hero-top">
-      <div class="hero-copy">
-        <p class="leader-line">The leader in green AI technology.</p>
-        <h1><span class="line">Same Work.</span><span class="line">96% Less Energy.</span></h1>
-        <p class="sub">Why pay the cloud? Keep it local. Keep it private.</p>
-        <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
+    <div class="hero-copy">
+      <h1><span class="line">Same Work.</span> <span class="line">96% Less Energy.</span></h1>
+      <p class="leader-line">The leader in green AI technology.</p>
+      <p class="sub">Why pay the cloud? Keep it local. Keep it private.</p>
+      <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
       </div>
-      <aside class="energy-receipt" aria-label="Energy receipt">
-        <p><span class="receipt-top">Same answers. Same number of steps.</span><span class="receipt-energy">Energy used: <span class="receipt-low">SANE 1,704</span> <span class="receipt-instead">instead of</span> <span class="receipt-high">normal 39,703</span>.</span><span class="receipt-bound">Matched test on the same RTX graphics card, SANE versus dense. Exact outputs both times. Energy in joules, GPU board.</span></p>
-      </aside>
-    </div>
   </div>
   <figure class="racetrack">
-    <img src="/racetrack-96-v9.webp" width="2560" height="434" alt="Stored-size race across a racetrack: an overloaded hauler labeled 113.6 GB just leaving the start line, and an actual tortoise with 96 on its shell crossing the finish line at 3.65 GB.">
-    <figcaption>
-      <span class="track-caption">Stored size: 113.6 GB to 3.65 GB &middot; 96.79% smaller.</span>
-      <span class="track-foot">Expanded runtime is original scale today. * Certified Exact is the separate check in Proof below.</span>
-    </figcaption>
+    <img src="/racetrack-blend-v2.webp" width="2560" height="437" alt="Stored-size race across a racetrack: an overloaded maroon hauler labeled WEIGHTS and 113.6 GB just leaving the start line, and an actual green tortoise with 96 on its shell crossing the finish line at 3.65 GB.">
   </figure>
+  <div class="receipt-cards">
+    <aside class="receipt-card" aria-label="Energy receipt">
+      <p><span class="card-label">Energy used:</span><span class="card-big"><span class="receipt-low">SANE 1,704</span> <span class="receipt-instead">instead of normal</span> <span class="receipt-high">39,703</span></span><span class="card-bound">Same answers. Same number of steps. Matched test on the same RTX graphics card, SANE versus dense. Exact outputs both times. Energy in joules, GPU board.</span></p>
+    </aside>
+    <aside class="receipt-card" aria-label="Stored size receipt">
+      <p><span class="card-label">Stored size:</span><span class="card-big">113.6 GB to 3.65 GB</span><span class="card-bound">96.79% smaller. Expanded runtime is original scale today. * Certified Exact is the separate check in Proof below.</span></p>
+    </aside>
+  </div>
   <div class="wrap">
     <ul class="selling-points benefits-row" aria-label="Selling points">
       <li>Runs on a phone.</li>
