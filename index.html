@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="defects-1">
+<meta name="sane-build" content="winner-96-1">
 <title>SANE Technologies</title>
-<meta name="description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
+<meta name="description" content="Same Work. 96% Less Energy. Matched RTX hardware test, same steps, exact outputs: 1,704 J instead of 39,703 J of GPU-board energy. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private, keep it yours.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SANE Technologies">
 <meta property="og:title" content="SANE Technologies">
-<meta property="og:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
+<meta property="og:description" content="Same Work. 96% Less Energy. Matched RTX hardware test, same steps, exact outputs: 1,704 J instead of 39,703 J of GPU-board energy. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private, keep it yours.">
 <meta property="og:url" content="https://sanefuture.tech/">
 <meta property="og:image" content="https://sanefuture.tech/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SANE Technologies">
-<meta name="twitter:description" content="SANE runs AI on hardware you already own, so you stop paying the cloud. One big model went from 113.6 GB to 3.65 GB in SANE form. Bolt, the demo model, is exact: nothing changed.">
+<meta name="twitter:description" content="Same Work. 96% Less Energy. Matched RTX hardware test, same steps, exact outputs: 1,704 J instead of 39,703 J of GPU-board energy. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private, keep it yours.">
 <meta name="twitter:image" content="https://sanefuture.tech/og-card.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -878,13 +878,46 @@
   #proof .receipts .result small{display:block;font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.45;margin-top:10px;color:var(--ink)}
   #proof .receipts .note{font-size:.98rem}
   #proof .proof-sep{font-size:1rem;font-weight:600;margin:0 0 18px;color:var(--ink)}
+
+  /* Winner front: bold top, safe stance underneath, one racetrack graph */
+  .brand{flex-direction:row;align-items:center;gap:11px}
+  .brand-mark{width:44px;height:44px;display:block;border-radius:50%;object-fit:cover;border:1px solid var(--gold-rule);box-shadow:0 2px 8px rgba(33,27,21,.18)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .hero{padding:42px 0 38px}
+  .hero .wrap{display:block}
+  .hero-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,5vw,64px);align-items:start}
+  .hero h1{color:var(--oxblood);font-size:clamp(3.2rem,6.4vw,5.4rem);line-height:1.04;margin:0 0 20px;max-width:13ch}
+  .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.55rem);font-weight:600;line-height:1.4;color:var(--ink-2);max-width:34ch}
+  .energy-receipt{background:var(--paper-2);border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--paper-2),inset 0 0 0 5px var(--rule-soft),0 14px 34px rgba(33,27,21,.08);padding:24px 26px;margin-top:10px}
+  .energy-receipt p{margin:0;font-size:1.06rem;line-height:1.65;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .racetrack{margin:34px 0 0;width:100%}
+  .racetrack img{display:block;width:100%;height:auto;border-top:1px solid var(--gold-rule);border-bottom:1px solid var(--gold-rule)}
+  .racetrack figcaption{max-width:1040px;margin:0 auto;padding:14px 28px 0;text-align:center}
+  .track-caption{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.6rem);color:var(--oxblood);font-variant-numeric:tabular-nums}
+  .track-foot{display:block;margin-top:5px;font-size:.92rem;color:var(--muted)}
+  .benefits-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--rule-soft);list-style:none;text-align:center}
+  .benefits-row li{font-weight:600;color:var(--ink-2)}
+  @media(max-width:900px){
+    .hero-top{grid-template-columns:1fr;gap:22px}
+    .energy-receipt{max-width:440px;margin-top:0}
+  }
+  @media(max-width:680px){
+    .top .wrap{flex-wrap:wrap;row-gap:2px}
+    .top nav{flex:1 1 100%;margin-left:0;justify-content:space-between;gap:6px}
+    .hero{padding:32px 0 32px}
+    .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+    .brand-mark{width:38px;height:38px}
+    .racetrack{margin-top:26px}
+    .racetrack img{width:100%;height:auto}
+    .benefits-row{gap:8px 18px}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></div>
+    <div class="brand"><img class="brand-mark" src="/turtle-96-icon.png" alt="" width="256" height="256"><span class="brand-text"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></span></div>
     <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a class="btn" href="#contact">Going SANE</a></nav>
   </div>
 </header>
@@ -892,41 +925,33 @@
 <div class="hero">
   <div class="wrap">
     <p class="sane-anim" id="sane-anim" role="img" aria-label="State-Addressed Neural Engineered Agentic Intelligence. SANE AI."><span aria-hidden="true"><span class="w" data-len="5"><span class="first">S</span><span class="rest">tate</span></span><span class="hyph" aria-hidden="true">-</span><span class="w" data-len="9"><span class="first">A</span><span class="rest">ddressed</span></span><span class="w" data-len="6"><span class="first">N</span><span class="rest">eural</span></span><span class="w gap-after" data-len="10"><span class="first">E</span><span class="rest">ngineered</span></span><span class="w" data-len="7"><span class="first">A</span><span class="rest">gentic</span></span><span class="w" data-len="12"><span class="first">I</span><span class="rest">ntelligence</span></span></span></p>
-    <div class="hero-copy">
-      <h1>Why pay the cloud?<br>Keep it local.<br>Keep it private.<br>Keep it yours.</h1>
-      <p class="sub">Your AI runs on hardware you own, answers where you are, and your data stays yours.</p>
-      <ul class="selling-points" aria-label="Selling points">
-        <li>Runs on a phone.</li>
-        <li>100% private.</li>
-        <li>Works offline.</li>
-        <li>No cloud bills.</li>
-        <li>Fast, no waiting.</li>
-        <li><a href="#proof">Certified Exact*</a></li>
-      </ul>
-      <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <h1>Same Work.<br>96% Less Energy.</h1>
+        <p class="sub">Why pay the cloud? Keep it local. Keep it private. Keep it yours.</p>
+        <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
+      </div>
+      <aside class="energy-receipt" aria-label="Energy receipt">
+        <p>Matched RTX hardware test. Same steps. Exact outputs. 1,704 J instead of 39,703 J of GPU-board energy.</p>
+      </aside>
     </div>
-    <figure class="graph" aria-labelledby="graph-title">
-      <div class="graph-head">
-        <h2 class="label" id="graph-title">Qwen4-35B-A3B</h2>
-        <p>The world's first micro-model with full precision. The 16-bit revolution.</p>
-      </div>
-      <div class="chart" role="img" aria-label="Vertical bar chart. Qwen4-35B-A3B. A big model example, stored smaller. Original size, 113.6 gigabytes. SANE form, 3.65 gigabytes. Full 16-bit values. 96.79 percent smaller, 31 times smaller.">
-        <div class="bar-col">
-          <div class="bar-value"><span class="big">113.6 GB</span></div>
-          <div class="bar dense"></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-value"><span class="big">3.65 GB</span></div>
-          <div class="ghost" aria-hidden="true"></div><div class="bar sane"></div>
-        </div>
-      </div>
-      <div class="bar-names" aria-hidden="true">
-        <div class="name"><span class="label">Original</span></div>
-        <div class="name"><span class="label">SANE</span></div>
-      </div>
-      <p class="graph-result"><span class="cell"><span class="num">96.79%</span><span class="cap">smaller</span></span><span class="divider" aria-hidden="true"></span><span class="cell"><span class="num">31×</span><span class="cap">smaller</span></span></p>
-    <p class="graph-foot">* Certified Exact means nothing was changed to make it small: 5.12 billion weights, 100% accurate.</p></figure>
-
+  </div>
+  <figure class="racetrack">
+    <img src="/racetrack-96.webp" width="2048" height="413" alt="Stored-size race across a racetrack: an overloaded hauler labeled 113.6 GB just leaving the start line, and an actual tortoise with 96 on its shell crossing the finish line at 3.65 GB.">
+    <figcaption>
+      <span class="track-caption">Stored size: 113.6 GB to 3.65 GB &middot; 96.79% smaller.</span>
+      <span class="track-foot">Expanded runtime is original scale today. * Certified Exact is the separate check in Proof below.</span>
+    </figcaption>
+  </figure>
+  <div class="wrap">
+    <ul class="selling-points benefits-row" aria-label="Selling points">
+      <li>Runs on a phone.</li>
+      <li>100% private.</li>
+      <li>Works offline.</li>
+      <li>No cloud bills.</li>
+      <li>Fast, no waiting.</li>
+      <li><a href="#proof">Certified Exact*</a></li>
+    </ul>
   </div>
 </div>
 
