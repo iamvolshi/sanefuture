@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="winner-96-10">
+<meta name="sane-build" content="winner-96-11">
 <title>SANE Technologies</title>
 <meta name="description" content="The leader in green AI technology. Same Work. 96% Less Energy. Same answers, same number of steps. Energy used: SANE 1,704 instead of normal 39,703. Matched test on the same RTX graphics card, SANE versus dense, exact outputs both times, energy in joules on the GPU board. Stored size 113.6 GB to 3.65 GB. Keep it local, keep it private.">
 <meta property="og:type" content="website">
@@ -931,6 +931,12 @@
   .benefits-row li{font-weight:600;color:var(--gold-bright);padding:0 0 0 16px}
   .benefits-row li::before{background:var(--gold-bright);left:0}
   .benefits-row a{color:var(--gold-bright);text-decoration-color:var(--gold-bright)}
+  .race-video{padding:34px 20px 38px;text-align:center}
+  .race-video h2{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1;color:var(--oxblood);margin:0}
+  .race-video .race-line{margin:8px auto 18px;font-size:1.05rem;color:var(--deep-green);font-weight:600}
+  .race-video figure{max-width:960px;margin:0 auto}
+  .race-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#173d2c;border:3px solid var(--deep-green);outline:1px solid var(--gold-rule);outline-offset:4px}
+  .race-video figcaption{margin-top:12px;font-size:.85rem;line-height:1.4;color:var(--muted)}
   /* sparing green/gold accents below hero; copy and scripts untouched */
   section{border-bottom:1px solid var(--rule);box-shadow:inset 0 1px 0 rgba(184,148,74,.45)}
   .hero-benefits{border-left:3px solid var(--deep-green)}
@@ -1009,6 +1015,17 @@
     </ul>
   </div>
 </div>
+
+<section class="race-video" aria-labelledby="race-video-heading">
+  <h2 id="race-video-heading">Watch the race.</h2>
+  <p class="race-line">The hare burns its cache. The turtle keeps going.</p>
+  <figure>
+    <video controls preload="none" playsinline poster="/cache-nos-poster-v1.webp" width="1280" height="720">
+      <source src="/cache-nos-race-v1.mp4" type="video/mp4">
+    </video>
+    <figcaption>Concept race. The measured receipts are above and in Proof below.</figcaption>
+  </figure>
+</section>
 
 <section id="flip">
   <div class="wrap">
