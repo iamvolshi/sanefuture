@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="winner-96-26">
+<meta name="sane-build" content="winner-96-28">
 <title>SANE Technologies</title>
 <meta name="description" content="The leader in green AI technology. Same Work. 96% Less Energy. Smaller, faster, local, private.">
 <meta property="og:type" content="website">
@@ -1016,6 +1016,30 @@
     .receipt-cards{padding:0 20px;gap:14px}
     .card-big{font-size:clamp(1.35rem,6.4vw,1.8rem)}
   }
+
+  /* Abby: working prototype, front and center */
+  .hero-front{display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,560px);gap:clamp(24px,3.5vw,52px);align-items:center}
+  #abby{background:var(--deep-green);color:#f3e5c7;border:2px solid var(--deep-green);outline:1px solid var(--gold-rule);outline-offset:-7px;box-shadow:0 16px 40px rgba(23,61,44,.22);padding:18px 20px}
+  .abby-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center}
+  .abby-grid img{width:190px;height:190px;object-fit:cover;object-position:32% 50%;display:block;border:1px solid var(--gold-rule)}
+  .abby-copy .label{color:var(--gold-bright)}
+  .abby-copy h2{font-family:var(--serif);font-size:2.5rem;line-height:1;color:#f7f1e2;margin:4px 0 6px}
+  .abby-big{font-family:var(--serif);font-size:1.55rem;font-weight:700;line-height:1.15;color:var(--gold-bright);margin:0 0 8px}
+  .abby-copy p{margin:0 0 7px;line-height:1.45}
+  .abby-stats{font-weight:700;color:#f7f1e2}
+  .abby-exact{font-size:.82rem;color:#e8dcc0}
+  .abby-credit{font-size:.92rem}
+  .abby-quote{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--gold-bright)}
+  @media(max-width:1100px){.hero-front{grid-template-columns:1fr}.abby-grid{grid-template-columns:220px minmax(0,1fr)}.abby-grid img{width:220px;height:220px}}
+  @media(max-width:680px){
+    .top .wrap{flex-wrap:wrap}
+    .top nav{margin-left:0;gap:4px}
+    .top nav a{font-size:.84rem;padding:6px 1px}
+    .top nav a.btn{padding:6px 10px}
+    .abby-grid{grid-template-columns:1fr}
+    .abby-grid img{width:100%;height:230px}
+    .abby-copy h2{font-size:2.2rem}
+  }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v8.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v8.png"></head>
 <body>
@@ -1023,19 +1047,36 @@
 <header class="top">
   <div class="wrap">
     <div class="brand"><img class="brand-mark" src="/turtle-96-icon-v9.png" alt="" width="256" height="256"><span class="brand-text"><span class="brand-sane">SANE</span><span class="brand-tech">TECHNOLOGIES</span></span></div>
-    <nav aria-label="Primary"><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a class="btn" href="#contact">Going SANE</a></nav>
+    <nav aria-label="Primary"><a href="#abby">Abby</a><a href="#flip">Demo</a><a href="#proof">Proof</a><a href="#research">Research</a><a class="btn" href="#contact">Going SANE</a></nav>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
     <p class="sane-anim" id="sane-anim" role="img" aria-label="State-Addressed Neural Engineered Agentic Intelligence. SANE AI."><span aria-hidden="true"><span class="w" data-len="5"><span class="first">S</span><span class="rest">tate</span></span><span class="hyph" aria-hidden="true">-</span><span class="w" data-len="9"><span class="first">A</span><span class="rest">ddressed</span></span><span class="w" data-len="6"><span class="first">N</span><span class="rest">eural</span></span><span class="w gap-after" data-len="10"><span class="first">E</span><span class="rest">ngineered</span></span><span class="w" data-len="7"><span class="first">A</span><span class="rest">gentic</span></span><span class="w" data-len="12"><span class="first">I</span><span class="rest">ntelligence</span></span></span></p>
+    <div class="hero-front">
     <div class="hero-copy">
       <h1><span class="line">Same Work.</span> <span class="line">96% Less Energy.</span></h1>
       <p class="leader-line">The leader in green AI technology.</p>
       <p class="sub">Why pay the cloud? Keep it local. Keep it private.</p>
       <div class="hero-cta"><a class="primary" href="#flip">See demo</a><a class="secondary" href="#proof">Read proof</a></div>
       </div>
+    <article id="abby" aria-labelledby="abby-heading">
+      <div class="abby-grid">
+        <img src="/abby-10mb-v1.jpg" width="960" height="640" alt="Abby, the cross-eyed elf with pigtails, sitting on a rock marked 10 MB and speaking cheerful gibberish.">
+        <div class="abby-copy">
+          <p class="label">Working prototype</p>
+          <h2 id="abby-heading">Meet Abby.</h2>
+          <p class="abby-big">1B. 9.87MB on disk.</p>
+          <p>She boots. She talks. What she says is gibberish. Size is the receipt.</p>
+          <p class="abby-stats">39.7MB in memory. KV separate.</p>
+          <p class="abby-exact">9,867,264 bytes on disk.</p>
+          <p class="abby-credit">Built by Kelly and Claude. Named Abby by Darren.</p>
+          <p class="abby-quote">She may not be perfect, but she is still pretty special.</p>
+        </div>
+      </div>
+    </article>
+    </div>
   </div>
   <figure class="racetrack">
     <img src="/racetrack-blend-v12.webp" width="2560" height="437" alt="Stored-size race across a racetrack: an overloaded maroon hauler labeled WEIGHTS and 113.6 GB just leaving the start line, and an actual green tortoise with 96 on its shell and a WEIGHTLESS flag trailing from its tail crossing the finish line at 3.65 GB.">
