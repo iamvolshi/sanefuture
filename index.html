@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="sane-build" content="winner-96-30">
+<meta name="sane-build" content="winner-96-31">
 <title>SANE Technologies</title>
 <meta name="description" content="The leader in green AI technology. Same Work. 96% Less Energy. Smaller, faster, local, private.">
 <meta property="og:type" content="website">
@@ -1017,12 +1017,18 @@
     .card-big{font-size:clamp(1.35rem,6.4vw,1.8rem)}
   }
 
-  .abby-numbers{max-width:1040px;margin:14px auto 4px;padding:24px 40px 20px;text-align:center;background:linear-gradient(180deg,var(--deep-green),#123526);border:2px solid var(--gold-rule);outline:1px solid rgba(212,175,55,.6);outline-offset:-7px;box-shadow:0 12px 30px rgba(23,61,44,.20)}
-  .abby-numbers .an-label{font-size:.9rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 10px}
-  .abby-numbers .an-head{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.25rem);font-weight:700;line-height:1.12;color:#f7f1e2;margin:0 0 16px;text-wrap:balance}
-  .abby-numbers ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(212,175,55,.55);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px;font-size:1.18rem;font-weight:700;line-height:1.5;color:#f3e5c7}
-  .abby-numbers .an-credit{font-size:.9rem;color:#d8c9a3;margin:12px 0 0}
-  @media(max-width:680px){.abby-numbers{margin:12px 16px 2px;padding:22px 18px 18px}.abby-numbers .an-head{font-size:clamp(1.75rem,8.5vw,2.3rem)}.abby-numbers ul{flex-direction:column;gap:2px;font-size:1.05rem}}
+  /* Abby banner: advertisement, numbers only */
+  .abby-numbers{max-width:984px;margin:18px auto 6px;padding:30px 48px 26px;text-align:center;background:radial-gradient(120% 160% at 50% 0%,#1d4d36 0%,var(--deep-green) 55%,#102e20 100%);border-top:3px solid var(--gold-bright);border-bottom:1px solid rgba(212,175,55,.65);box-shadow:0 16px 36px rgba(16,46,32,.22)}
+  .abby-numbers .an-label{display:flex;align-items:center;justify-content:center;gap:18px;font-size:.82rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 14px}
+  .abby-numbers .an-label::before,.abby-numbers .an-label::after{content:"";height:1px;width:min(120px,18vw);background:linear-gradient(90deg,transparent,rgba(212,175,55,.8))}
+  .abby-numbers .an-label::after{background:linear-gradient(90deg,rgba(212,175,55,.8),transparent)}
+  .abby-numbers .an-head{font-family:var(--serif);font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:700;line-height:1.08;letter-spacing:.01em;color:#fbf7ec;margin:0;text-wrap:balance}
+  .abby-numbers .an-head .an-size{color:var(--gold-bright);white-space:nowrap}
+  .abby-numbers ul{list-style:none;margin:20px auto 0;padding:18px 0 0;border-top:1px solid rgba(243,229,199,.28);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 0;font-family:var(--sans);font-size:1.06rem;font-weight:600;line-height:1.45;color:#f3e5c7}
+  .abby-numbers li{padding:0 26px}
+  .abby-numbers li+li{border-left:1px solid rgba(212,175,55,.45)}
+  .abby-numbers li strong{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:#fbf7ec}
+  @media(max-width:680px){.abby-numbers{margin:14px 16px 4px;padding:26px 20px 22px}.abby-numbers .an-head{font-size:clamp(1.9rem,9vw,2.5rem)}.abby-numbers ul{flex-direction:column;align-items:center;gap:10px}.abby-numbers li{padding:0}.abby-numbers li+li{border-left:0}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v8.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v8.png"></head>
 <body>
@@ -1049,14 +1055,12 @@
   </figure>
   <div class="abby-numbers" aria-label="Abby prototype numbers">
     <p class="an-label">Abby prototype</p>
-    <p class="an-head">worlds first 1B 16-bit LLM at 6.00MB disk (39.7MB ResMem)</p>
+    <p class="an-head">worlds first 1B 16-bit LLM at <span class="an-size">6.00MB disk</span> (39.7MB ResMem)</p>
     <ul>
-      <li>1B</li>
-      <li>6.00MB on disk (6,004,681 bytes)</li>
-      <li>39.7MB ResMem, KV separate</li>
-      <li>Gibberish</li>
+      <li><strong>1B</strong></li>
+      <li><strong>6.00MB</strong> on disk (6,004,681 bytes)</li>
+      <li><strong>39.7MB</strong> ResMem, KV separate</li>
     </ul>
-    <p class="an-credit">Built by Kelly and Claude. Named by Darren.</p>
   </div>
   <div class="receipt-cards">
     <aside class="receipt-card" aria-label="Energy receipt">
